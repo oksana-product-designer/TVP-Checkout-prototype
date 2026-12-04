@@ -16,6 +16,12 @@
   cursor: pointer;
 }
 
+.text-link--small {
+  font-size: var(--font-size-link-small);
+  line-height: var(--line-height-link-small);
+  letter-spacing: var(--letter-spacing-link-small);
+}
+
 .text-link:focus {
   outline: none;
 }

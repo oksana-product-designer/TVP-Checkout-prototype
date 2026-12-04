@@ -4,14 +4,23 @@ import passportServices from '../mocks/passport-services.json'
 import processingSpeeds from '../mocks/processing-speeds.json'
 import shippingMethods from '../mocks/shipping-methods.json'
 import states from '../mocks/states.json'
+import translation from '../mocks/translation.json'
 import visaServices from '../mocks/visa-services.json'
 import { SERVICE_CHOICES, selectionsInChoiceOrder } from '../steps/service/serviceChoices.js'
-import { additionalServiceList, isAdditionalServiceChecked } from './additionalServices.js'
 import { selectionsOf } from './initialOrder.js'
-import { deliveryRequired, deliverySkippedMessage, serviceRows } from './validation.js'
+import { pagesLabel } from './totals.js'
+import {
+  SHOW_APPLICANT_CONTACT,
+  SHOW_DELIVERY_ADDRESS,
+  deliveryRequired,
+  deliverySkippedMessage,
+  dropOffLocations,
+  locationLabel,
+  pickupLocations,
+  serviceRows,
+} from './validation.js'
 
 const NOT_PROVIDED = 'Not provided'
-const NOT_SET = 'Not set'
 
 function text(value) {
   return String(value || '').trim()
@@ -73,11 +82,44 @@ function visaLine(order, traveler, selection) {
       entryPhrase(labelOf(visa?.entries || [], row?.entries)),
       labelOf(visa?.validityPeriods || [], row?.validityPeriod),
       labelOf(processingSpeeds, row?.processingSpeed),
+      row?.arrivalCard ? 'Arrival Card added' : '',
+    ]),
+  }
+}
+
+function legalizationLine(order, traveler, selection) {
+  const country = visaServices.find((item) => item.id === selection.serviceId)
+  const row = serviceRows(order, traveler).legalization.find((item) => item.selectionId === selection.id)
+  const count = Number(row?.documents) || 1
+  return {
+    label: country ? `Legalization ${country.label}` : 'Legalization',
+    value: joinParts([
+      count === 1 ? '1 document' : `${count} documents`,
+      labelOf(processingSpeeds, row?.processingSpeed),
+      text(row?.description),
+    ]),
+  }
+}
+
+function translationLine(order, traveler, selection) {
+  const language = translation.languages.find((item) => item.id === selection.serviceId)
+  const row = serviceRows(order, traveler).translation.find((item) => item.selectionId === selection.id)
+  const pages = row?.pages || '1'
+  const level = row?.level || 'standard'
+  return {
+    label: language ? `Translation ${language.label}` : 'Translation',
+    value: joinParts([
+      pagesLabel(pages),
+      labelOf(translation.serviceLevels, level),
+      translation.processingTimes[level]?.[pages],
+      text(row?.description),
     ]),
   }
 }
 
 function serviceLine(order, traveler, selection) {
+  if (selection.kind === 'legalization') return legalizationLine(order, traveler, selection)
+  if (selection.kind === 'translation') return translationLine(order, traveler, selection)
   if (selection.kind === 'passport') return passportLine(order, traveler, selection)
   if (selection.kind === 'visa') return visaLine(order, traveler, selection)
   const choice = SERVICE_CHOICES.find((item) => item.kind === selection.kind)
@@ -108,7 +150,7 @@ export function getReviewDetails(order) {
     title: applicantTitle(traveler, index),
     rows: [
       { label: 'Residence', value: residenceValue(traveler) },
-      ...(index === 0 ? [{ label: 'Contact', value: contactValue(traveler) }] : []),
+      ...(SHOW_APPLICANT_CONTACT && index === 0 ? [{ label: 'Contact', value: contactValue(traveler) }] : []),
     ],
   }))
   const services = travelers.map((traveler, index) => {
@@ -120,9 +162,6 @@ export function getReviewDetails(order) {
       rows: lines.length ? lines : [{ label: 'Services', value: NOT_PROVIDED }],
     }
   })
-  const included = additionalServiceList
-    .filter((service) => isAdditionalServiceChecked(order, service.id))
-    .map((service) => service.label)
   const packageName = packages.find((item) => item.id === order.vipPackageId)?.name || 'No package'
   const delivery = deliveryRequired(order)
     ? {
@@ -137,8 +176,15 @@ export function getReviewDetails(order) {
             label: 'Return to you',
             value: methodLabel(shippingMethods.return, order.delivery?.returnShippingId),
           },
-          { label: 'Address', value: addressLine(order.delivery?.address) },
-          ...(text(order.delivery?.note) ? [{ label: 'Note', value: text(order.delivery.note) }] : []),
+          ...(dropOffLocations(order.delivery)
+            ? [{ label: 'Drop-off location', value: locationLabel(order.delivery?.dropOffLocationId) || NOT_PROVIDED }]
+            : []),
+          ...(pickupLocations(order.delivery)
+            ? [{ label: 'Pickup location', value: locationLabel(order.delivery?.pickupLocationId) || NOT_PROVIDED }]
+            : []),
+          ...(SHOW_DELIVERY_ADDRESS
+            ? [{ label: 'Address', value: addressLine(order.delivery?.address) }]
+            : []),
         ],
       }
     : {
@@ -150,14 +196,12 @@ export function getReviewDetails(order) {
   return {
     trip: [
       { label: 'Documents back by', value: text(order.trip?.passportBackDate) || NOT_PROVIDED },
-      { label: 'Travel date', value: text(order.trip?.travelDate) || NOT_SET },
       { label: 'Corporate account', value: order.corporate?.hasAccount ? 'Yes' : 'No' },
     ],
     applicants,
     services,
     vip: [
       { label: 'Package', value: packageName },
-      { label: 'Included services', value: included.join(', ') || NOT_PROVIDED },
     ],
     delivery,
   }

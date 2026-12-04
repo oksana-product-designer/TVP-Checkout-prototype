@@ -1,10 +1,8 @@
 import { useState } from 'react'
-import { Checkbox } from '../../components/atoms/Checkbox.jsx'
 import { Card } from '../../components/organisms/Card.jsx'
 import { FormSection } from '../../components/organisms/FormSection.jsx'
 import { PricingCard } from '../../components/organisms/PricingCard.jsx'
 import packages from '../../mocks/packages.json'
-import { additionalServiceList, isAdditionalServiceChecked } from '../../state/additionalServices.js'
 import { useOrder } from '../../state/useOrder.js'
 import './VipStep.css'
 
@@ -16,22 +14,11 @@ export function VipStep() {
   const selectedId = packageOrder.some((item) => item.id === order.vipPackageId)
     ? order.vipPackageId
     : ''
-  const servicesLocked = Boolean(selectedId)
 
   function selectPackage(id) {
     setOrder((current) => ({
       ...current,
       vipPackageId: current.vipPackageId === id ? '' : id,
-    }))
-  }
-
-  function toggleAdditionalService(id, checked) {
-    setOrder((current) => ({
-      ...current,
-      additionalServices: {
-        ...current.additionalServices,
-        [id]: checked,
-      },
     }))
   }
 
@@ -77,19 +64,6 @@ export function VipStep() {
             ))}
           </div>
         </div>
-      </FormSection>
-      <FormSection title="Additional services" showDivider>
-        <fieldset className="vip-step__additional" disabled={servicesLocked}>
-          {additionalServiceList.map((service) => (
-            <Checkbox
-              key={service.id}
-              label={service.label}
-              checked={isAdditionalServiceChecked(order, service.id)}
-              disabled={servicesLocked}
-              onChange={(event) => toggleAdditionalService(service.id, event.target.checked)}
-            />
-          ))}
-        </fieldset>
       </FormSection>
     </Card>
   )

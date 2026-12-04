@@ -1,0 +1,1153 @@
+{
+  "source": "https://www.travelvisapro.com/locations (copied 2026-12-04)",
+  "vipOffices": [
+    {
+      "id": "vip-atlanta-ga-3133-maple-dr-ste-240",
+      "label": "Atlanta, GA (3133 Maple Dr., Ste. 240)",
+      "address": "3133 Maple Dr., Ste. 240, Atlanta, GA 30305",
+      "phone": "678-850-9603"
+    },
+    {
+      "id": "vip-chicago-il-211-w-wacker-dr-ste-120",
+      "label": "Chicago, IL (211 W Wacker Dr STE 120)",
+      "address": "211 W Wacker Dr STE 120, Chicago, IL 60606",
+      "phone": "312-800-1269"
+    },
+    {
+      "id": "vip-houston-tx-2401-fountain-view-dr-ste-461",
+      "label": "Houston, TX (2401 Fountain View Dr., Ste 461)",
+      "address": "2401 Fountain View Dr., Ste 461, Houston, TX 77057",
+      "phone": "713-936-0773"
+    },
+    {
+      "id": "vip-los-angeles-ca-1575-westwood-blvd-ste-302",
+      "label": "Los Angeles, CA (1575 Westwood Blvd., Ste 302)",
+      "address": "1575 Westwood Blvd., Ste 302, Los Angeles, CA 90024",
+      "phone": "833-887-8472"
+    },
+    {
+      "id": "vip-new-york-ny-108-w-39th-street-ste-1006",
+      "label": "New York, NY (108 W 39th Street, Ste 1006)",
+      "address": "108 W 39th Street, Ste 1006, New York, NY 10018",
+      "phone": "917-671-0728"
+    },
+    {
+      "id": "vip-san-francisco-ca-2021-fillmore-street",
+      "label": "San Francisco, CA (2021 Fillmore Street)",
+      "address": "2021 Fillmore Street, San Francisco, CA 94115",
+      "phone": "415-229-3210"
+    },
+    {
+      "id": "vip-san-francisco-ca-490-post-st-ste-500",
+      "label": "San Francisco, CA (490 Post St, Ste 500)",
+      "address": "490 Post St, Ste 500, San Francisco, CA 94102",
+      "phone": "(415) 259-4872"
+    },
+    {
+      "id": "vip-seattle-wa-600-1st-ave-ste-102",
+      "label": "Seattle, WA (600 1st Ave, Ste 102)",
+      "address": "600 1st Ave, Ste 102, Seattle, WA 98104",
+      "phone": "206-855-5185"
+    },
+    {
+      "id": "vip-washington-dc-1930-18th-st-nw-ste-b2",
+      "label": "Washington, DC (1930 18th St NW, Ste B2)",
+      "address": "1930 18th St NW, Ste B2, Washington, DC 20009",
+      "phone": "202-684-7150"
+    }
+  ],
+  "authorizedLocations": [
+    {
+      "id": "auth-huntsville-al-4100-market-st-ste-100",
+      "label": "Huntsville, AL (4100 Market St., Ste 100)",
+      "address": "4100 Market St., Ste 100, Huntsville, AL 35808",
+      "phone": "256-299-8995"
+    },
+    {
+      "id": "auth-bull-head-city-az-939-hancock-rd-3",
+      "label": "Bull Head City, AZ (939 Hancock Rd # 3)",
+      "address": "939 Hancock Rd # 3, Bull Head City, AZ 86442",
+      "phone": "(928) 406-3271"
+    },
+    {
+      "id": "auth-chandler-az-2775-north-arizona-ave-suite-1",
+      "label": "Chandler, AZ (2775 North Arizona Ave-Suite 1)",
+      "address": "2775 North Arizona Ave-Suite 1, Chandler, AZ 85225",
+      "phone": "602-975-0829"
+    },
+    {
+      "id": "auth-phoenix-az-10810-n-tatum-blvd-102",
+      "label": "Phoenix, AZ (10810 N Tatum Blvd #102)",
+      "address": "10810 N Tatum Blvd #102, Phoenix, AZ 85028",
+      "phone": "(602) 975-0829"
+    },
+    {
+      "id": "auth-phoenix-az-1141-e-glendale-ave",
+      "label": "Phoenix, AZ (1141 E Glendale Ave)",
+      "address": "1141 E Glendale Ave, Phoenix, AZ 85020",
+      "phone": "(520) 771-0489"
+    },
+    {
+      "id": "auth-phoenix-az-3409-n-7th-ave",
+      "label": "Phoenix, AZ (3409 N. 7th Ave.)",
+      "address": "3409 N. 7th Ave., Phoenix, AZ 85013",
+      "phone": "480-931-3988"
+    },
+    {
+      "id": "auth-rimrock-az-3325-e-beaver-creek-rd-ste-102",
+      "label": "Rimrock, AZ (3325 E Beaver Creek Rd Ste. 102)",
+      "address": "3325 E Beaver Creek Rd Ste. 102, Rimrock, AZ 86335",
+      "phone": "(928) 327-3300"
+    },
+    {
+      "id": "auth-scottsdale-az-7620-e-mckellips-rd-suite-4",
+      "label": "Scottsdale, AZ (7620 E McKellips Rd Suite 4)",
+      "address": "7620 E McKellips Rd Suite 4, Scottsdale, AZ 85257",
+      "phone": "480-931-3989"
+    },
+    {
+      "id": "auth-tucson-az-9431-e-22nd-st-suite-101",
+      "label": "Tucson, AZ (9431 E 22nd St suite 101)",
+      "address": "9431 E 22nd St suite 101, Tucson, AZ 85710",
+      "phone": "(520) 226-9233"
+    },
+    {
+      "id": "auth-little-rock-ar-400-west-capitol-ave-ste-1700",
+      "label": "Little Rock, AR (400 West Capitol Ave., Ste 1700)",
+      "address": "400 West Capitol Ave., Ste 1700, Little Rock, AR 72201",
+      "phone": "501-832-5433"
+    },
+    {
+      "id": "auth-west-memphis-ar-310-mid-continent-plaza-411",
+      "label": "West Memphis, AR (310 Mid Continent Plaza # 411)",
+      "address": "310 Mid Continent Plaza # 411, West Memphis, AR 72301",
+      "phone": "(870) 551-3801"
+    },
+    {
+      "id": "auth-bakersfield-ca-5701-truxtun-ave-ste-220",
+      "label": "Bakersfield, CA (5701 Truxtun Ave., Ste 220)",
+      "address": "5701 Truxtun Ave., Ste 220, Bakersfield, CA 93309",
+      "phone": "661-218-6317"
+    },
+    {
+      "id": "auth-beverly-hills-ca-468-n-camden-dr-2nd-fl",
+      "label": "Beverly Hills, CA (468 N Camden Dr., 2nd Fl.)",
+      "address": "468 N Camden Dr., 2nd Fl., Beverly Hills, CA 90210",
+      "phone": "424-276-3519"
+    },
+    {
+      "id": "auth-glendale-ca-450-north-brand-blvd-ste-600",
+      "label": "Glendale, CA (450 North Brand Blvd., Ste 600)",
+      "address": "450 North Brand Blvd., Ste 600, Glendale, CA 91203",
+      "phone": "747-221-8117"
+    },
+    {
+      "id": "auth-irvine-ca-530-technology-dr-ste-100",
+      "label": "Irvine, CA (530 Technology Dr., Ste. 100)",
+      "address": "530 Technology Dr., Ste. 100, Irvine, CA 92618",
+      "phone": "949-298-4388"
+    },
+    {
+      "id": "auth-long-beach-ca-111-west-ocean-boulevard-4th-floor",
+      "label": "Long Beach, CA (111 West Ocean Boulevard, 4th Floor)",
+      "address": "111 West Ocean Boulevard, 4th Floor, Long Beach, CA 90802",
+      "phone": "562-261-5997"
+    },
+    {
+      "id": "auth-pasadena-ca-117-east-colorado-blvd-ste-600",
+      "label": "Pasadena, CA (117 East Colorado Blvd., Ste 600)",
+      "address": "117 East Colorado Blvd., Ste 600, Pasadena, CA 91105",
+      "phone": "626-471-1186"
+    },
+    {
+      "id": "auth-santa-monica-ca-406-broadway",
+      "label": "Santa Monica, CA (406 Broadway)",
+      "address": "406 Broadway, Santa Monica, CA 90401",
+      "phone": "424-276-3457"
+    },
+    {
+      "id": "auth-valencia-ca-25350-magic-mountain-pkwy-ste-300",
+      "label": "Valencia, CA (25350 Magic Mountain Pkwy., Ste 300)",
+      "address": "25350 Magic Mountain Pkwy., Ste 300, Valencia, CA 91355",
+      "phone": "661-498-4558"
+    },
+    {
+      "id": "auth-westlake-village-ca-2945-townsgate-road-westlake-village-ste-200",
+      "label": "Westlake Village, CA (2945 Townsgate Road Westlake Village Ste. 200)",
+      "address": "2945 Townsgate Road Westlake Village Ste. 200, Westlake Village, CA 91361",
+      "phone": "805-790-9258"
+    },
+    {
+      "id": "auth-citrus-heights-ca-7451-auburn-blvd",
+      "label": "Citrus Heights, CA (7451 Auburn Blvd)",
+      "address": "7451 Auburn Blvd, Citrus Heights, CA 95611",
+      "phone": "(916) 518-0345"
+    },
+    {
+      "id": "auth-rocklin-ca-3101-sunset-blvd-2c",
+      "label": "Rocklin, CA (3101 Sunset Blvd # 2C)",
+      "address": "3101 Sunset Blvd # 2C, Rocklin, CA 95677",
+      "phone": "(916) 518-9389"
+    },
+    {
+      "id": "auth-sacramento-ca-10265-rockingham-dr-ste-100a",
+      "label": "Sacramento, CA (10265 Rockingham Dr Ste 100A)",
+      "address": "10265 Rockingham Dr Ste 100A, Sacramento, CA 95827",
+      "phone": "(916) 518-9290"
+    },
+    {
+      "id": "auth-sacramento-ca-8977-folsom-blvd",
+      "label": "Sacramento, CA (8977 Folsom Blvd)",
+      "address": "8977 Folsom Blvd, Sacramento, CA 95826",
+      "phone": "916-246-0355"
+    },
+    {
+      "id": "auth-san-diego-ca-350-10th-avenue-10th-floor",
+      "label": "San Diego, CA (350 10th Avenue, 10th Floor)",
+      "address": "350 10th Avenue, 10th Floor, San Diego, CA 92101",
+      "phone": "619-354-3758"
+    },
+    {
+      "id": "auth-san-marcos-ca-711-center-dr-ste-105",
+      "label": "San Marcos, CA (711 Center Dr., Ste 105)",
+      "address": "711 Center Dr., Ste 105, San Marcos, CA 92069",
+      "phone": "760-276-9686"
+    },
+    {
+      "id": "auth-danville-ca-3494-camino-tassajara",
+      "label": "Danville, CA (3494 Camino Tassajara)",
+      "address": "3494 Camino Tassajara, Danville, CA 94506",
+      "phone": "925-239-0123"
+    },
+    {
+      "id": "auth-oakland-ca-66-franklin-st-ste-300",
+      "label": "Oakland, CA (66 Franklin St., Ste. 300)",
+      "address": "66 Franklin St., Ste. 300, Oakland, CA 94607",
+      "phone": "510-347-8956"
+    },
+    {
+      "id": "auth-palo-alto-ca-228-hamilton-ave-3rd-fl",
+      "label": "Palo Alto, CA (228 Hamilton Ave., 3rd Fl.)",
+      "address": "228 Hamilton Ave., 3rd Fl., Palo Alto, CA 94301",
+      "phone": "650-254-7820"
+    },
+    {
+      "id": "auth-pleasanton-ca-4900-hopyard-rd-ste-100",
+      "label": "Pleasanton, CA (4900 Hopyard Rd., Ste 100)",
+      "address": "4900 Hopyard Rd., Ste 100, Pleasanton, CA 94588",
+      "phone": "925-488-0825"
+    },
+    {
+      "id": "auth-san-jose-ca-99-south-almaden-blvd-ste-600",
+      "label": "San Jose, CA (99 South Almaden Blvd., Ste. 600)",
+      "address": "99 South Almaden Blvd., Ste. 600, San Jose, CA 95113",
+      "phone": "408-216-7919"
+    },
+    {
+      "id": "auth-san-mateo-ca-3-east-third-ave-ste-200",
+      "label": "San Mateo, CA (3 East Third Ave., Ste 200)",
+      "address": "3 East Third Ave., Ste 200, San Mateo, CA 94401",
+      "phone": "650-254-7876"
+    },
+    {
+      "id": "auth-san-rafael-ca-4040-civic-center-dr-ste-200",
+      "label": "San Rafael, CA (4040 Civic Center Dr., Ste 200)",
+      "address": "4040 Civic Center Dr., Ste 200, San Rafael, CA 94903",
+      "phone": "415-903-2949"
+    },
+    {
+      "id": "auth-santa-rosa-ca-1421-guerneville-rd-ste-200",
+      "label": "Santa Rosa, CA (1421 Guerneville Rd., Ste 200)",
+      "address": "1421 Guerneville Rd., Ste 200, Santa Rosa, CA 95403",
+      "phone": "707-883-1140"
+    },
+    {
+      "id": "auth-santa-barbara-ca-7-w-figueroa-st-ste-300",
+      "label": "Santa Barbara, CA (7 W. Figueroa St., Ste 300)",
+      "address": "7 W. Figueroa St., Ste 300, Santa Barbara, CA 93101",
+      "phone": "805-212-4510"
+    },
+    {
+      "id": "auth-colorado-springs-co-3609-austin-bluffs-pkwy-31",
+      "label": "Colorado Springs, CO (3609 Austin Bluffs Pkwy #31)",
+      "address": "3609 Austin Bluffs Pkwy #31, Colorado Springs, CO 80918",
+      "phone": "(719) 755-0591"
+    },
+    {
+      "id": "auth-aurora-co-3190-s-vaughn-way-ste-550",
+      "label": "Aurora, CO (3190 S. Vaughn Way, Ste 550)",
+      "address": "3190 S. Vaughn Way, Ste 550, Aurora, CO 80014",
+      "phone": "720-463-0176"
+    },
+    {
+      "id": "auth-denver-co-250-fillmore-street-ste-150",
+      "label": "Denver, CO (250 Fillmore Street, Ste. 150)",
+      "address": "250 Fillmore Street, Ste. 150, Denver, CO 80206",
+      "phone": "303-495-3504"
+    },
+    {
+      "id": "auth-lakewood-co-2049-wadsworth-blvd-suite-k",
+      "label": "Lakewood, CO (2049 Wadsworth Blvd, Suite K)",
+      "address": "2049 Wadsworth Blvd, Suite K, Lakewood, CO 80214",
+      "phone": "(303) 974-7719"
+    },
+    {
+      "id": "auth-branford-ct-1204-main",
+      "label": "Branford, CT (1204 Main)",
+      "address": "1204 Main, Branford, CT 06405",
+      "phone": "(475) 237-9386"
+    },
+    {
+      "id": "auth-bridgeport-ct-1000-lafayette-blvd-ste-1100",
+      "label": "Bridgeport, CT (1000 Lafayette Blvd., Ste 1100)",
+      "address": "1000 Lafayette Blvd., Ste 1100, Bridgeport, CT 06604",
+      "phone": "475-356-5301"
+    },
+    {
+      "id": "auth-wilmington-de-2110-duncan-rd-suite-3",
+      "label": "Wilmington, DE (2110 Duncan Rd Suite #3)",
+      "address": "2110 Duncan Rd Suite #3, Wilmington, DE 19808",
+      "phone": "302-487-8544"
+    },
+    {
+      "id": "auth-punta-gorda-fl-1536-rio-de-janeiro-ave",
+      "label": "Punta Gorda, FL (1536 Rio de Janeiro Ave)",
+      "address": "1536 Rio de Janeiro Ave, Punta Gorda, FL 33983",
+      "phone": "(941) 269-5150"
+    },
+    {
+      "id": "auth-jacksonville-fl-11531-san-jose-blvd-ste-6",
+      "label": "Jacksonville, FL (11531 San Jose Blvd Ste 6)",
+      "address": "11531 San Jose Blvd Ste 6, Jacksonville, FL 32223",
+      "phone": "904-371-9673"
+    },
+    {
+      "id": "auth-fort-lauderdale-fl-501-east-las-olas-blvd-ste-300",
+      "label": "Fort Lauderdale, FL (501 East Las Olas Blvd., Ste. 300)",
+      "address": "501 East Las Olas Blvd., Ste. 300, Fort Lauderdale, FL 33301",
+      "phone": "954-839-8663"
+    },
+    {
+      "id": "auth-lauderdale-lakes-fl-4199-n-state-rd-7",
+      "label": "Lauderdale Lakes, FL (4199 N State Rd 7)",
+      "address": "4199 N State Rd 7, Lauderdale Lakes, FL 33319",
+      "phone": "(954) 581-8828"
+    },
+    {
+      "id": "auth-miami-fl-2686-sw-28th-lane",
+      "label": "Miami, FL (2686 SW 28th Lane)",
+      "address": "2686 SW 28th Lane, Miami, FL 33133",
+      "phone": "305-677-3255"
+    },
+    {
+      "id": "auth-miami-doral-fl-2555-nw-102nd-ave-106",
+      "label": "Miami-Doral, FL (2555 NW 102nd Ave #106)",
+      "address": "2555 NW 102nd Ave #106, Miami-Doral, FL 33172",
+      "phone": "305-395-6174"
+    },
+    {
+      "id": "auth-deland-fl-2689-s-woodland-blvd",
+      "label": "Deland, FL (2689 S Woodland Blvd)",
+      "address": "2689 S Woodland Blvd, Deland, FL 32720",
+      "phone": "(407) 749-6231"
+    },
+    {
+      "id": "auth-melbourne-fl-8530-north-wickham-road-ste-112",
+      "label": "Melbourne, FL (8530 North Wickham Road, Ste. 112)",
+      "address": "8530 North Wickham Road, Ste. 112, Melbourne, FL 32940",
+      "phone": "(321) 821-5377"
+    },
+    {
+      "id": "auth-ocoee-fl-2222-ocoee-apopka-rd-suite-106",
+      "label": "Ocoee, FL (2222 Ocoee Apopka Rd Suite 106)",
+      "address": "2222 Ocoee Apopka Rd Suite 106, Ocoee, FL 34761",
+      "phone": "(321) 850-7773"
+    },
+    {
+      "id": "auth-orlando-fl-20-n-orange-ave-ste-1100",
+      "label": "Orlando, FL (20 N Orange Ave Ste 1100)",
+      "address": "20 N Orange Ave Ste 1100, Orlando, FL 32801",
+      "phone": "(407) 897-1201"
+    },
+    {
+      "id": "auth-pensacola-fl-6901-n-9th-ave-suite-a",
+      "label": "Pensacola, FL (6901 N 9th Ave Suite A)",
+      "address": "6901 N 9th Ave Suite A, Pensacola, FL 32504",
+      "phone": "(850) 270-2240"
+    },
+    {
+      "id": "auth-tallahassee-fl-225-e-jennings-st",
+      "label": "Tallahassee, FL (225 E Jennings St)",
+      "address": "225 E Jennings St, Tallahassee, FL 32301",
+      "phone": "850-260-0566"
+    },
+    {
+      "id": "auth-tampa-fl-3903-northdale-blvd-suite-100e",
+      "label": "Tampa, FL (3903 Northdale Blvd, Suite 100E)",
+      "address": "3903 Northdale Blvd, Suite 100E, Tampa, FL 33607",
+      "phone": "813-819-3915"
+    },
+    {
+      "id": "auth-palm-beach-gardens-fl-3955-design-center-dr-office-1",
+      "label": "Palm Beach Gardens, FL (3955 Design Center Dr, Office 1)",
+      "address": "3955 Design Center Dr, Office 1, Palm Beach Gardens, FL 33410",
+      "phone": "(561) 778-3226"
+    },
+    {
+      "id": "auth-palm-beach-gardens-fl-6231-pga-blvd-ste-104",
+      "label": "Palm Beach Gardens, FL (6231 PGA Blvd Ste 104)",
+      "address": "6231 PGA Blvd Ste 104, Palm Beach Gardens, FL 33418",
+      "phone": "561-879-4505"
+    },
+    {
+      "id": "auth-alpharetta-ga-4920-atlanta-hwy",
+      "label": "Alpharetta, GA (4920 Atlanta Hwy)",
+      "address": "4920 Atlanta Hwy, Alpharetta, GA 30004",
+      "phone": "404-777-1927"
+    },
+    {
+      "id": "auth-atlanta-ga-1-glenlake-pkwy-ne-suite-650",
+      "label": "Atlanta, GA (1 Glenlake Pkwy NE Suite 650)",
+      "address": "1 Glenlake Pkwy NE Suite 650, Atlanta, GA 30328",
+      "phone": "(404) 806-8177"
+    },
+    {
+      "id": "auth-atlanta-ga-1372-peachtree-street",
+      "label": "Atlanta, GA (1372 Peachtree Street)",
+      "address": "1372 Peachtree Street, Atlanta, GA 30309",
+      "phone": "404-806-8188"
+    },
+    {
+      "id": "auth-johns-creek-ga-8465-holcomb-bridge-rd-ste-620",
+      "label": "Johns Creek, GA (8465 Holcomb Bridge Rd Ste 620)",
+      "address": "8465 Holcomb Bridge Rd Ste 620, Johns Creek, GA 30022",
+      "phone": "(404) 806-8188"
+    },
+    {
+      "id": "auth-marietta-ga-1860-sandy-plains-rd-204",
+      "label": "Marietta, GA (1860 Sandy Plains Rd #204)",
+      "address": "1860 Sandy Plains Rd #204, Marietta, GA 30066",
+      "phone": "(943) 203-1601"
+    },
+    {
+      "id": "auth-sugarhill-ga-1400-buford-hwy-ne-f-4",
+      "label": "Sugarhill, GA (1400 Buford Hwy NE,F-4)",
+      "address": "1400 Buford Hwy NE,F-4, Sugarhill, GA 30518",
+      "phone": "(943) 203-1223"
+    },
+    {
+      "id": "auth-honolulu-hi-500-ala-moana-blvd-ste-7400",
+      "label": "Honolulu, HI (500 Ala Moana Blvd., Ste 7400)",
+      "address": "500 Ala Moana Blvd., Ste 7400, Honolulu, HI 96813",
+      "phone": "(808) 940-0822"
+    },
+    {
+      "id": "auth-boise-id-950-bannock-st-ste-1100",
+      "label": "Boise, ID (950 Bannock St., Ste 1100)",
+      "address": "950 Bannock St., Ste 1100, Boise, ID 83702",
+      "phone": "406-205-1179"
+    },
+    {
+      "id": "auth-aurora-il-356-n-lake-st-suite-2",
+      "label": "Aurora, IL (356 N. Lake St., Suite 2)",
+      "address": "356 N. Lake St., Suite 2, Aurora, IL 60506",
+      "phone": "630-246-2365"
+    },
+    {
+      "id": "auth-chicago-il-22-w-washington-st-suite-1500-room-b",
+      "label": "Chicago, IL (22 W Washington St Suite 1500 Room B)",
+      "address": "22 W Washington St Suite 1500 Room B, Chicago, IL 60642",
+      "phone": "(312) 741-3684"
+    },
+    {
+      "id": "auth-chicago-il-6972-w-north-ave",
+      "label": "Chicago, IL (6972 W. North Ave.)",
+      "address": "6972 W. North Ave., Chicago, IL 60707",
+      "phone": "(312) 741-3462"
+    },
+    {
+      "id": "auth-elgin-il-244-south-randall-road",
+      "label": "Elgin, IL (244 South Randall Road)",
+      "address": "244 South Randall Road, Elgin, IL 60123",
+      "phone": "(224) 259-1933"
+    },
+    {
+      "id": "auth-waukegaan-il-458-n-green-bay-rd",
+      "label": "Waukegaan, IL (458 N Green Bay Rd)",
+      "address": "458 N Green Bay Rd, Waukegaan, IL 60085",
+      "phone": "847-864-7568"
+    },
+    {
+      "id": "auth-indianapolis-in-11715-fox-rd-suite-400",
+      "label": "Indianapolis, IN (11715 Fox Rd Suite 400)",
+      "address": "11715 Fox Rd Suite 400, Indianapolis, IN 46236",
+      "phone": "(317) 942-9975"
+    },
+    {
+      "id": "auth-indianapolis-in-9105-e-56th-st-suite-j",
+      "label": "Indianapolis, IN (9105 E 56th St suite J)",
+      "address": "9105 E 56th St suite J, Indianapolis, IN 46206",
+      "phone": "317-644-0251"
+    },
+    {
+      "id": "auth-des-moines-ia-699-walnut-st-ste-400",
+      "label": "Des Moines, IA (699 Walnut St., Ste 400)",
+      "address": "699 Walnut St., Ste 400, Des Moines, IA 50309",
+      "phone": "515-428-0923"
+    },
+    {
+      "id": "auth-wichita-ks-801-e-douglas-ave-2nd-fl",
+      "label": "Wichita, KS (801 E. Douglas Ave., 2nd Fl)",
+      "address": "801 E. Douglas Ave., 2nd Fl, Wichita, KS 67202",
+      "phone": "316-600-9292"
+    },
+    {
+      "id": "auth-lexington-ky-1040-monarch-st-1st-fl",
+      "label": "Lexington, KY (1040 Monarch St., 1st Fl.)",
+      "address": "1040 Monarch St., 1st Fl., Lexington, KY 40513",
+      "phone": "859-298-3463"
+    },
+    {
+      "id": "auth-louisville-ky-11492-bluegrass-pkwy-suite-134",
+      "label": "Louisville, KY (11492 Bluegrass Pkwy Suite #134)",
+      "address": "11492 Bluegrass Pkwy Suite #134, Louisville, KY 40299",
+      "phone": "502-220-4395"
+    },
+    {
+      "id": "auth-baton-rouge-la-6554-florida-blvd-suite-109",
+      "label": "Baton Rouge, LA (6554 Florida Blvd Suite #109)",
+      "address": "6554 Florida Blvd Suite #109, Baton Rouge, LA 70806",
+      "phone": "(225) 416-0411"
+    },
+    {
+      "id": "auth-lafayette-la-2865-ambassador-caffery-pkwy",
+      "label": "Lafayette, LA (2865 Ambassador Caffery Pkwy)",
+      "address": "2865 Ambassador Caffery Pkwy, Lafayette, LA 70506",
+      "phone": "(337) 399-0402"
+    },
+    {
+      "id": "auth-new-orleans-la-201-st-charles-ave-ste-2500",
+      "label": "New Orleans, LA (201 St. Charles Ave, Ste. 2500)",
+      "address": "201 St. Charles Ave, Ste. 2500, New Orleans, LA 70170",
+      "phone": "504-356-0533"
+    },
+    {
+      "id": "auth-portland-me-400-congress-st-ste-300",
+      "label": "Portland, ME (400 Congress St., Ste 300)",
+      "address": "400 Congress St., Ste 300, Portland, ME 04101",
+      "phone": "603-283-6455"
+    },
+    {
+      "id": "auth-baltimore-md-100-international-drive-23rd-floor",
+      "label": "Baltimore, MD (100 International Drive, 23rd Floor)",
+      "address": "100 International Drive, 23rd Floor, Baltimore, MD 21202",
+      "phone": "410-878-6417"
+    },
+    {
+      "id": "auth-boston-ma-37b-kerwin-st",
+      "label": "Boston, MA (37B Kerwin St)",
+      "address": "37B Kerwin St, Boston, MA 02116",
+      "phone": "(617) 275-8264"
+    },
+    {
+      "id": "auth-cambridge-ma-1-mifflin-place-ste-400",
+      "label": "Cambridge, MA (1 Mifflin Place, Ste. 400)",
+      "address": "1 Mifflin Place, Ste. 400, Cambridge, MA 02138",
+      "phone": "978-234-4664"
+    },
+    {
+      "id": "auth-malden-ma-51-pleasant-st",
+      "label": "Malden, MA (51 Pleasant St)",
+      "address": "51 Pleasant St, Malden, MA 02148",
+      "phone": "(781) 497-5128"
+    },
+    {
+      "id": "auth-medford-ma-200-rivers-edge-dr-ste-320",
+      "label": "Medford, MA (200 Rivers Edge Dr Ste 320)",
+      "address": "200 Rivers Edge Dr Ste 320, Medford, MA 02155",
+      "phone": "617-275-8266"
+    },
+    {
+      "id": "auth-detroit-mi-4801-w-vernor-highway",
+      "label": "Detroit, MI (4801 W Vernor Highway)",
+      "address": "4801 W Vernor Highway, Detroit, MI 48209",
+      "phone": "(231) 444-0900"
+    },
+    {
+      "id": "auth-lindstrom-mn-12818lakeblvd",
+      "label": "Lindstrom, MN (12818LAKEBLVD)",
+      "address": "12818LAKEBLVD, Lindstrom, MN 55045",
+      "phone": "(612) 778-9547"
+    },
+    {
+      "id": "auth-minneapolis-brooklyn-center-mn-3300-county-rd-10-suite-500g",
+      "label": "Minneapolis-Brooklyn Center, MN (3300 County Rd 10 SUITE 500G)",
+      "address": "3300 County Rd 10 SUITE 500G, Minneapolis-Brooklyn Center, MN 55429",
+      "phone": "612-286-0367"
+    },
+    {
+      "id": "auth-north-saint-paul-mn-2597-7th-ave-e",
+      "label": "North Saint Paul, MN (2597 7th Ave E)",
+      "address": "2597 7th Ave E, North Saint Paul, MN 55109",
+      "phone": "(651) 204-6715"
+    },
+    {
+      "id": "auth-saint-paul-mn-445-minnesota-st-ste-1500",
+      "label": "Saint Paul, MN (445 Minnesota St., Ste 1500)",
+      "address": "445 Minnesota St., Ste 1500, Saint Paul, MN 55101",
+      "phone": "651-273-2880"
+    },
+    {
+      "id": "auth-spring-lake-park-mn-933-manor-dr-ne",
+      "label": "Spring Lake Park, MN (933 Manor Dr. NE)",
+      "address": "933 Manor Dr. NE, Spring Lake Park, MN 55432",
+      "phone": "(612) 778-9540"
+    },
+    {
+      "id": "auth-jackson-ms-317-e-capitol-st-2nd-ste-200",
+      "label": "Jackson, MS (317 E Capitol St #2nd, Ste 200)",
+      "address": "317 E Capitol St #2nd, Ste 200, Jackson, MS 39201",
+      "phone": "601-806-6926"
+    },
+    {
+      "id": "auth-kansas-city-mo-107-w-9th-street-2nd-floor",
+      "label": "Kansas City, MO (107 W. 9th Street, 2nd Floor)",
+      "address": "107 W. 9th Street, 2nd Floor, Kansas City, MO 64105",
+      "phone": "816-249-2623"
+    },
+    {
+      "id": "auth-billings-mt-100-24th-street-west-1",
+      "label": "Billings, MT (100 24th Street West #1)",
+      "address": "100 24th Street West #1, Billings, MT 59102",
+      "phone": "(406) 480-8090"
+    },
+    {
+      "id": "auth-bozeman-mt-5-west-mendenhall-st-ste-202",
+      "label": "Bozeman, MT (5 West Mendenhall St., Ste 202)",
+      "address": "5 West Mendenhall St., Ste 202, Bozeman, MT 59715",
+      "phone": "406-290-3104"
+    },
+    {
+      "id": "auth-omaha-ne-1299-farnam-street-ste-300",
+      "label": "Omaha, NE (1299 Farnam Street, Ste 300)",
+      "address": "1299 Farnam Street, Ste 300, Omaha, NE 68102",
+      "phone": "402-408-9771"
+    },
+    {
+      "id": "auth-las-vegas-nv-2381-e-windmill-ln-ste-3",
+      "label": "Las Vegas, NV (2381 E Windmill Ln STE 3)",
+      "address": "2381 E Windmill Ln STE 3, Las Vegas, NV 89123",
+      "phone": "702-430-8874"
+    },
+    {
+      "id": "auth-las-vegas-nv-2675-s-jones-blvd",
+      "label": "Las Vegas, NV (2675 S Jones Blvd)",
+      "address": "2675 S Jones Blvd, Las Vegas, NV 89146",
+      "phone": "(702) 966-0166"
+    },
+    {
+      "id": "auth-las-vegas-nv-5155-blue-diamond-rd-102",
+      "label": "Las Vegas, NV (5155 Blue Diamond Rd #102)",
+      "address": "5155 Blue Diamond Rd #102, Las Vegas, NV 89139",
+      "phone": "(702) 297-7875"
+    },
+    {
+      "id": "auth-las-vegas-nv-7250-s-durango-dr-130",
+      "label": "Las Vegas, NV (7250 S Durango Dr. #130)",
+      "address": "7250 S Durango Dr. #130, Las Vegas, NV 89113",
+      "phone": "702-780-0739"
+    },
+    {
+      "id": "auth-las-vegas-nv-9205-west-russell-road-bldg-3-ste-240",
+      "label": "Las Vegas, NV (9205 West Russell Road, Bldg. 3, Ste. 240)",
+      "address": "9205 West Russell Road, Bldg. 3, Ste. 240, Las Vegas, NV 89148",
+      "phone": "(702) 430-8874"
+    },
+    {
+      "id": "auth-reno-nv-200-s-virginia-8th-fl",
+      "label": "Reno, NV (200 S. Virginia, 8th Fl.)",
+      "address": "200 S. Virginia, 8th Fl., Reno, NV 89501",
+      "phone": "775-241-4418"
+    },
+    {
+      "id": "auth-manchester-nh-1045-elm-st-ste-204",
+      "label": "Manchester, NH (1045 Elm St., Ste 204)",
+      "address": "1045 Elm St., Ste 204, Manchester, NH 03101",
+      "phone": "603-450-1163"
+    },
+    {
+      "id": "auth-newark-nj-1-gateway-center-ste-2600",
+      "label": "Newark, NJ (1 Gateway Center, Ste 2600)",
+      "address": "1 Gateway Center, Ste 2600, Newark, NJ 07102",
+      "phone": "973-329-0931"
+    },
+    {
+      "id": "auth-vineland-nj-1370-s-main-rd",
+      "label": "Vineland, NJ (1370 S Main Rd)",
+      "address": "1370 S Main Rd, Vineland, NJ 08360",
+      "phone": "(856) 563-8260"
+    },
+    {
+      "id": "auth-albuquerque-nm-100-sun-avenue-north-east",
+      "label": "Albuquerque, NM (100 Sun Avenue North East)",
+      "address": "100 Sun Avenue North East, Albuquerque, NM 87109",
+      "phone": "505-273-4857"
+    },
+    {
+      "id": "auth-larchmaont-ny-2005-palmer-ave",
+      "label": "Larchmaont, NY (2005 Palmer Ave)",
+      "address": "2005 Palmer Ave, Larchmaont, NY 10538",
+      "phone": "917-671-9837"
+    },
+    {
+      "id": "auth-new-york-ny-954-lexington-ave",
+      "label": "New York, NY (954 Lexington Ave)",
+      "address": "954 Lexington Ave, New York, NY 10021",
+      "phone": "646-688-4889"
+    },
+    {
+      "id": "auth-charlotte-nc-301-mccullough-drive-ste-400",
+      "label": "Charlotte, NC (301 McCullough Drive, Ste. 400)",
+      "address": "301 McCullough Drive, Ste. 400, Charlotte, NC 28262",
+      "phone": "704-248-0513"
+    },
+    {
+      "id": "auth-raleigh-nc-10911-raven-ridge-rd-103",
+      "label": "Raleigh, NC (10911 Raven Ridge Rd #103)",
+      "address": "10911 Raven Ridge Rd #103, Raleigh, NC 27614",
+      "phone": "984-228-6501"
+    },
+    {
+      "id": "auth-fargo-nd-19-8th-st-s",
+      "label": "Fargo, ND (19 8th St S)",
+      "address": "19 8th St S, Fargo, ND 58103",
+      "phone": "(701) 407-1074"
+    },
+    {
+      "id": "auth-cleveland-oh-29339-euclid-ave-301",
+      "label": "Cleveland, OH (29339 Euclid Ave #301)",
+      "address": "29339 Euclid Ave #301, Cleveland, OH 44092",
+      "phone": "216-345-4006"
+    },
+    {
+      "id": "auth-columbus-oh-1985-henderson-rd",
+      "label": "Columbus, OH (1985 Henderson Rd)",
+      "address": "1985 Henderson Rd, Columbus, OH 43220",
+      "phone": "614-407-7856"
+    },
+    {
+      "id": "auth-edmond-ok-3033-nw-178th-st-suite-b",
+      "label": "Edmond, OK (3033 NW 178th St, Suite B)",
+      "address": "3033 NW 178th St, Suite B, Edmond, OK 73012",
+      "phone": "(405) 984-4801"
+    },
+    {
+      "id": "auth-oklahoma-city-ok-101-park-avenue-ste-1300",
+      "label": "Oklahoma City, OK (101 Park Avenue, Ste. 1300)",
+      "address": "101 Park Avenue, Ste. 1300, Oklahoma City, OK 73102",
+      "phone": "405-251-9776"
+    },
+    {
+      "id": "auth-tulsa-ok-624-s-boston-ave-5th-fl",
+      "label": "Tulsa, OK (624 S Boston Ave., 5th Fl)",
+      "address": "624 S Boston Ave., 5th Fl, Tulsa, OK 74119",
+      "phone": "918-215-2575"
+    },
+    {
+      "id": "auth-portland-or-1050-sw-6th-avenue-ste-1100",
+      "label": "Portland, OR (1050 SW 6th Avenue, Ste. 1100)",
+      "address": "1050 SW 6th Avenue, Ste. 1100, Portland, OR 97204",
+      "phone": "503-758-6907"
+    },
+    {
+      "id": "auth-philadelphia-pa-1650-market-street-ste-3600",
+      "label": "Philadelphia, PA (1650 Market Street, Ste. 3600)",
+      "address": "1650 Market Street, Ste. 3600, Philadelphia, PA 19103",
+      "phone": "215-821-1055"
+    },
+    {
+      "id": "auth-providence-ri-10-dorrance-st-ste-700",
+      "label": "Providence, RI (10 Dorrance St., Ste 700)",
+      "address": "10 Dorrance St., Ste 700, Providence, RI 02903",
+      "phone": "401-405-4212"
+    },
+    {
+      "id": "auth-charleston-sc-170-meeting-st-ste-110",
+      "label": "Charleston, SC (170 Meeting St., Ste 110)",
+      "address": "170 Meeting St., Ste 110, Charleston, SC 29401",
+      "phone": "843-325-2031"
+    },
+    {
+      "id": "auth-columbia-sc-1320-main-st-ste-300",
+      "label": "Columbia, SC (1320 Main St., Ste 300)",
+      "address": "1320 Main St., Ste 300, Columbia, SC 29201",
+      "phone": "803-281-8052"
+    },
+    {
+      "id": "auth-sioux-falls-sd-101-s-reid-st-ste-307",
+      "label": "Sioux Falls, SD (101 S. Reid St., Ste 307)",
+      "address": "101 S. Reid St., Ste 307, Sioux Falls, SD 57103",
+      "phone": "605-534-1718"
+    },
+    {
+      "id": "auth-memphis-tn-5100-poplar-ave-27th-fl",
+      "label": "Memphis, TN (5100 Poplar Ave., 27th Fl.)",
+      "address": "5100 Poplar Ave., 27th Fl., Memphis, TN 38137",
+      "phone": "901-621-6909"
+    },
+    {
+      "id": "auth-memphis-tn-6074-apple-tree-dr-1",
+      "label": "Memphis, TN (6074 Apple Tree Dr #1)",
+      "address": "6074 Apple Tree Dr #1, Memphis, TN 38115",
+      "phone": "901-554-7974"
+    },
+    {
+      "id": "auth-nashville-tn-1161-murfreesboro-pike-ste-510",
+      "label": "Nashville, TN (1161 Murfreesboro Pike Ste 510)",
+      "address": "1161 Murfreesboro Pike Ste 510, Nashville, TN 37217",
+      "phone": "(615) 561-1881"
+    },
+    {
+      "id": "auth-nashville-tn-4015-travis-drive-suite-205",
+      "label": "Nashville, TN (4015 Travis Drive Suite #205)",
+      "address": "4015 Travis Drive Suite #205, Nashville, TN 37211",
+      "phone": "(615) 250-2453"
+    },
+    {
+      "id": "auth-austin-tx-111-congress-ave-ste-500",
+      "label": "Austin, TX (111 Congress Ave Ste. 500)",
+      "address": "111 Congress Ave Ste. 500, Austin, TX 78701",
+      "phone": "512-640-3438"
+    },
+    {
+      "id": "auth-bryan-tx-1716-briarcrest-drive-ste-300",
+      "label": "Bryan, TX (1716 Briarcrest Drive Ste. 300)",
+      "address": "1716 Briarcrest Drive Ste. 300, Bryan, TX 77802",
+      "phone": "979-246-4615"
+    },
+    {
+      "id": "auth-addison-tx-5015-addison-circle",
+      "label": "Addison, TX (5015 Addison Circle)",
+      "address": "5015 Addison Circle, Addison, TX 75001",
+      "phone": "(469) 993-0044"
+    },
+    {
+      "id": "auth-allen-tx-101-n-greenville-ave-c",
+      "label": "Allen, TX (101 N Greenville Ave C)",
+      "address": "101 N Greenville Ave C, Allen, TX 75002",
+      "phone": "(469) 943-2628"
+    },
+    {
+      "id": "auth-arlington-tx-1201-n-watson-rd-suite-250-a",
+      "label": "Arlington, TX (1201 N Watson Rd SUITE 250 A)",
+      "address": "1201 N Watson Rd SUITE 250 A, Arlington, TX 76006",
+      "phone": "(214) 764-0740"
+    },
+    {
+      "id": "auth-carrollton-tx-1846-e-rosemeade-pkwy",
+      "label": "Carrollton, TX (1846 E Rosemeade Pkwy)",
+      "address": "1846 E Rosemeade Pkwy, Carrollton, TX 75007",
+      "phone": "(469) 669-2093"
+    },
+    {
+      "id": "auth-dallas-tx-2807-allen-st",
+      "label": "Dallas, TX (2807 Allen St)",
+      "address": "2807 Allen St, Dallas, TX 75204",
+      "phone": "(214) 764-1220"
+    },
+    {
+      "id": "auth-dallas-tx-3767-forest-lane-ste-120",
+      "label": "Dallas, TX (3767 Forest Lane ste 120)",
+      "address": "3767 Forest Lane ste 120, Dallas, TX 75244",
+      "phone": "(972) 635-3730"
+    },
+    {
+      "id": "auth-dallas-tx-3839-mckinney-ave-155",
+      "label": "Dallas, TX (3839 McKinney Ave #155)",
+      "address": "3839 McKinney Ave #155, Dallas, TX 75204",
+      "phone": "(469) 669-2013"
+    },
+    {
+      "id": "auth-dallas-tx-4131-n-central-expy-suite-323",
+      "label": "Dallas, TX (4131 N Central Expy Suite 323)",
+      "address": "4131 N Central Expy Suite 323, Dallas, TX 75204",
+      "phone": "(469) 361-7030"
+    },
+    {
+      "id": "auth-dallas-tx-6333-e-mockingbird-ln-suite-147",
+      "label": "Dallas, TX (6333 E Mockingbird Ln Suite 147)",
+      "address": "6333 E Mockingbird Ln Suite 147, Dallas, TX 75214",
+      "phone": "(469) 669-2012"
+    },
+    {
+      "id": "auth-desoto-tx-1670-n-hampton-rd-ste-106",
+      "label": "Desoto, TX (1670 N Hampton Rd Ste 106)",
+      "address": "1670 N Hampton Rd Ste 106, Desoto, TX 75115",
+      "phone": "(469) 691-3707"
+    },
+    {
+      "id": "auth-fairview-tx-163-town-place",
+      "label": "Fairview, TX (163 Town Place)",
+      "address": "163 Town Place, Fairview, TX 75069",
+      "phone": "214-983-1313"
+    },
+    {
+      "id": "auth-fort-worth-tx-1918-ephriham-avenue",
+      "label": "Fort Worth, TX (1918 Ephriham Avenue)",
+      "address": "1918 Ephriham Avenue, Fort Worth, TX 76164",
+      "phone": "(817) 962-2500"
+    },
+    {
+      "id": "auth-fort-worth-tx-702-houston-street",
+      "label": "Fort Worth, TX (702 Houston Street)",
+      "address": "702 Houston Street, Fort Worth, TX 76102",
+      "phone": "817-984-3314"
+    },
+    {
+      "id": "auth-frisco-tx-5570-fm-423-250",
+      "label": "Frisco, TX (5570 FM 423 #250)",
+      "address": "5570 FM 423 #250, Frisco, TX 75036",
+      "phone": "469-253-0452"
+    },
+    {
+      "id": "auth-irving-tx-4020-n-macarthur-blvd-suite-122",
+      "label": "Irving, TX (4020 N MacArthur Blvd Suite 122)",
+      "address": "4020 N MacArthur Blvd Suite 122, Irving, TX 75038",
+      "phone": "(469) 691-3405"
+    },
+    {
+      "id": "auth-mansfield-tx-1301-e-debbie-ln",
+      "label": "Mansfield, TX (1301 E Debbie Ln)",
+      "address": "1301 E Debbie Ln, Mansfield, TX 76063",
+      "phone": "(682) 310-1836"
+    },
+    {
+      "id": "auth-mansfield-tx-1724-e-broad-st-128",
+      "label": "Mansfield, TX (1724 E Broad St #128)",
+      "address": "1724 E Broad St #128, Mansfield, TX 76063",
+      "phone": "(817) 527-5118"
+    },
+    {
+      "id": "auth-mckinney-tx-3001-s-hardin-blvd-110",
+      "label": "McKinney, TX (3001 S Hardin Blvd #110)",
+      "address": "3001 S Hardin Blvd #110, McKinney, TX 75070",
+      "phone": "(469) 333-6201"
+    },
+    {
+      "id": "auth-plano-tx-2701-w-15th-st",
+      "label": "Plano, TX (2701 W 15th St)",
+      "address": "2701 W 15th St, Plano, TX 75075",
+      "phone": "(469) 669-2038"
+    },
+    {
+      "id": "auth-plano-tx-4757-w-park-blvd-113",
+      "label": "Plano, TX (4757 W Park Blvd #113)",
+      "address": "4757 W Park Blvd #113, Plano, TX 75093",
+      "phone": "(469) 669-2023"
+    },
+    {
+      "id": "auth-plano-tx-6009-west-parker-road",
+      "label": "Plano, TX (6009 West Parker Road)",
+      "address": "6009 West Parker Road, Plano, TX 75093",
+      "phone": "(469) 333-8440"
+    },
+    {
+      "id": "auth-plano-tx-7801-alma-dr-105",
+      "label": "Plano, TX (7801 Alma Dr #105)",
+      "address": "7801 Alma Dr #105, Plano, TX 75025",
+      "phone": "(469) 691-2233"
+    },
+    {
+      "id": "auth-el-paso-tx-221-n-kansas-st-ste-700",
+      "label": "El Paso, TX (221 N. Kansas St., Ste 700)",
+      "address": "221 N. Kansas St., Ste 700, El Paso, TX 79901",
+      "phone": "915-219-5966"
+    },
+    {
+      "id": "auth-naples-tx-2220-logan-blvd-n-suite-806",
+      "label": "Naples, TX (2220 Logan Blvd N Suite 806)",
+      "address": "2220 Logan Blvd N Suite 806, Naples, TX 34119",
+      "phone": "(239) 291-9475"
+    },
+    {
+      "id": "auth-angleton-tx-1814-north-velasco-st",
+      "label": "Angleton, TX (1814 North Velasco St)",
+      "address": "1814 North Velasco St, Angleton, TX 77515",
+      "phone": "(979) 814-4011"
+    },
+    {
+      "id": "auth-atascocita-tx-17903-w-lake-houston-pkwy-ste-204",
+      "label": "Atascocita, TX (17903 W Lake Houston Pkwy Ste. 204)",
+      "address": "17903 W Lake Houston Pkwy Ste. 204, Atascocita, TX 77346",
+      "phone": "346-922-3173"
+    },
+    {
+      "id": "auth-bellaire-tx-6575-west-loop-south",
+      "label": "Bellaire, TX (6575 West Loop South)",
+      "address": "6575 West Loop South, Bellaire, TX 77401",
+      "phone": "832-844-3135"
+    },
+    {
+      "id": "auth-cypress-tx-15201-mason-road-1000",
+      "label": "Cypress, TX (15201 Mason Road #1000)",
+      "address": "15201 Mason Road #1000, Cypress, TX 77433",
+      "phone": "281-758-8044"
+    },
+    {
+      "id": "auth-houston-tx-1201-fannin-st",
+      "label": "Houston, TX (1201 Fannin St.)",
+      "address": "1201 Fannin St., Houston, TX 77002",
+      "phone": "832-844-3147"
+    },
+    {
+      "id": "auth-houston-tx-2656-s-loop-w-ste-350",
+      "label": "Houston, TX (2656 S Loop W Ste 350)",
+      "address": "2656 S Loop W Ste 350, Houston, TX 77054",
+      "phone": "832-990-2208"
+    },
+    {
+      "id": "auth-houston-tx-3139-w-holcombe",
+      "label": "Houston, TX (3139 W Holcombe)",
+      "address": "3139 W Holcombe, Houston, TX 77025",
+      "phone": "(713) 936-0772"
+    },
+    {
+      "id": "auth-houston-tx-363-n-sam-houston-pkwy-e",
+      "label": "Houston, TX (363 N Sam Houston Pkwy E)",
+      "address": "363 N Sam Houston Pkwy E, Houston, TX 77060",
+      "phone": "832-844-3138"
+    },
+    {
+      "id": "auth-houston-tx-5161-san-felipe-ste-320",
+      "label": "Houston, TX (5161 San Felipe Ste 320)",
+      "address": "5161 San Felipe Ste 320, Houston, TX 77056",
+      "phone": "832-844-3142"
+    },
+    {
+      "id": "auth-houston-tx-5300-n-braeswood-ste-4",
+      "label": "Houston, TX (5300 N Braeswood Ste 4)",
+      "address": "5300 N Braeswood Ste 4, Houston, TX 77096",
+      "phone": "(713) 984-4538"
+    },
+    {
+      "id": "auth-houston-tx-8145-hwy-6-s-suite-112",
+      "label": "Houston, TX (8145 HWY 6 S ,Suite 112)",
+      "address": "8145 HWY 6 S ,Suite 112, Houston, TX 77083",
+      "phone": "(832) 917-5383"
+    },
+    {
+      "id": "auth-houston-tx-9337-katy-freeway-ste-b",
+      "label": "Houston, TX (9337 Katy Freeway Ste B)",
+      "address": "9337 Katy Freeway Ste B, Houston, TX 77027",
+      "phone": "(713) 984-4530"
+    },
+    {
+      "id": "auth-houston-tx-957-e-nasa-parkway",
+      "label": "Houston, TX (957 E Nasa Parkway)",
+      "address": "957 E Nasa Parkway, Houston, TX 77024",
+      "phone": "(832) 917-5207"
+    },
+    {
+      "id": "auth-iowa-colony-tx-3233-meridiana-pkwy-suite-300",
+      "label": "Iowa Colony, TX (3233 Meridiana Pkwy Suite 300)",
+      "address": "3233 Meridiana Pkwy Suite 300, Iowa Colony, TX 77583",
+      "phone": "(281) 971-9647"
+    },
+    {
+      "id": "auth-katy-tx-1303-bear-hunters-dr",
+      "label": "Katy, TX (1303 Bear Hunters Dr)",
+      "address": "1303 Bear Hunters Dr, Katy, TX 77449",
+      "phone": "832-990-2152"
+    },
+    {
+      "id": "auth-katy-tx-1450-grand-parkway-south-suite-g",
+      "label": "Katy, TX (1450 Grand Parkway South Suite G)",
+      "address": "1450 Grand Parkway South Suite G, Katy, TX 77494",
+      "phone": "(281) 657-7117"
+    },
+    {
+      "id": "auth-katy-tx-2717-commercial-center-blvd",
+      "label": "Katy, TX (2717 Commercial Center Blvd.)",
+      "address": "2717 Commercial Center Blvd., Katy, TX 77494",
+      "phone": "832-844-3140"
+    },
+    {
+      "id": "auth-league-city-tx-2600-south-shore-boulevard",
+      "label": "League City, TX (2600 South Shore Boulevard)",
+      "address": "2600 South Shore Boulevard, League City, TX 77573",
+      "phone": "832-844-3145"
+    },
+    {
+      "id": "auth-pearland-tx-2880-broadway-bend-dr-building-1-12",
+      "label": "Pearland, TX (2880 Broadway Bend Dr Building 1 # 12)",
+      "address": "2880 Broadway Bend Dr Building 1 # 12, Pearland, TX 77584",
+      "phone": "832-844-3144"
+    },
+    {
+      "id": "auth-pearland-tx-8325-broadway-st-202",
+      "label": "Pearland, TX (8325 Broadway St #202)",
+      "address": "8325 Broadway St #202, Pearland, TX 77581",
+      "phone": "(713) 988-8535"
+    },
+    {
+      "id": "auth-sugar-land-tx-2245-texas-drive-ste-300",
+      "label": "Sugar Land, TX (2245 Texas Drive Ste. 300)",
+      "address": "2245 Texas Drive Ste. 300, Sugar Land, TX 77479",
+      "phone": "346-337-9520"
+    },
+    {
+      "id": "auth-texas-city-tx-2501-palmer-highway-ste-202a",
+      "label": "Texas City, TX (2501 Palmer highway STE 202A)",
+      "address": "2501 Palmer highway STE 202A, Texas City, TX 77590",
+      "phone": "409-900-2749"
+    },
+    {
+      "id": "auth-the-woodlands-tx-431-nursery-rd-c200",
+      "label": "The Woodlands, TX (431 Nursery Rd, C200)",
+      "address": "431 Nursery Rd, C200, The Woodlands, TX 77380",
+      "phone": "832-241-5094"
+    },
+    {
+      "id": "auth-san-antonio-tx-19179-blanco-rd-105",
+      "label": "San Antonio, TX (19179 Blanco Rd #105)",
+      "address": "19179 Blanco Rd #105, San Antonio, TX 78258",
+      "phone": "(830) 217-3916"
+    },
+    {
+      "id": "auth-salt-lake-city-ut-222-s-main-street",
+      "label": "Salt Lake City, UT (222 S. Main Street)",
+      "address": "222 S. Main Street, Salt Lake City, UT 84101",
+      "phone": "385-271-0190"
+    },
+    {
+      "id": "auth-richford-vt-328-s-main-st",
+      "label": "Richford, VT (328 S Main St)",
+      "address": "328 S Main St, Richford, VT 05476",
+      "phone": "(802) 266-0575"
+    },
+    {
+      "id": "auth-virginia-beach-va-780-lynnhaven-parkway-ste-400",
+      "label": "Virginia Beach, VA (780 Lynnhaven Parkway, Ste 400)",
+      "address": "780 Lynnhaven Parkway, Ste 400, Virginia Beach, VA 23452",
+      "phone": "757-561-2211"
+    },
+    {
+      "id": "auth-alexandria-va-950-north-washington-suite-345",
+      "label": "Alexandria, VA (950 North Washington Suite 345)",
+      "address": "950 North Washington Suite 345, Alexandria, VA 22314",
+      "phone": "(703) 842-9407"
+    },
+    {
+      "id": "auth-ashburn-va-20020-ashbrook-commons-plaza-suite-110",
+      "label": "Ashburn, VA (20020 Ashbrook Commons Plaza Suite 110)",
+      "address": "20020 Ashbrook Commons Plaza Suite 110, Ashburn, VA 20147",
+      "phone": "(703) 635-7799"
+    },
+    {
+      "id": "auth-milwaukee-wi-250-east-wisconsin-avenue-18th-floor",
+      "label": "Milwaukee, WI (250 East Wisconsin Avenue, 18th Floor)",
+      "address": "250 East Wisconsin Avenue, 18th Floor, Milwaukee, WI 53202",
+      "phone": "414-299-3810"
+    }
+  ]
+}

@@ -1,14 +1,12 @@
 import { useRef, useState } from 'react'
 import { InputFieldV2 } from '../../components/atoms/InputFieldV2.jsx'
 import { Calendar } from '../../components/molecules/Calendar.jsx'
-import { FormRow } from '../../components/molecules/FormRow.jsx'
 import { Card } from '../../components/organisms/Card.jsx'
 import { FormSection } from '../../components/organisms/FormSection.jsx'
 import {
   formatDisplayDate,
   parseDisplayDate,
   validatePassportBackDate,
-  validateTravelDate,
 } from '../../state/validation.js'
 import './TripDatesCard.css'
 
@@ -35,7 +33,7 @@ function DateField({
 
   return (
     <div
-      className={['date-field', open ? 'date-field--open' : ''].filter(Boolean).join(' ')}
+      className={['date-field', 'trip-dates__field', open ? 'date-field--open' : ''].filter(Boolean).join(' ')}
       ref={rootRef}
       onClick={(event) => {
         if (event.target.closest('.date-field__popover')) return
@@ -84,40 +82,26 @@ function DateField({
 
 export function TripDatesCard({
   passportBackDate,
-  travelDate,
   showErrors = false,
   onChange,
 }) {
   const [openField, setOpenField] = useState(null)
   const passportError = showErrors ? validatePassportBackDate(passportBackDate) : null
-  const travelError = showErrors ? validateTravelDate(travelDate) : null
 
   return (
     <Card>
-      <FormSection title="Trip dates">
-        <FormRow>
-          <DateField
-            id="passport-back-date"
-            label="Date you need the documents back"
-            required
-            value={passportBackDate}
-            errorMessage={passportError || ''}
-            open={openField === 'passport'}
-            onOpen={() => setOpenField('passport')}
-            onClose={() => setOpenField((current) => (current === 'passport' ? null : current))}
-            onChange={(value) => onChange('passportBackDate', value)}
-          />
-          <DateField
-            id="travel-date"
-            label="Travel date"
-            value={travelDate}
-            errorMessage={travelError || ''}
-            open={openField === 'travel'}
-            onOpen={() => setOpenField('travel')}
-            onClose={() => setOpenField((current) => (current === 'travel' ? null : current))}
-            onChange={(value) => onChange('travelDate', value)}
-          />
-        </FormRow>
+      <FormSection title="Timeline">
+        <DateField
+          id="passport-back-date"
+          label="Date you need the documents back"
+          required
+          value={passportBackDate}
+          errorMessage={passportError || ''}
+          open={openField === 'passport'}
+          onOpen={() => setOpenField('passport')}
+          onClose={() => setOpenField((current) => (current === 'passport' ? null : current))}
+          onChange={(value) => onChange('passportBackDate', value)}
+        />
       </FormSection>
     </Card>
   )

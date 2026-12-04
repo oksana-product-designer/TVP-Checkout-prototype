@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { initialOrder } from './initialOrder.js'
 import { getReviewDetails } from './reviewDetails.js'
+import { SHOW_DELIVERY_ADDRESS } from './validation.js'
 
 describe('review details', () => {
   it('reads the order into the review rows', () => {
@@ -16,6 +17,7 @@ describe('review details', () => {
       { id: 's1', kind: 'passport', serviceId: 'renewal' },
       { id: 's2', kind: 'visa', serviceId: 'uganda' },
       { id: 's3', kind: 'legalization', serviceId: '' },
+      { id: 's4', kind: 'translation', serviceId: 'arabic' },
     ]
     traveler.passportServiceIds = ['renewal']
     traveler.visaServiceIds = ['uganda']
@@ -31,7 +33,6 @@ describe('review details', () => {
     }
     order.delivery.inboundShippingId = 'fedex-2nd-day'
     order.delivery.returnShippingId = 'fedex-2nd-day'
-    order.delivery.note = 'Leave at the desk'
     order.delivery.address = {
       fullName: 'Cornelia Kovalenko',
       company: '',
@@ -46,33 +47,48 @@ describe('review details', () => {
 
     expect(details.trip).toEqual([
       { label: 'Documents back by', value: '01/12/2026' },
-      { label: 'Travel date', value: 'Not set' },
       { label: 'Corporate account', value: 'No' },
     ])
     expect(details.applicants[0]).toMatchObject({
       title: 'Applicant 1 · Cornelia Kovalenko',
       rows: [
         { label: 'Residence', value: 'United States of America, California' },
-        { label: 'Contact', value: 'cornelia.kovalenko@example.com · (415) 555 01 99' },
       ],
     })
     expect(details.services[0].rows).toEqual([
       { label: 'Passport renewal', value: '2 weeks · Passport Card added' },
       { label: 'Visa Uganda', value: 'Tourist · Single entry · 3 months · 2 weeks' },
-      { label: 'Legalization', value: 'Not provided' },
+      { label: 'Legalization', value: '1 document' },
+      { label: 'Translation Arabic', value: '1 page · Standard · 5-6 days' },
     ])
     expect(details.vip[0]).toEqual({ label: 'Package', value: 'No package' })
-    expect(details.vip[1].value).toContain('Document pre-check')
+    expect(details.vip).toHaveLength(1)
     expect(details.delivery.skipped).toBe(false)
     expect(details.delivery.rows).toEqual([
       { label: 'Sending to us', value: 'Fedex 2nd Day Shipping ($24)' },
       { label: 'Return to you', value: 'FedEx 2nd Day Shipping ($24)' },
-      {
+      ...(SHOW_DELIVERY_ADDRESS ? [{
         label: 'Address',
         value: 'Cornelia Kovalenko, 350 Mission Street, San Francisco, CA 94105, United States',
-      },
-      { label: 'Note', value: 'Leave at the desk' },
+      }] : []),
     ])
+  })
+
+  it('shows the chosen TVP offices instead of an address', () => {
+    const order = structuredClone(initialOrder)
+    const traveler = order.travelers[0]
+    traveler.serviceSelections = [{ id: 's1', kind: 'passport', serviceId: 'renewal' }]
+    traveler.passportServiceIds = ['renewal']
+    order.servicesByTraveler.t1.passport = [{ serviceId: 'renewal', pages: '28', processingSpeed: '2-weeks' }]
+    order.delivery.inboundShippingId = 'vip-office'
+    order.delivery.returnShippingId = 'return-vip-office'
+
+    const details = getReviewDetails(order)
+    const labels = details.delivery.rows.map((row) => row.label)
+
+    expect(labels).toContain('Drop-off location')
+    expect(labels).toContain('Pickup location')
+    expect(details.delivery.rows.find((row) => row.label === 'Drop-off location').value).toBe('Not provided')
   })
 
   it('uses the skip message when delivery is not required', () => {

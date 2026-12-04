@@ -43,3 +43,7 @@
 .traveler-service-card__rule {
   padding: var(--space-24) 0;
 }
+
+.service-block__add {
+  align-self: flex-start;
+}

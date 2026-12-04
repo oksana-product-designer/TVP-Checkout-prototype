@@ -5,7 +5,7 @@ import { FormRow } from '../../components/molecules/FormRow.jsx'
 import { FormSection } from '../../components/organisms/FormSection.jsx'
 import nationalities from '../../mocks/nationalities.json'
 import states from '../../mocks/states.json'
-import { formatPhone, validateField } from '../../state/validation.js'
+import { SHOW_APPLICANT_CONTACT, formatPhone, validateField } from '../../state/validation.js'
 import './TravelerDetailsSection.css'
 
 function fieldError(showErrors, traveler, field) {
@@ -71,7 +71,7 @@ export function TravelerDetailsSection({
           onChange={(event) => onChange('stateOfResidence', event.target.value)}
         />
       </FormRow>
-      {index === 0 ? (
+      {SHOW_APPLICANT_CONTACT && index === 0 ? (
         <>
           <FormRow>
             <InputField

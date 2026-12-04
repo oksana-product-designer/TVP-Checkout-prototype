@@ -44,28 +44,32 @@
 }
 
 .button-group-item--selected {
-  background-color: var(--color-surface-card);
+  background-color: var(--color-accent-primary);
   box-shadow: inset 0 0 0 var(--stroke-width) var(--color-accent-primary);
-  color: var(--color-accent-primary);
+  color: var(--color-text-on-dark);
   font-weight: var(--font-weight-semibold);
 }
 
 .button-group-item--selected:hover:not(:disabled) {
-  background-color: var(--color-accent-subtle);
+  background-color: var(--color-accent-hover);
   box-shadow: inset 0 0 0 var(--stroke-width) var(--color-accent-hover);
-  color: var(--color-accent-hover);
+  color: var(--color-text-on-dark);
 }
 
 .button-group-item--selected:active:not(:disabled) {
-  background-color: var(--color-accent-subtle);
+  background-color: var(--color-accent-pressed);
   box-shadow: inset 0 0 0 var(--stroke-width) var(--color-accent-pressed);
-  color: var(--color-accent-pressed);
+  color: var(--color-text-on-dark);
 }
 
 .button-group-item:disabled {
   box-shadow: inset 0 0 0 var(--stroke-width) var(--color-border-divider);
   color: var(--color-text-disabled);
   cursor: not-allowed;
+}
+
+.button-group-item--selected:disabled {
+  background-color: var(--color-border-divider);
 }
 
 .button-group-item:disabled .button-group-item__logo {

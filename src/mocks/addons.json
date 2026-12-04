@@ -4,5 +4,11 @@
     "label": "Add Passport Card (+$30)",
     "description": "Wallet-sized card for land and sea travel to Canada, Mexico, and the Caribbean",
     "price": 30
+  },
+  {
+    "id": "arrival-card",
+    "label": "Add Arrival Card (+$30)",
+    "description": "We fill in the arrival card your destination asks for, so it is ready before you land",
+    "price": 30
   }
 ]

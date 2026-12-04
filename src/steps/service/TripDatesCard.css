@@ -26,3 +26,14 @@
     justify-content: center;
   }
 }
+
+/* Only one date is left in the row: keep it at the width of a two-column field. */
+.trip-dates__field {
+  width: calc((100% - var(--space-field-gap)) / 2);
+}
+
+@media (max-width: 639px) {
+  .trip-dates__field {
+    width: 100%;
+  }
+}

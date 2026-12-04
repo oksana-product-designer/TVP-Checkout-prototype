@@ -36,7 +36,12 @@ export function TravelersStep({ attempted = false }) {
       const servicesByTraveler = Object.fromEntries(
         Object.entries(current.servicesByTraveler).map(([id, services]) => [
           id,
-          { ...services, passport: services.passport.map(keepSpeed), visa: services.visa.map(keepSpeed) },
+          {
+            ...services,
+            passport: services.passport.map(keepSpeed),
+            visa: services.visa.map(keepSpeed),
+            legalization: (services.legalization || []).map(keepSpeed),
+          },
         ]),
       )
       return { ...current, trip: { ...current.trip, [field]: value }, servicesByTraveler }
@@ -82,6 +87,27 @@ export function TravelersStep({ attempted = false }) {
   return (
     <>
       <AffiliateBanner />
+      <TripDatesCard
+        passportBackDate={order.trip.passportBackDate}
+        showErrors={attempted}
+        onChange={patchTrip}
+      />
+      <Card>
+        <div className="travelers-step__sections">
+        {order.travelers.map((traveler, index) => (
+          <TravelerDetailsSection
+            key={traveler.id}
+            traveler={traveler}
+            index={index}
+            count={order.travelers.length}
+            showErrors={attempted}
+            onChange={(field, value) => patchTraveler(traveler.id, { [field]: value })}
+            onAdd={addTraveler}
+            onRemove={() => setPendingRemoveId(traveler.id)}
+          />
+        ))}
+        </div>
+      </Card>
       <Card>
         <CorporateAccount
           hasAccount={order.corporate.hasAccount}
@@ -118,28 +144,6 @@ export function TravelersStep({ attempted = false }) {
             }))
           }}
         />
-      </Card>
-      <TripDatesCard
-        passportBackDate={order.trip.passportBackDate}
-        travelDate={order.trip.travelDate}
-        showErrors={attempted}
-        onChange={patchTrip}
-      />
-      <Card>
-        <div className="travelers-step__sections">
-        {order.travelers.map((traveler, index) => (
-          <TravelerDetailsSection
-            key={traveler.id}
-            traveler={traveler}
-            index={index}
-            count={order.travelers.length}
-            showErrors={attempted}
-            onChange={(field, value) => patchTraveler(traveler.id, { [field]: value })}
-            onAdd={addTraveler}
-            onRemove={() => setPendingRemoveId(traveler.id)}
-          />
-        ))}
-        </div>
       </Card>
       <ConfirmationDialog
         open={pendingRemoveId !== null}

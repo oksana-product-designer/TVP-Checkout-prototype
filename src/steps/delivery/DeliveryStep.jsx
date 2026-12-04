@@ -1,32 +1,50 @@
-import { useEffect, useState } from 'react'
-import { Button } from '../../components/atoms/Button.jsx'
+import { useEffect } from 'react'
 import { InputField } from '../../components/atoms/InputField.jsx'
-import { TextLink } from '../../components/atoms/TextLink.jsx'
 import { FormRow } from '../../components/molecules/FormRow.jsx'
 import { Card } from '../../components/organisms/Card.jsx'
 import { FormSection } from '../../components/organisms/FormSection.jsx'
 import cities from '../../mocks/cities.json'
 import shippingMethods from '../../mocks/shipping-methods.json'
 import states from '../../mocks/states.json'
+import tvpLocations from '../../mocks/tvp-locations.json'
 import { prefillDelivery } from '../../state/deliveryPrefill.js'
 import { useOrder } from '../../state/useOrder.js'
-import { addressRequired, deliveryErrors, deliveryRequired, deliverySkippedMessage, formatPhone, formatZip, validateField, validateFullName } from '../../state/validation.js'
+import {
+  addressRequired,
+  deliveryErrors,
+  deliveryRequired,
+  deliverySkippedMessage,
+  dropOffLocations,
+  formatPhone,
+  formatZip,
+  pickupLocations,
+  returnShippingOptions,
+  validateField,
+  validateFullName,
+} from '../../state/validation.js'
 import './DeliveryStep.css'
+
+// The placeholder names the list, so the user can tell VIP offices from authorized locations.
+function locationPlaceholder(list) {
+  return list === tvpLocations.vipOffices ? 'Search VIP offices' : 'Search authorized locations'
+}
 
 export function DeliveryStep({ attempted = false }) {
   const { order, setOrder } = useOrder()
   const delivery = order.delivery
   const address = delivery.address
-  const note = String(delivery.note || '')
-  const [noteOpen, setNoteOpen] = useState(() => Boolean(note.trim()))
   const addressActive = addressRequired(delivery)
   const errors = attempted ? deliveryErrors(order) : {}
   const phoneMessage = validateField('phone', address.phone)
   const phoneError = addressActive && phoneMessage && (attempted || address.phone) ? phoneMessage : ''
   const nameMessage = validateFullName(address.fullName)
   const nameError = addressActive && nameMessage && (attempted || address.fullName) ? nameMessage : ''
-  const showNote = noteOpen || Boolean(note.trim())
   const required = deliveryRequired(order)
+  const dropOffList = dropOffLocations(delivery)
+  const pickupList = pickupLocations(delivery)
+  const locationsTitle = dropOffList && pickupList
+    ? 'Drop-off and pickup'
+    : dropOffList ? 'Drop-off location' : 'Pickup location'
 
   useEffect(() => {
     if (!required) return
@@ -40,10 +58,34 @@ export function DeliveryStep({ attempted = false }) {
     }))
   }
 
-  function removeNote() {
-    setNoteOpen(false)
-    patchDelivery({ note: '' })
+  // Keeps the chosen locations valid for the current methods, and fills an empty pickup location
+  // with the drop-off location when that office is offered for the return too.
+  function patchMethods(patch) {
+    setOrder((current) => {
+      const next = { ...current.delivery, ...patch }
+      const dropOff = dropOffLocations(next)
+      const pickup = pickupLocations(next)
+      if (!dropOff?.some((item) => item.id === next.dropOffLocationId)) next.dropOffLocationId = ''
+      if (!pickup?.some((item) => item.id === next.pickupLocationId)) next.pickupLocationId = ''
+      if (!next.pickupLocationId && pickup?.some((item) => item.id === next.dropOffLocationId)) {
+        next.pickupLocationId = next.dropOffLocationId
+      }
+      return { ...current, delivery: next }
+    })
   }
+
+  // A new drop-off location also updates the pickup location while the two still match (or pickup is empty).
+  function chooseDropOff(id) {
+    setOrder((current) => {
+      const previous = current.delivery.dropOffLocationId
+      const next = { ...current.delivery, dropOffLocationId: id }
+      const pickup = pickupLocations(next)
+      const pickupFollows = !next.pickupLocationId || next.pickupLocationId === previous
+      if (pickupFollows && pickup?.some((item) => item.id === id)) next.pickupLocationId = id
+      return { ...current, delivery: next }
+    })
+  }
+
 
   function patchAddress(patch) {
     setOrder((current) => ({
@@ -77,7 +119,7 @@ export function DeliveryStep({ attempted = false }) {
               options={shippingMethods.inbound}
               placeholder="Select"
               errorMessage={errors.inboundShippingId || ''}
-              onChange={(event) => patchDelivery({ inboundShippingId: event.target.value })}
+              onChange={(event) => patchMethods({ inboundShippingId: event.target.value })}
             />
             <InputField
               className="delivery-step__method"
@@ -85,14 +127,50 @@ export function DeliveryStep({ attempted = false }) {
               label="How should we return them?"
               required
               value={delivery.returnShippingId}
-              options={shippingMethods.return}
+              options={returnShippingOptions()}
               placeholder="Select"
               errorMessage={errors.returnShippingId || ''}
-              onChange={(event) => patchDelivery({ returnShippingId: event.target.value })}
+              onChange={(event) => patchMethods({ returnShippingId: event.target.value })}
             />
           </FormRow>
         </FormSection>
       </Card>
+      {dropOffList || pickupList ? (
+        <Card>
+          <FormSection title={locationsTitle}>
+            {/* A single location sits in the left column; an empty slot after it keeps it at half width. */}
+            <FormRow>
+              {dropOffList ? (
+                <InputField
+                  className="delivery-step__method"
+                  type="Select"
+                  label="Drop-off location"
+                  required
+                  value={delivery.dropOffLocationId}
+                  options={dropOffList}
+                  placeholder={locationPlaceholder(dropOffList)}
+                  errorMessage={errors.dropOffLocationId || ''}
+                  onChange={(event) => chooseDropOff(event.target.value)}
+                />
+              ) : null}
+              {pickupList ? (
+                <InputField
+                  className="delivery-step__method"
+                  type="Select"
+                  label="Pickup location"
+                  required
+                  value={delivery.pickupLocationId}
+                  options={pickupList}
+                  placeholder={locationPlaceholder(pickupList)}
+                  errorMessage={errors.pickupLocationId || ''}
+                  onChange={(event) => patchDelivery({ pickupLocationId: event.target.value })}
+                />
+              ) : null}
+              {dropOffList && pickupList ? null : <div className="delivery-step__slot" aria-hidden="true" />}
+            </FormRow>
+          </FormSection>
+        </Card>
+      ) : null}
       {addressActive ? (
       <Card>
         <FormSection title="Delivery address">
@@ -159,28 +237,6 @@ export function DeliveryStep({ attempted = false }) {
               onChange={(event) => patchAddress({ zip: formatZip(event.target.value) })}
             />
           </FormRow>
-          {showNote ? (
-            <div className="delivery-step__extra">
-              <InputField
-                label="Note to the order"
-                value={note}
-                onChange={(event) => patchDelivery({ note: event.target.value })}
-              />
-              <Button
-                type="Link danger"
-                label="Remove"
-                showLeadingIcon
-                leadingIcon="x"
-                className="delivery-step__remove"
-                onClick={removeNote}
-              />
-            </div>
-          ) : (
-            <TextLink
-              label="Add a note to the order"
-              onClick={() => setNoteOpen(true)}
-            />
-          )}
         </FormSection>
       </Card>
       ) : null}

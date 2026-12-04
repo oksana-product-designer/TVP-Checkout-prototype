@@ -9,16 +9,27 @@ import { Card } from '../../components/organisms/Card.jsx'
 import { ConfirmationDialog } from '../../components/organisms/ConfirmationDialog.jsx'
 import { FormSection } from '../../components/organisms/FormSection.jsx'
 import passportServices from '../../mocks/passport-services.json'
+import translation from '../../mocks/translation.json'
 import visaServices from '../../mocks/visa-services.json'
-import { selectionsOf } from '../../state/initialOrder.js'
-import { DEFAULT_PASSPORT_PAGES, serviceRows, travelerServiceErrorCount } from '../../state/validation.js'
+import { blankLegalization, blankTranslation, selectionsOf } from '../../state/initialOrder.js'
+import { serviceRows, travelerServiceErrorCount } from '../../state/validation.js'
+import { LegalizationServiceSection } from './LegalizationServiceSection.jsx'
+import { TranslationServiceSection } from './TranslationServiceSection.jsx'
 import { PassportServiceSection } from './PassportServiceSection.jsx'
 import { VisaServiceSection } from './VisaServiceSection.jsx'
-import { MAX_SERVICES, selectionsInChoiceOrder, SERVICE_CHOICES } from './serviceChoices.js'
+import { chosenKindCount, MAX_SERVICES, selectionsInChoiceOrder, SERVICE_CHOICES } from './serviceChoices.js'
 import './TravelerServiceCard.css'
 
 const passportById = Object.fromEntries(passportServices.map((service) => [service.id, service]))
 const visaById = Object.fromEntries(visaServices.map((service) => [service.id, service]))
+
+// Services an Applicant can choose more than once, with the link that adds another box.
+const REPEATABLE = {
+  passport: { options: passportServices, addLabel: 'Add another passport service' },
+  visa: { options: visaServices, addLabel: 'Add another visa' },
+}
+
+const BOXED_KINDS = ['passport', 'visa', 'legalization', 'translation']
 
 function errorBadgeLabel(count) {
   return count === 1 ? '1 error' : `${count} errors`
@@ -28,29 +39,22 @@ function serviceIsFilled(selection) {
   return Boolean(selection.serviceId)
 }
 
-function detailsAreFilled(kind, row) {
-  if (!row) return false
-  if (kind === 'passport') {
-    return Boolean(row.processingSpeed)
-      || Boolean(row.passportCard)
-      || (Boolean(row.pages) && row.pages !== DEFAULT_PASSPORT_PAGES)
-  }
-  if (kind === 'visa') {
-    return Boolean(row.visaType || row.processingSpeed || row.entries || row.validityPeriod)
-  }
-  return false
-}
-
 function ServiceDetails({
   selection,
+  title,
+  options,
   rows,
   showErrors,
+  addLabel,
+  onAdd,
   onChoose,
   onRemove,
   onPassportChange,
   onVisaChange,
+  onLegalizationChange,
+  onTranslationChange,
 }) {
-  const countryError = showErrors && selection.kind === 'visa' && !selection.serviceId
+  const countryError = showErrors && (selection.kind === 'visa' || selection.kind === 'legalization') && !selection.serviceId
     ? 'Select a country'
     : ''
   const passportChoiceError = showErrors && selection.kind === 'passport' && !selection.serviceId
@@ -61,8 +65,7 @@ function ServiceDetails({
     : null
   const passport = selection.kind === 'passport' ? passportById[selection.serviceId] : null
   const visa = selection.kind === 'visa' ? visaById[selection.serviceId] : null
-  const serviceTitle = SERVICE_CHOICES.find((choice) => choice.kind === selection.kind)?.label
-  const choiceLocked = detailsAreFilled(selection.kind, row)
+  const serviceTitle = title || SERVICE_CHOICES.find((choice) => choice.kind === selection.kind)?.label
 
   return (
     <div className="service-block">
@@ -84,9 +87,8 @@ function ServiceDetails({
             type="Select"
             label="Select a passport service"
             required
-            disabled={choiceLocked}
             value={selection.serviceId}
-            options={passportServices}
+            options={options || passportServices}
             placeholder="Select"
             errorMessage={passportChoiceError}
             onChange={(event) => onChoose(selection.id, event.target.value)}
@@ -97,9 +99,8 @@ function ServiceDetails({
             type="Select"
             label="Select a country"
             required
-            disabled={choiceLocked}
             value={selection.serviceId}
-            options={visaServices}
+            options={options || visaServices}
             placeholder="Select"
             errorMessage={countryError}
             onChange={(event) => onChoose(selection.id, event.target.value)}
@@ -124,6 +125,60 @@ function ServiceDetails({
             onChange={(patch) => onVisaChange(selection.serviceId, patch)}
           />
         ) : null}
+        {selection.kind === 'legalization' ? (
+          <>
+            <LegalizationServiceSection
+              countryField={(
+                <InputField
+                  type="Select"
+                  label="Documents to be used in"
+                  required
+                  value={selection.serviceId}
+                  options={options || visaServices}
+                  placeholder="Select"
+                  errorMessage={countryError}
+                  onChange={(event) => onChoose(selection.id, event.target.value)}
+                />
+              )}
+              selection={selection}
+              service={rows.legalization?.find((item) => item.selectionId === selection.id)
+                || blankLegalization(selection.id)}
+              showErrors={showErrors}
+              onChange={(patch) => onLegalizationChange(selection.id, patch)}
+            />
+          </>
+        ) : null}
+        {selection.kind === 'translation' ? (
+          <TranslationServiceSection
+            languageField={(
+              <InputField
+                type="Select"
+                label="Language (English from/to)"
+                required
+                value={selection.serviceId}
+                options={translation.languages}
+                placeholder="Select"
+                errorMessage={showErrors && !selection.serviceId ? 'Select a language' : ''}
+                onChange={(event) => onChoose(selection.id, event.target.value)}
+              />
+            )}
+            selection={selection}
+            service={rows.translation?.find((item) => item.selectionId === selection.id)
+              || blankTranslation(selection.id)}
+            showErrors={showErrors}
+            onChange={(patch) => onTranslationChange(selection.id, patch)}
+          />
+        ) : null}
+        {onAdd ? (
+          <Button
+            className="service-block__add"
+            type="Link accent"
+            label={addLabel}
+            showTrailingIcon
+            trailingIcon="plus"
+            onClick={onAdd}
+          />
+        ) : null}
       </FormSection>
     </div>
   )
@@ -133,34 +188,85 @@ function ServiceEditor({
   traveler,
   showErrors,
   onToggleService,
+  onAddSelection,
+  onRemoveSelection,
   onChoose,
   onPassportChange,
   onVisaChange,
+  onLegalizationChange,
+  onTranslationChange,
   rows,
 }) {
   const errorId = useId()
-  const [pendingRemoveId, setPendingRemoveId] = useState(null)
+  // { kind } when a chip is unselected (removes every service of that kind), { id } for one block's Remove.
+  const [pendingRemove, setPendingRemove] = useState(null)
   const selections = selectionsOf(traveler)
   const chosen = selectionsInChoiceOrder(selections)
-  const visible = chosen.filter((selection) => selection.kind === 'passport' || selection.kind === 'visa')
-  const pending = visible.find((selection) => selection.id === pendingRemoveId) || null
-  const pendingTitle = SERVICE_CHOICES.find((choice) => choice.kind === pending?.kind)?.label || 'service'
-  const atLimit = selections.length >= MAX_SERVICES
+  const visible = chosen.filter((selection) => BOXED_KINDS.includes(selection.kind))
+  const ofKind = (kind) => visible.filter((selection) => selection.kind === kind)
+  const atLimit = chosenKindCount(selections) >= MAX_SERVICES
   const choiceError = showErrors && selections.length === 0 ? 'Select services to get started' : ''
 
-  function removeService(selection) {
-    const choice = SERVICE_CHOICES.find((item) => item.kind === selection.kind)
-    if (!choice) return
-    onToggleService(traveler.id, choice)
-    setPendingRemoveId(null)
+  function blockTitle(selection) {
+    const label = SERVICE_CHOICES.find((choice) => choice.kind === selection.kind)?.label || 'Service'
+    const same = ofKind(selection.kind)
+    if (!REPEATABLE[selection.kind] || same.length < 2) return label
+    return `${label} ${same.indexOf(selection) + 1}`
   }
 
-  function requestRemove(selection) {
-    if (serviceIsFilled(selection)) {
-      setPendingRemoveId(selection.id)
+  const pendingSelection = pendingRemove?.id
+    ? visible.find((selection) => selection.id === pendingRemove.id) || null
+    : null
+  const pendingTitle = pendingSelection
+    ? blockTitle(pendingSelection)
+    : SERVICE_CHOICES.find((choice) => choice.kind === pendingRemove?.kind)?.label || 'service'
+
+  function removeKind(kind) {
+    const choice = SERVICE_CHOICES.find((item) => item.kind === kind)
+    if (choice) onToggleService(traveler.id, choice)
+    setPendingRemove(null)
+  }
+
+  function removeOne(selection) {
+    // Removing the only service of a kind is the same as unselecting its chip.
+    if (selections.filter((item) => item.kind === selection.kind).length < 2) removeKind(selection.kind)
+    else onRemoveSelection(traveler.id, selection.id)
+    setPendingRemove(null)
+  }
+
+  function requestRemoveKind(kind) {
+    if (selections.some((item) => item.kind === kind && serviceIsFilled(item))) {
+      setPendingRemove({ kind })
       return
     }
-    removeService(selection)
+    removeKind(kind)
+  }
+
+  function requestRemoveOne(selection) {
+    if (serviceIsFilled(selection)) {
+      setPendingRemove({ id: selection.id })
+      return
+    }
+    removeOne(selection)
+  }
+
+  // Each box offers only the services (or countries) not chosen in the other boxes of its kind.
+  function optionsFor(selection) {
+    const repeatable = REPEATABLE[selection.kind]
+    if (!repeatable) return undefined
+    const takenElsewhere = new Set(ofKind(selection.kind)
+      .filter((item) => item.id !== selection.id && item.serviceId)
+      .map((item) => item.serviceId))
+    return repeatable.options.filter((service) => !takenElsewhere.has(service.id))
+  }
+
+  function addHandlerFor(selection) {
+    const repeatable = REPEATABLE[selection.kind]
+    if (!repeatable) return undefined
+    const same = ofKind(selection.kind)
+    const isLast = same[same.length - 1] === selection
+    if (!isLast || same.length >= repeatable.options.length) return undefined
+    return () => onAddSelection(traveler.id, selection.kind)
   }
 
   return (
@@ -181,7 +287,7 @@ function ServiceEditor({
                 selected={Boolean(selected)}
                 disabled={!selected && atLimit}
                 onClick={() => {
-                  if (selected) requestRemove(selected)
+                  if (selected) requestRemoveKind(choice.kind)
                   else onToggleService(traveler.id, choice)
                 }}
               />
@@ -196,21 +302,30 @@ function ServiceEditor({
         <ServiceDetails
           key={selection.id}
           selection={selection}
+          title={blockTitle(selection)}
+          options={optionsFor(selection)}
           rows={rows}
           showErrors={showErrors}
+          addLabel={REPEATABLE[selection.kind]?.addLabel}
+          onAdd={addHandlerFor(selection)}
           onChoose={(selectionId, serviceId) => onChoose(traveler.id, selectionId, serviceId)}
-          onRemove={() => requestRemove(selection)}
+          onRemove={() => requestRemoveOne(selection)}
           onPassportChange={(serviceId, patch) => onPassportChange(traveler.id, serviceId, patch)}
           onVisaChange={(serviceId, patch) => onVisaChange(traveler.id, serviceId, patch)}
+          onLegalizationChange={(selectionId, patch) => onLegalizationChange(traveler.id, selectionId, patch)}
+          onTranslationChange={(selectionId, patch) => onTranslationChange(traveler.id, selectionId, patch)}
         />
       ))}
       <ConfirmationDialog
-        open={pending !== null}
+        open={pendingRemove !== null}
         title={`Remove ${pendingTitle}?`}
         message="The details you entered for this service will be deleted. This cannot be undone."
         confirmLabel="Remove service"
-        onCancel={() => setPendingRemoveId(null)}
-        onConfirm={() => removeService(pending)}
+        onCancel={() => setPendingRemove(null)}
+        onConfirm={() => {
+          if (pendingSelection) removeOne(pendingSelection)
+          else if (pendingRemove?.kind) removeKind(pendingRemove.kind)
+        }}
       />
     </div>
   )
@@ -225,9 +340,13 @@ export function TravelerServiceCard({
   showErrors = false,
   onToggle,
   onToggleService,
+  onAddSelection,
+  onRemoveSelection,
   onChoose,
   onPassportChange,
   onVisaChange,
+  onLegalizationChange,
+  onTranslationChange,
 }) {
   const panelId = useId()
   const rows = serviceRows(order, traveler)
@@ -250,9 +369,13 @@ export function TravelerServiceCard({
       rows={rows}
       showErrors={showErrors}
       onToggleService={onToggleService}
+      onAddSelection={onAddSelection}
+      onRemoveSelection={onRemoveSelection}
       onChoose={onChoose}
       onPassportChange={onPassportChange}
       onVisaChange={onVisaChange}
+      onLegalizationChange={onLegalizationChange}
+      onTranslationChange={onTranslationChange}
     />
   )
 

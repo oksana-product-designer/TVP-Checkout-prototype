@@ -15,6 +15,7 @@ export function Checkbox({
   titleInfoIcon = false,
   infoText = '',
   infoLabel = '',
+  trailing = null,
   errorMessage,
   disabled = false,
   className = '',
@@ -92,6 +93,7 @@ export function Checkbox({
             id={`${inputId}-info`}
           />
         ) : null}
+        {trailing}
       </div>
 
       {showDescription && description ? (

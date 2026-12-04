@@ -50,7 +50,20 @@ export function emptyServices() {
   return {
     passport: [],
     visa: [],
+    legalization: [],
+    translation: [],
   }
+}
+
+// A Legalization box keeps its country on the selection (serviceId) and its other fields here,
+// keyed by the selection, because two boxes may use the same country.
+export function blankLegalization(selectionId) {
+  return { selectionId, documents: '1', processingSpeed: '', description: '' }
+}
+
+// A Translation box keeps its language on the selection (serviceId) and its other fields here.
+export function blankTranslation(selectionId) {
+  return { selectionId, pages: '1', level: 'standard', description: '' }
 }
 
 export const initialOrder = {
@@ -63,19 +76,20 @@ export const initialOrder = {
   travelers: [createTraveler('t1')],
   trip: {
     passportBackDate: '',
-    travelDate: '',
   },
   servicesByTraveler: {
     t1: emptyServices(),
   },
   vipPackageId: '',
   additionalServices: Object.fromEntries(additionalServiceList.map((service) => [service.id, true])),
+  note: '',
   delivery: {
     inboundShippingId: '',
     returnShippingId: '',
+    dropOffLocationId: '',
+    pickupLocationId: '',
     addressPrefilled: false,
     corporatePrefilled: '',
-    note: '',
     address: {
       fullName: '',
       phone: '',
@@ -88,7 +102,7 @@ export const initialOrder = {
     },
   },
   payment: {
-    method: 'card',
+    method: '',
     cardNumber: '',
     expiration: '',
     cvv: '',

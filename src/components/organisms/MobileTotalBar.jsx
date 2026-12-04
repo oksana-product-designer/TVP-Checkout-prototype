@@ -147,10 +147,10 @@ export function MobileTotalBar({
     return () => media.removeEventListener('change', onChange)
   }, [])
 
-  function toggleGroup(id) {
+  function toggleGroup(id, open) {
     setOpenGroups((current) => ({
       ...current,
-      [id]: !current[id],
+      [id]: open ?? !current[id],
     }))
   }
 

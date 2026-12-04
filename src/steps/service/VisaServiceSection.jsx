@@ -1,9 +1,14 @@
+import { Checkbox } from '../../components/atoms/Checkbox.jsx'
 import { InputField } from '../../components/atoms/InputField.jsx'
 import { FormRow } from '../../components/molecules/FormRow.jsx'
 import { FormSection } from '../../components/organisms/FormSection.jsx'
+import addons from '../../mocks/addons.json'
 import { getSpeedOptions } from '../../state/processingSpeeds.js'
 import { useOrder } from '../../state/useOrder.js'
 import { visaFieldError } from '../../state/validation.js'
+import './VisaServiceSection.css'
+
+const arrivalCard = addons.find((item) => item.id === 'arrival-card')
 
 export function VisaServiceSection({
   visa,
@@ -68,6 +73,18 @@ export function VisaServiceSection({
           onChange={(event) => onChange({ validityPeriod: event.target.value })}
         />
       </FormRow>
+      {arrivalCard ? (
+        <Checkbox
+          className="visa-service__addon"
+          showTitle
+          title="Additional services"
+          label={arrivalCard.label}
+          description={arrivalCard.description}
+          showDescription
+          checked={Boolean(service.arrivalCard)}
+          onChange={(event) => onChange({ arrivalCard: event.target.checked })}
+        />
+      ) : null}
     </FormSection>
   )
 }

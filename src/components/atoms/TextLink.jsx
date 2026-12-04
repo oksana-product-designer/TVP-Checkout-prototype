@@ -4,11 +4,12 @@ export function TextLink({
   label,
   href,
   disabled = false,
+  size = 'Default',
   className = '',
   onClick,
   ...rest
 }) {
-  const classes = ['text-link', className].filter(Boolean).join(' ')
+  const classes = ['text-link', size === 'Small' ? 'text-link--small' : '', className].filter(Boolean).join(' ')
 
   if (href && !disabled) {
     return (

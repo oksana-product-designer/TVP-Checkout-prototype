@@ -1,0 +1,13 @@
+.legalization-service {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-field-gap);
+  width: 100%;
+}
+
+/* Keeps the country at half width on desktop; not needed when fields stack. */
+@media (max-width: 639px) {
+  .legalization-service__slot {
+    display: none;
+  }
+}

@@ -1,6 +1,11 @@
 .button-group {
   display: flex;
   align-items: stretch;
-  gap: var(--space-16);
+  gap: var(--space-8);
   width: 100%;
+}
+
+/* A group that spans the full width of its section keeps the wider 16 gap. */
+.button-group--full-width {
+  gap: var(--space-16);
 }

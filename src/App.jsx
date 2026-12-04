@@ -41,10 +41,10 @@ function App() {
   const checkingOut = step !== 'placed'
   const showDesktopSummary = checkingOut && !mobile
 
-  function toggleGroup(id) {
+  function toggleGroup(id, open) {
     setOpenGroups((current) => ({
       ...current,
-      [id]: !current[id],
+      [id]: open ?? !current[id],
     }))
   }
 
@@ -136,7 +136,7 @@ function App() {
       {step === 3 ? <VipStep /> : null}
       {step === 4 ? <DeliveryStep attempted={attempted} /> : null}
       {step === 5 ? <ReviewStep onEdit={leaveStep} /> : null}
-      {step === 6 ? <PaymentStep attempted={attempted} /> : null}
+      {step === 6 ? <PaymentStep attempted={attempted} revealToken={revealToken} /> : null}
       {step === 'placed' ? <OrderPlaced onHome={handleHome} /> : null}
     </CheckoutLayout>
   )

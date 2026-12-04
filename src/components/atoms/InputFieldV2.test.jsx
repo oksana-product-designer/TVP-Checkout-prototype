@@ -11,7 +11,7 @@ const LABEL = 'Date you need the documents back'
 afterEach(cleanup)
 
 function TripDatesHarness() {
-  const [trip, setTrip] = useState({ passportBackDate: '', travelDate: '' })
+  const [trip, setTrip] = useState({ passportBackDate: '' })
   return (
     <TripDatesCard
       {...trip}
@@ -57,13 +57,12 @@ describe('InputFieldV2', () => {
     expect(screen.getByRole('textbox')).toHaveValue('25/12/2099')
   })
 
-  it('uses V2 for both trip-date fields and preserves slash-separated values', async () => {
+  it('uses V2 for the trip-date field and preserves slash-separated values', async () => {
     const user = userEvent.setup()
     render(<TripDatesHarness />)
     const field = screen.getByRole('textbox', { name: LABEL })
-    const optional = screen.getByRole('textbox', { name: 'Travel date' })
-    expect(optional).not.toBeRequired()
-    expect(optional).toHaveAttribute('placeholder', 'DD/MM/YYYY')
+    expect(field).toHaveAttribute('placeholder', 'DD/MM/YYYY')
+    expect(screen.queryByRole('textbox', { name: 'Travel date' })).not.toBeInTheDocument()
     await user.type(field, '25/12/2099')
     expect(field).toHaveValue('25/12/2099')
     await user.keyboard('{Escape}')
@@ -73,7 +72,7 @@ describe('InputFieldV2', () => {
   it('keeps the existing calendar selection behavior', async () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
-    render(<TripDatesCard passportBackDate="25/12/2099" travelDate="" onChange={onChange} />)
+    render(<TripDatesCard passportBackDate="25/12/2099" onChange={onChange} />)
     await user.click(screen.getByRole('textbox', { name: LABEL }))
     const calendar = screen.getByRole('dialog', { name: LABEL })
     expect(within(calendar).getByText('December 2099')).toBeInTheDocument()

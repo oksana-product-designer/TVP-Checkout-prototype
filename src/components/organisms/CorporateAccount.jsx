@@ -1,5 +1,6 @@
 import { Button } from '../atoms/Button.jsx'
 import { Checkbox } from '../atoms/Checkbox.jsx'
+import { TextLink } from '../atoms/TextLink.jsx'
 import { InputField } from '../atoms/InputField.jsx'
 import { ButtonGroup } from '../molecules/ButtonGroup.jsx'
 import { ButtonGroupItem } from '../molecules/ButtonGroupItem.jsx'
@@ -31,6 +32,7 @@ export function CorporateAccount({
       <FormSection title="Do you have a corporate account?">
         <ButtonGroup
           label="Do you have a corporate account?"
+          fullWidth
           value={hasAccount ? 'yes' : 'no'}
           onChange={(value) => onHasAccountChange?.(value === 'yes')}
         >
@@ -68,8 +70,8 @@ export function CorporateAccount({
           <Checkbox
             checked={learnMore}
             label="Email me about business accounts"
-            infoLabel="About business accounts"
-            infoText="A business account is a company plan. It applies your company discount and can fill in your usual delivery address."
+            // Placeholder: no page yet, so assistive tech announces it as unavailable.
+            trailing={<TextLink size="Small" label="Learn more" aria-disabled="true" />}
             onChange={(event) => onLearnMoreChange?.(event.target.checked)}
           />
         )}

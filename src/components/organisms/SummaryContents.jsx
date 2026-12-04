@@ -23,15 +23,19 @@ function renderServiceLines(lines, openGroups, onToggle) {
 }
 
 export function SummaryContents({ summary, openGroups, onToggle }) {
+  // With one Applicant their services are shown open; with several, each row starts collapsed.
+  const singleApplicant = summary.filter((group) => group.kind === 'applicant').length === 1
+
   return summary.map((group, index) => {
     if (group.children.length > 0) {
+      const open = openGroups[group.id] ?? (group.kind === 'applicant' && singleApplicant)
       return (
         <SummaryGroup
           key={group.id}
           label={group.label}
           price={group.price}
-          open={Boolean(openGroups[group.id])}
-          onToggle={() => onToggle(group.id)}
+          open={open}
+          onToggle={() => onToggle(group.id, !open)}
         >
           {renderServiceLines(group.children, openGroups, onToggle)}
         </SummaryGroup>

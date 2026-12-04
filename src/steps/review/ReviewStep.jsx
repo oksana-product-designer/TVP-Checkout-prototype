@@ -1,5 +1,6 @@
 import { Button } from '../../components/atoms/Button.jsx'
 import { Divider } from '../../components/atoms/Divider.jsx'
+import { InputField } from '../../components/atoms/InputField.jsx'
 import { Card } from '../../components/organisms/Card.jsx'
 import { FormSection } from '../../components/organisms/FormSection.jsx'
 import { useOrder } from '../../state/useOrder.js'
@@ -36,6 +37,26 @@ function PersonBlock({ title, rows }) {
       <h3 className="review-step__person">{title}</h3>
       <ReviewRows rows={rows} />
     </div>
+  )
+}
+
+// Optional note for the whole order. It is never validated and does not change the totals.
+function OrderNote() {
+  const { order, setOrder } = useOrder()
+
+  return (
+    <Card>
+      <FormSection title="Note to the order">
+        <InputField
+          label="Note"
+          value={order.note || ''}
+          onChange={(event) => {
+            const note = event.target.value
+            setOrder((current) => ({ ...current, note }))
+          }}
+        />
+      </FormSection>
+    </Card>
   )
 }
 
@@ -82,7 +103,7 @@ export function ReviewStep({ onEdit }) {
       </Card>
       <Card>
         <FormSection
-          title="VIP package and services"
+          title="VIP package"
           action={<EditLink name="Edit VIP package" onClick={() => onEdit(3)} />}
         >
           <ReviewRows rows={details.vip} />
@@ -100,6 +121,7 @@ export function ReviewStep({ onEdit }) {
           )}
         </FormSection>
       </Card>
+      <OrderNote />
     </>
   )
 }

@@ -6,7 +6,7 @@ Design reference: https://www.figma.com/design/YmluYFMIdELMbsDJqbPZBr?node-id=7-
 
 ## Scope
 
-- `TripDatesCard` uses V2 for the required documents-back date and optional travel date.
+- `TripDatesCard` uses V2 for the required documents-back date.
 - Empty date fields show `DD/MM/YYYY`, matching the selected updated design.
 - Controls remain 42px tall: 24px content, 8px padding above and below, and a 1px border. Focus uses an inset second stroke so it does not change the size.
 - Calendar strokes are 1.5px and use the existing secondary icon color. Label typography, required asterisk, 8px label gap, white fill, divider border and 4px radius reuse the existing tokens.

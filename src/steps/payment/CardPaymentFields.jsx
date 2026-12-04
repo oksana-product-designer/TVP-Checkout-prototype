@@ -44,9 +44,6 @@ export function CardPaymentFields({
           onChange={(event) => onCvv(formatCvv(event.target.value))}
         />
       </FormRow>
-      <p className="payment-step__copy">
-        * By paying with my card, I agree to the Travel Visa Pro privacy policy.
-      </p>
     </>
   )
 }

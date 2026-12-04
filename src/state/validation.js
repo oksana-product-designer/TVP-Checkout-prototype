@@ -1,8 +1,9 @@
 import packages from '../mocks/packages.json'
 import shippingMethods from '../mocks/shipping-methods.json'
 import states from '../mocks/states.json'
+import tvpLocations from '../mocks/tvp-locations.json'
 import visaServices from '../mocks/visa-services.json'
-import { selectionsOf, visaIdsOf } from './initialOrder.js'
+import { blankLegalization, blankTranslation, selectionsOf, visaIdsOf } from './initialOrder.js'
 
 const visaById = Object.fromEntries(visaServices.map((service) => [service.id, service]))
 
@@ -51,6 +52,9 @@ export function formatPhone(value) {
 
 const TRAVELER_FIELDS = Object.keys(MESSAGES)
 
+// Applicant email, phone and SMS opt-in are hidden for now. Set to true to show them again.
+export const SHOW_APPLICANT_CONTACT = false
+
 export function formatDisplayDate(date) {
   const day = String(date.getDate()).padStart(2, '0')
   const month = String(date.getMonth() + 1).padStart(2, '0')
@@ -86,12 +90,6 @@ export function validatePassportBackDate(value) {
   return isUsableDate(value) ? null : 'Select the date you need your documents back'
 }
 
-export function validateTravelDate(value) {
-  const text = String(value || '').trim()
-  if (!text) return null
-  return isUsableDate(text) ? null : 'Enter a valid travel date'
-}
-
 export const DEFAULT_PASSPORT_PAGES = '28'
 
 function withDefaultPages(row) {
@@ -102,6 +100,8 @@ export function serviceRows(order, traveler) {
   const stored = order.servicesByTraveler?.[traveler.id] || {}
   const passportStored = Array.isArray(stored.passport) ? stored.passport : []
   const visaStored = Array.isArray(stored.visa) ? stored.visa : []
+  const legalizationStored = Array.isArray(stored.legalization) ? stored.legalization : []
+  const translationStored = Array.isArray(stored.translation) ? stored.translation : []
 
   return {
     passport: (traveler.passportServiceIds || []).map((serviceId) => withDefaultPages(
@@ -119,9 +119,33 @@ export function serviceRows(order, traveler) {
         processingSpeed: '',
         entries: '',
         validityPeriod: '',
+        arrivalCard: false,
       }
     )),
+    legalization: selectionsOf(traveler)
+      .filter((selection) => selection.kind === 'legalization')
+      .map((selection) => (
+        legalizationStored.find((item) => item.selectionId === selection.id) || blankLegalization(selection.id)
+      )),
+    translation: selectionsOf(traveler)
+      .filter((selection) => selection.kind === 'translation')
+      .map((selection) => (
+        translationStored.find((item) => item.selectionId === selection.id) || blankTranslation(selection.id)
+      )),
   }
+}
+
+export function translationFieldError(selection, row, field) {
+  if (field === 'language') return selection?.serviceId ? null : 'Select a language'
+  if (field === 'pages') return row?.pages ? null : 'Select the number of pages'
+  return null
+}
+
+export function legalizationFieldError(selection, row, field) {
+  if (field === 'country') return selection?.serviceId ? null : 'Select a country'
+  if (field === 'documents') return row?.documents ? null : 'Select the number of documents'
+  if (field === 'processingSpeed') return row?.processingSpeed ? null : 'Select processing speed'
+  return null
 }
 
 export function passportFieldError(row, field) {
@@ -144,6 +168,20 @@ export function travelerServiceErrorCount(order, traveler) {
   let count = selections.length ? 0 : 1
 
   selections.forEach((selection) => {
+    if (selection.kind === 'legalization') {
+      const row = rows.legalization.find((item) => item.selectionId === selection.id)
+      ;['country', 'documents', 'processingSpeed'].forEach((field) => {
+        if (legalizationFieldError(selection, row, field)) count += 1
+      })
+      return
+    }
+    if (selection.kind === 'translation') {
+      const row = rows.translation.find((item) => item.selectionId === selection.id)
+      ;['language', 'pages'].forEach((field) => {
+        if (translationFieldError(selection, row, field)) count += 1
+      })
+      return
+    }
     if (selection.kind !== 'passport' && selection.kind !== 'visa') return
     if (!selection.serviceId) {
       count += 1
@@ -193,9 +231,44 @@ const ADDRESS_METHOD_IDS = new Set(
 const OWN_SHIPPING_ID = 'ship-on-my-own'
 const PICKUP_RETURN_IDS = new Set(['return-vip-office', 'return-authorized-location'])
 
+// The Delivery address form is hidden for now. Set to true to show it again with its earlier rules.
+export const SHOW_DELIVERY_ADDRESS = false
+
+// FedEx returns ship to the delivery address, so they are offered only while that form is shown.
+// The pre-paid return label is already addressed, so it stays.
+const FEDEX_RETURN_IDS = new Set(['fedex-2nd-day', 'fedex-overnight', 'fedex-saturday'])
+
+export function returnShippingOptions() {
+  if (SHOW_DELIVERY_ADDRESS) return shippingMethods.return
+  return shippingMethods.return.filter((item) => !FEDEX_RETURN_IDS.has(item.id))
+}
+
+// A leg that uses a TVP office asks which one: VIP offices or authorized locations.
+const LOCATIONS_BY_METHOD = {
+  'vip-office': tvpLocations.vipOffices,
+  'authorized-location': tvpLocations.authorizedLocations,
+  'return-vip-office': tvpLocations.vipOffices,
+  'return-authorized-location': tvpLocations.authorizedLocations,
+}
+
+export function dropOffLocations(delivery = {}) {
+  return LOCATIONS_BY_METHOD[delivery.inboundShippingId] || null
+}
+
+export function pickupLocations(delivery = {}) {
+  return LOCATIONS_BY_METHOD[delivery.returnShippingId] || null
+}
+
+export function locationLabel(id) {
+  return [...tvpLocations.vipOffices, ...tvpLocations.authorizedLocations]
+    .find((item) => item.id === id)?.label || ''
+}
+
 // The address is shown once either leg is FedEx, shipping on your own, or an authorized location.
 // Shipping on your own plus a pickup from a TVP office or authorized location does not need one.
-export function addressRequired(delivery = {}) {
+// `showAddress` defaults to the flag; tests pass true to keep the hidden rules covered.
+export function addressRequired(delivery = {}, showAddress = SHOW_DELIVERY_ADDRESS) {
+  if (!showAddress) return false
   if (
     delivery.inboundShippingId === OWN_SHIPPING_ID
     && PICKUP_RETURN_IDS.has(delivery.returnShippingId)
@@ -213,8 +286,16 @@ export function deliveryErrors(order) {
   if (!shippingMethods.inbound.some((item) => item.id === delivery.inboundShippingId)) {
     errors.inboundShippingId = 'Select how to ship this to us'
   }
-  if (!shippingMethods.return.some((item) => item.id === delivery.returnShippingId)) {
+  if (!returnShippingOptions().some((item) => item.id === delivery.returnShippingId)) {
     errors.returnShippingId = 'Select how to ship this back to you'
+  }
+  const dropOff = dropOffLocations(delivery)
+  if (dropOff && !dropOff.some((item) => item.id === delivery.dropOffLocationId)) {
+    errors.dropOffLocationId = 'Select a drop-off location'
+  }
+  const pickup = pickupLocations(delivery)
+  if (pickup && !pickup.some((item) => item.id === delivery.pickupLocationId)) {
+    errors.pickupLocationId = 'Select a pickup location'
   }
   if (!addressRequired(delivery)) return errors
   const nameMessage = validateFullName(address.fullName)
@@ -300,8 +381,7 @@ export function isStepValid(order, step = 1) {
   if (step === 1) {
     if (order.corporate.hasAccount && order.corporate.status !== 'valid') return false
     if (validatePassportBackDate(order.trip?.passportBackDate)) return false
-    if (validateTravelDate(order.trip?.travelDate)) return false
-    return order.travelers.every((traveler, index) => isTravelerValid(traveler, { contact: index === 0 }))
+    return order.travelers.every((traveler, index) => isTravelerValid(traveler, { contact: SHOW_APPLICANT_CONTACT && index === 0 }))
   }
 
   if (step === 2) {
@@ -369,6 +449,7 @@ function expirationError(value) {
 
 export function paymentErrors(order) {
   const payment = order.payment || {}
+  if (!payment.method) return { method: 'Choose a way to pay' }
   if (payment.method !== 'card') return {}
   const errors = {}
   const digits = String(payment.cardNumber || '').replace(/\D/g, '')

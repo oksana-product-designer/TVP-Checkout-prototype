@@ -68,6 +68,11 @@
   --line-height-caption: 20px;
   --letter-spacing-caption: 0.01em;
 
+  /* link/small: an inline link next to 14px text, such as a checkbox label */
+  --font-size-link-small: 14px;
+  --line-height-link-small: 16px;
+  --letter-spacing-link-small: 0.01em;
+
   /* Spacing, shape, elevation — DESIGN.md 2.3 */
   --space-4: 4px;
   --space-8: 8px;

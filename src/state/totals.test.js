@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { initialOrder } from './initialOrder.js'
 import { getSummaryTree } from './summary.js'
-import { getOrderTotal } from './totals.js'
+import { getOrderTotal, getTravelerLines } from './totals.js'
 
 function orderWith(corporate) {
   const order = structuredClone(initialOrder)
@@ -57,5 +57,77 @@ describe('VIP package pricing', () => {
 
   it('charges Executive Club once per order', () => {
     expect(withPackage('executive', 3)).toMatchObject({ label: 'Executive Club', price: '$499.00' })
+  })
+})
+
+describe('visa summary line', () => {
+  it('names the country, type, entries and speed, without validity', () => {
+    const order = structuredClone(initialOrder)
+    const traveler = order.travelers[0]
+    traveler.serviceSelections = [{ id: 's1', kind: 'visa', serviceId: 'china' }]
+    traveler.visaServiceIds = ['china']
+    order.servicesByTraveler.t1.visa = [{
+      serviceId: 'china',
+      visaType: 'tourist-regular',
+      entries: 'multiple',
+      processingSpeed: '2-weeks',
+      validityPeriod: '3-months',
+    }]
+
+    const [line] = getTravelerLines(traveler, order)
+    expect(line.label).toBe('Visa China - Tourist Regular - Multiple - 2 weeks')
+  })
+
+  it('shows only the country until details are chosen', () => {
+    const order = structuredClone(initialOrder)
+    const traveler = order.travelers[0]
+    traveler.visaServiceIds = ['china']
+    order.servicesByTraveler.t1.visa = [{ serviceId: 'china', visaType: '', entries: '', processingSpeed: '', validityPeriod: '' }]
+
+    expect(getTravelerLines(traveler, order)[0].label).toBe('Visa China')
+  })
+})
+
+describe('service summary lines', () => {
+  it('names the chosen options for passport, legalization and translation', () => {
+    const order = structuredClone(initialOrder)
+    const traveler = order.travelers[0]
+    traveler.serviceSelections = [
+      { id: 's1', kind: 'passport', serviceId: 'renewal' },
+      { id: 's2', kind: 'legalization', serviceId: 'china' },
+      { id: 's3', kind: 'translation', serviceId: 'french' },
+    ]
+    traveler.passportServiceIds = ['renewal']
+    order.servicesByTraveler.t1 = {
+      passport: [{ serviceId: 'renewal', pages: '52', processingSpeed: '1-week', passportCard: false }],
+      visa: [],
+      legalization: [{ selectionId: 's2', documents: '3', processingSpeed: '2-weeks', description: '' }],
+      translation: [{ selectionId: 's3', pages: '2-3', level: 'expedited', description: '' }],
+    }
+
+    expect(getTravelerLines(traveler, order).map((line) => line.label)).toEqual([
+      'Passport renewal - 52 pages - 1 week',
+      'Legalization China - 3 documents - 2 weeks',
+      'Translation French - 2-3 pages - Expedited',
+    ])
+  })
+})
+
+describe('Arrival Card add-on', () => {
+  it('adds $30 to the visa and splits the line', () => {
+    const order = structuredClone(initialOrder)
+    const traveler = order.travelers[0]
+    traveler.serviceSelections = [{ id: 's1', kind: 'visa', serviceId: 'china' }]
+    traveler.visaServiceIds = ['china']
+    order.servicesByTraveler.t1.visa = [{
+      serviceId: 'china', visaType: '', entries: '', processingSpeed: '', validityPeriod: '', arrivalCard: true,
+    }]
+
+    const [line] = getTravelerLines(traveler, order)
+    expect(line.amount).toBe(229 + 30)
+    expect(line.children.map((child) => [child.label, child.amount])).toEqual([
+      ['Visa service', 229],
+      ['Arrival Card', 30],
+    ])
   })
 })

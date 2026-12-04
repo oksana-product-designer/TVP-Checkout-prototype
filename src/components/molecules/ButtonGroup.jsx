@@ -7,6 +7,7 @@ export function ButtonGroup({
   onChange,
   name,
   label,
+  fullWidth = false,
   className = '',
 }) {
   const groupId = useId()
@@ -34,7 +35,7 @@ export function ButtonGroup({
 
   return (
     <div
-      className={['button-group', className].filter(Boolean).join(' ')}
+      className={['button-group', fullWidth ? 'button-group--full-width' : '', className].filter(Boolean).join(' ')}
       role="radiogroup"
       aria-label={label}
       onKeyDown={onKeyDown}

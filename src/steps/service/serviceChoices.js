@@ -11,8 +11,11 @@ export function isChoiceSelected(selections, choice) {
   return selections.some((item) => item.kind === choice.kind)
 }
 
+// Passport can be chosen more than once, so this keeps every selection, grouped by chip order.
 export function selectionsInChoiceOrder(selections) {
-  return SERVICE_CHOICES
-    .map((choice) => selections.find((item) => item.kind === choice.kind))
-    .filter(Boolean)
+  return SERVICE_CHOICES.flatMap((choice) => selections.filter((item) => item.kind === choice.kind))
+}
+
+export function chosenKindCount(selections) {
+  return new Set(selections.map((item) => item.kind)).size
 }

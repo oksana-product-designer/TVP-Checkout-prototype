@@ -1,0 +1,24 @@
+.translation-service {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-field-gap);
+  width: 100%;
+}
+
+.translation-service__question {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-label-to-input);
+  width: 100%;
+}
+
+/* Same type as an Input field label, so the question reads as one of the fields. */
+.translation-service__label {
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
