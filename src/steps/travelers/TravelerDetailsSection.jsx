@@ -1,11 +1,10 @@
 import { Button } from '../../components/atoms/Button.jsx'
-import { Checkbox } from '../../components/atoms/Checkbox.jsx'
 import { InputField } from '../../components/atoms/InputField.jsx'
 import { FormRow } from '../../components/molecules/FormRow.jsx'
 import { FormSection } from '../../components/organisms/FormSection.jsx'
 import nationalities from '../../mocks/nationalities.json'
 import states from '../../mocks/states.json'
-import { SHOW_APPLICANT_CONTACT, formatPhone, validateField } from '../../state/validation.js'
+import { validateField } from '../../state/validation.js'
 import './TravelerDetailsSection.css'
 
 function fieldError(showErrors, traveler, field) {
@@ -71,35 +70,6 @@ export function TravelerDetailsSection({
           onChange={(event) => onChange('stateOfResidence', event.target.value)}
         />
       </FormRow>
-      {SHOW_APPLICANT_CONTACT && index === 0 ? (
-        <>
-          <FormRow>
-            <InputField
-              label="Email address"
-              required
-              infoIcon
-              infoText="We send your order confirmation, receipt, and status updates to this address. We also use it to reach you if we need anything to complete your order."
-              value={traveler.email}
-              errorMessage={fieldError(showErrors, traveler, 'email')}
-              onChange={(event) => onChange('email', event.target.value)}
-            />
-            <InputField
-              label="Phone number"
-              required
-              infoIcon
-              infoText="We use your phone number to reach you quickly if there is a problem with your documents or your delivery. We text you only if you check the box below."
-              value={traveler.phone}
-              errorMessage={fieldError(showErrors, traveler, 'phone')}
-              onChange={(event) => onChange('phone', formatPhone(event.target.value))}
-            />
-          </FormRow>
-          <Checkbox
-            label="Text me order updates"
-            checked={traveler.smsConsent}
-            onChange={(event) => onChange('smsConsent', event.target.checked)}
-          />
-        </>
-      ) : null}
       {index === count - 1 ? (
         <Button
           className="traveler-details__add"

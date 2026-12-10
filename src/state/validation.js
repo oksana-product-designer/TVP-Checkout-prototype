@@ -52,8 +52,8 @@ export function formatPhone(value) {
 
 const TRAVELER_FIELDS = Object.keys(MESSAGES)
 
-// Applicant email, phone and SMS opt-in are hidden for now. Set to true to show them again.
-export const SHOW_APPLICANT_CONTACT = false
+// Phone and email of Applicant 1, shown in Step 1's Contact info card. The SMS opt-in stays hidden.
+export const SHOW_APPLICANT_CONTACT = true
 
 export function formatDisplayDate(date) {
   const day = String(date.getDate()).padStart(2, '0')
@@ -234,13 +234,9 @@ const PICKUP_RETURN_IDS = new Set(['return-vip-office', 'return-authorized-locat
 // The Delivery address form is hidden for now. Set to true to show it again with its earlier rules.
 export const SHOW_DELIVERY_ADDRESS = false
 
-// FedEx returns ship to the delivery address, so they are offered only while that form is shown.
-// The pre-paid return label is already addressed, so it stays.
-const FEDEX_RETURN_IDS = new Set(['fedex-2nd-day', 'fedex-overnight', 'fedex-saturday'])
-
+// Every return method is offered, FedEx included, even while the Delivery address form is hidden.
 export function returnShippingOptions() {
-  if (SHOW_DELIVERY_ADDRESS) return shippingMethods.return
-  return shippingMethods.return.filter((item) => !FEDEX_RETURN_IDS.has(item.id))
+  return shippingMethods.return
 }
 
 // A leg that uses a TVP office asks which one: VIP offices or authorized locations.

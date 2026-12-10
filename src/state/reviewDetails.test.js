@@ -53,6 +53,7 @@ describe('review details', () => {
       title: 'Applicant 1 · Cornelia Kovalenko',
       rows: [
         { label: 'Residence', value: 'United States of America, California' },
+        { label: 'Contact', value: 'cornelia.kovalenko@example.com · (415) 555 01 99' },
       ],
     })
     expect(details.services[0].rows).toEqual([
