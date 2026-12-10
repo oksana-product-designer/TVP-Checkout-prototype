@@ -8,6 +8,7 @@ import { isSpeedAvailable } from '../../state/processingSpeeds.js'
 import { useOrder } from '../../state/useOrder.js'
 import { TripDatesCard } from '../service/TripDatesCard.jsx'
 import { AffiliateBanner } from './AffiliateBanner.jsx'
+import { ContactInfoCard } from './ContactInfoCard.jsx'
 import { TravelerDetailsSection } from './TravelerDetailsSection.jsx'
 import './TravelersStep.css'
 
@@ -108,6 +109,11 @@ export function TravelersStep({ attempted = false }) {
         ))}
         </div>
       </Card>
+      <ContactInfoCard
+        traveler={order.travelers[0]}
+        showErrors={attempted}
+        onChange={(field, value) => patchTraveler(order.travelers[0].id, { [field]: value })}
+      />
       <Card>
         <CorporateAccount
           hasAccount={order.corporate.hasAccount}

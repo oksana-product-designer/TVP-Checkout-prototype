@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { initialOrder } from './initialOrder.js'
-import { addressRequired, deliveryErrors, returnShippingOptions, SHOW_DELIVERY_ADDRESS } from './validation.js'
+import { addressRequired, deliveryErrors, returnShippingOptions } from './validation.js'
 
 describe('delivery validation', () => {
   it('requires a drop-off and a pickup location for TVP office options', () => {
@@ -36,14 +36,13 @@ describe('delivery validation', () => {
     expect(addressRequired({ inboundShippingId: 'fedex-2nd-day', returnShippingId: 'fedex-2nd-day' }, false)).toBe(false)
   })
 
-  it.skipIf(SHOW_DELIVERY_ADDRESS)('does not offer or accept a FedEx return while the address form is hidden', () => {
+  it('offers and accepts the FedEx returns even while the address form is hidden', () => {
     const ids = returnShippingOptions().map((item) => item.id)
-    expect(ids).not.toContain('fedex-2nd-day')
-    expect(ids).toContain('prepaid-label')
+    expect(ids).toEqual(['fedex-2nd-day', 'fedex-overnight', 'fedex-saturday', 'return-vip-office', 'return-authorized-location', 'prepaid-label'])
 
     const order = structuredClone(initialOrder)
     order.delivery.inboundShippingId = 'fedex-2nd-day'
     order.delivery.returnShippingId = 'fedex-2nd-day'
-    expect(deliveryErrors(order).returnShippingId).toBe('Select how to ship this back to you')
+    expect(deliveryErrors(order).returnShippingId).toBeUndefined()
   })
 })
