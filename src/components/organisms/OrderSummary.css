@@ -32,6 +32,12 @@
   margin-top: var(--space-4);
 }
 
+.order-summary__rows .summary-applicant--separated {
+  margin-top: var(--space-8);
+  padding-top: var(--space-12);
+  border-top: var(--stroke-width) solid var(--color-border-divider);
+}
+
 .order-summary__rows .summary-row--after-applicants {
   margin-top: var(--space-12);
 }

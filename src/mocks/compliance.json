@@ -1,0 +1,35 @@
+{
+  "title": "Your documents and data are protected",
+  "subtitle": "We're independently certified to keep your passport and personal information safe.",
+  "badges": [
+    {
+      "id": "soc2",
+      "name": "SOC 2",
+      "description": "Security controls audited by an independent firm",
+      "image": "/compliance/soc2.png"
+    },
+    {
+      "id": "gdpr",
+      "name": "GDPR",
+      "description": "Personal data handled to EU privacy standards",
+      "image": "/compliance/gdpr.png"
+    },
+    {
+      "id": "hipaa",
+      "name": "HIPAA",
+      "description": "Sensitive records kept private and secure",
+      "image": "/compliance/hipaa.png"
+    },
+    {
+      "id": "us-data-privacy",
+      "name": "US Data Privacy",
+      "description": "Compliant with US data privacy requirements",
+      "image": "/compliance/us-data-privacy.png"
+    }
+  ],
+  "bbb": {
+    "image": "/compliance/bbb-seal.png",
+    "alt": "BBB Accredited Business seal",
+    "label": "Accredited by the Better Business Bureau"
+  }
+}

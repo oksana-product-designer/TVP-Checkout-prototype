@@ -16,7 +16,7 @@ describe('DeliveryStep', () => {
       </OrderProvider>,
     )
 
-    await user.click(screen.getByRole('combobox', { name: 'How will you send your documents?' }))
+    await user.click(screen.getByRole('combobox', { name: 'How will you deliver your documents?' }))
     await user.click(screen.getByRole('option', { name: 'Fedex 2nd Day Shipping ($24)' }))
     await user.type(screen.getByRole('combobox', { name: 'City' }), 'Washington')
     await user.click(screen.getByRole('option', { name: 'Washington, DC' }))
@@ -34,7 +34,7 @@ describe('DeliveryStep', () => {
 
     expect(screen.queryByRole('heading', { name: 'Delivery address' })).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole('combobox', { name: 'How will you send your documents?' }))
+    await user.click(screen.getByRole('combobox', { name: 'How will you deliver your documents?' }))
     expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual([
       'Fedex 2nd Day Shipping ($24)',
       'FedEx Priority (morning) Overnight ($49)',
@@ -47,7 +47,6 @@ describe('DeliveryStep', () => {
     expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual([
       'FedEx 2nd Day Shipping ($24)',
       'FedEx Priority (morning) Overnight ($49)',
-      'FedEx Saturday Priority Overnight ($79)',
       'Personal Pickup From TVP VIP Office',
       'Personal Pickup From TVP Authorized Location',
       'I will provide a pre-paid, pre-addressed return label',
@@ -71,7 +70,7 @@ describe('DeliveryStep', () => {
       </OrderProvider>,
     )
 
-    await user.click(screen.getByRole('combobox', { name: 'How will you send your documents?' }))
+    await user.click(screen.getByRole('combobox', { name: 'How will you deliver your documents?' }))
     await user.click(screen.getByRole('option', { name: 'I will ship on my own' }))
     expect(screen.getByRole('heading', { name: 'Delivery address' })).toBeInTheDocument()
 
@@ -95,7 +94,7 @@ describe('DeliveryStep', () => {
 
     expect(screen.queryByRole('heading', { name: 'Drop-off and pickup' })).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole('combobox', { name: 'How will you send your documents?' }))
+    await user.click(screen.getByRole('combobox', { name: 'How will you deliver your documents?' }))
     await user.click(screen.getByRole('option', { name: 'Personal Delivery To TVP VIP Office' }))
     await user.click(screen.getByRole('combobox', { name: 'How should we return them?' }))
     await user.click(screen.getByRole('option', { name: 'Personal Pickup From TVP VIP Office' }))
@@ -127,7 +126,7 @@ describe('DeliveryStep', () => {
       </OrderProvider>,
     )
 
-    await user.click(screen.getByRole('combobox', { name: 'How will you send your documents?' }))
+    await user.click(screen.getByRole('combobox', { name: 'How will you deliver your documents?' }))
     await user.click(screen.getByRole('option', { name: 'Personal Delivery To TVP Authorized Location' }))
 
     expect(screen.getByRole('heading', { name: 'Drop-off location' })).toBeInTheDocument()

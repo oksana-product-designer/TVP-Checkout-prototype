@@ -54,6 +54,15 @@
   color: var(--color-text-primary);
 }
 
+.review-step__rows--stacked {
+  gap: var(--space-16);
+}
+
+.review-step__rows--stacked .review-step__row {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-4);
+}
+
 @media (max-width: 639px) {
   .review-step__row {
     grid-template-columns: minmax(0, 1fr);

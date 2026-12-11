@@ -18,9 +18,10 @@ function EditLink({ name, onClick }) {
   )
 }
 
-function ReviewRows({ rows }) {
+// Stacked rows put the label above the value, for labels that are full questions.
+function ReviewRows({ rows, stacked = false }) {
   return (
-    <dl className="review-step__rows">
+    <dl className={['review-step__rows', stacked ? 'review-step__rows--stacked' : ''].filter(Boolean).join(' ')}>
       {rows.map((row) => (
         <div className="review-step__row" key={row.label}>
           <dt>{row.label}</dt>
@@ -117,7 +118,7 @@ export function ReviewStep({ onEdit }) {
           {details.delivery.skipped ? (
             <p className="review-step__notice">{details.delivery.message}</p>
           ) : (
-            <ReviewRows rows={details.delivery.rows} />
+            <ReviewRows rows={details.delivery.rows} stacked />
           )}
         </FormSection>
       </Card>

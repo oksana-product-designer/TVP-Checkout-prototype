@@ -235,8 +235,10 @@ const PICKUP_RETURN_IDS = new Set(['return-vip-office', 'return-authorized-locat
 export const SHOW_DELIVERY_ADDRESS = false
 
 // Every return method is offered, FedEx included, even while the Delivery address form is hidden.
+// Methods marked "hidden" in shipping-methods.json (FedEx Saturday Priority Overnight) are left out of
+// the checkout on purpose: kept in the data so they can come back by removing the flag.
 export function returnShippingOptions() {
-  return shippingMethods.return
+  return shippingMethods.return.filter((method) => !method.hidden)
 }
 
 // A leg that uses a TVP office asks which one: VIP offices or authorized locations.
@@ -377,6 +379,7 @@ export function isStepValid(order, step = 1) {
   if (step === 1) {
     if (order.corporate.hasAccount && order.corporate.status !== 'valid') return false
     if (validatePassportBackDate(order.trip?.passportBackDate)) return false
+    if (!order.consents?.terms) return false
     return order.travelers.every((traveler, index) => isTravelerValid(traveler, { contact: SHOW_APPLICANT_CONTACT && index === 0 }))
   }
 
