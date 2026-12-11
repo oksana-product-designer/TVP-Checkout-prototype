@@ -51,12 +51,21 @@ describe('VIP package pricing', () => {
   }
 
   it('charges VIP Concierge once per Applicant', () => {
-    expect(withPackage('concierge', 1)).toMatchObject({ label: 'VIP Concierge', price: '$770.00' })
-    expect(withPackage('concierge', 3)).toMatchObject({ label: 'VIP Concierge (3 Applicants)', price: '$2,310.00' })
+    expect(withPackage('concierge', 1)).toMatchObject({ label: 'VIP Concierge × 1 applicant', price: '$299.00' })
+    expect(withPackage('concierge', 2)).toMatchObject({ label: 'VIP Concierge × 2 applicants', price: '$598.00' })
+    expect(withPackage('concierge', 3)).toMatchObject({ label: 'VIP Concierge × 3 applicants', price: '$897.00' })
+  })
+
+  it('shows the VIP Lite applicant count at $0', () => {
+    expect(withPackage('lite', 1)).toMatchObject({ label: 'VIP Lite × 1 applicant', price: '$0.00' })
+    expect(withPackage('lite', 2)).toMatchObject({ label: 'VIP Lite × 2 applicants', price: '$0.00' })
+    expect(withPackage('lite', 3)).toMatchObject({ label: 'VIP Lite × 3 applicants', price: '$0.00' })
   })
 
   it('charges Executive Club once per order', () => {
-    expect(withPackage('executive', 3)).toMatchObject({ label: 'Executive Club', price: '$499.00' })
+    expect(withPackage('executive', 1)).toMatchObject({ label: 'Executive Club · covers 1 applicant', price: '$499.00' })
+    expect(withPackage('executive', 2)).toMatchObject({ label: 'Executive Club · covers 2 applicants', price: '$499.00' })
+    expect(withPackage('executive', 3)).toMatchObject({ label: 'Executive Club · covers 3 applicants', price: '$499.00' })
   })
 })
 

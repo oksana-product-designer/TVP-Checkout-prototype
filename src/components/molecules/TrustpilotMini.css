@@ -1,0 +1,48 @@
+/* Brand colors live in the SVG assets (Trustpilot's own); text uses our tokens. */
+.trustpilot-mini {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  border-radius: var(--radius-4);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.trustpilot-mini:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-brand-primary);
+  outline-offset: var(--space-4);
+}
+
+.trustpilot-mini__logo {
+  display: block;
+}
+
+.trustpilot-mini__stars {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.trustpilot-mini__stars img {
+  display: block;
+}
+
+.trustpilot-mini__score {
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  letter-spacing: var(--letter-spacing-caption);
+}
+
+.trustpilot-mini__score strong {
+  font-weight: var(--font-weight-semibold);
+}
+
+.trustpilot-mini__separator {
+  margin: 0 var(--space-4);
+}
+
+.trustpilot-mini:hover .trustpilot-mini__score {
+  text-decoration: underline;
+}

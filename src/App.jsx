@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CheckoutLayout } from './components/organisms/CheckoutLayout.jsx'
 import { MobileTotalBar } from './components/organisms/MobileTotalBar.jsx'
+import { TrustpilotMini } from './components/molecules/TrustpilotMini.jsx'
 import { SummaryContents } from './components/organisms/SummaryContents.jsx'
 import { SummarySidebar } from './components/organisms/SummarySidebar.jsx'
 import { getSummaryTree } from './state/summary.js'
@@ -121,6 +122,7 @@ function App() {
           <SummaryContents summary={summary} openGroups={openGroups} onToggle={toggleGroup} />
         </SummarySidebar>
       ) : null}
+      afterContent={checkingOut && mobile ? <TrustpilotMini /> : null}
       mobileBar={checkingOut && mobile ? (
         <MobileTotalBar
           total={total}

@@ -1,5 +1,5 @@
 import { selectionsOf, visaIdsOf } from './initialOrder.js'
-import { deliveryRequired, serviceRows } from './validation.js'
+import { deliveryRequired, returnShippingOptions, serviceRows } from './validation.js'
 import addons from '../mocks/addons.json'
 import corporateAccounts from '../mocks/corporate-accounts.json'
 import legalization from '../mocks/legalization.json'
@@ -160,12 +160,17 @@ export function getServiceSubtotal(order) {
 export function getPackageLine(order) {
   const pkg = packages.find((item) => item.id === order.vipPackageId)
   if (!pkg) return null
-  // Per-applicant packages (VIP Concierge) are charged once for every Applicant.
-  const count = pkg.perApplicant ? Math.max(1, order.travelers.length) : 1
+  // The label always names how many Applicants the package covers, even at $0.
+  // Per-applicant packages (VIP Lite, VIP Concierge) are charged once for every Applicant;
+  // the others (Executive Club) cover everyone for one price.
+  const applicants = Math.max(1, order.travelers.length)
+  const noun = applicants === 1 ? 'applicant' : 'applicants'
   return {
     id: `vip-${pkg.id}`,
-    label: count > 1 ? `${pkg.name} (${count} Applicants)` : pkg.name,
-    amount: pkg.price * count,
+    label: pkg.perApplicant
+      ? `${pkg.name} × ${applicants} ${noun}`
+      : `${pkg.name} · covers ${applicants} ${noun}`,
+    amount: pkg.perApplicant ? pkg.price * applicants : pkg.price,
   }
 }
 
@@ -191,7 +196,7 @@ export function getShippingLines(order) {
   ]
 
   return choices.flatMap(([field, title]) => {
-    const methods = field === 'inboundShippingId' ? shippingMethods.inbound : shippingMethods.return
+    const methods = field === 'inboundShippingId' ? shippingMethods.inbound : returnShippingOptions()
     const method = methods.find((item) => item.id === delivery[field])
     if (!method) return []
     return [{

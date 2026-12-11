@@ -9,7 +9,6 @@ export function createTraveler(id) {
     stateOfResidence: '',
     email: '',
     phone: '',
-    smsConsent: false,
     serviceKind: 'passport',
     serviceSelections: [],
     passportServiceIds: [],
@@ -74,6 +73,11 @@ export const initialOrder = {
     learnMore: false,
   },
   travelers: [createTraveler('t1')],
+  // Step 1 consents. Terms & Conditions is required; SMS is optional.
+  consents: {
+    terms: false,
+    sms: false,
+  },
   trip: {
     passportBackDate: '',
   },

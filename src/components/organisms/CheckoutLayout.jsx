@@ -1,4 +1,5 @@
 import { TrustBadge } from '../molecules/TrustBadge.jsx'
+import { Footer } from './Footer.jsx'
 import { Header } from './Header.jsx'
 import { StepNavigation } from './StepNavigation.jsx'
 import { SummarySidebar } from './SummarySidebar.jsx'
@@ -20,6 +21,7 @@ export function CheckoutLayout({
   showNavigation = true,
   sidebar,
   mobileBar = null,
+  afterContent = null,
   children,
   className = '',
 }) {
@@ -46,6 +48,7 @@ export function CheckoutLayout({
       <div className="checkout-layout__grid">
         <div className="checkout-layout__main">
           {children ? <div className="checkout-layout__cards">{children}</div> : null}
+          {afterContent ? <div className="checkout-layout__after-content">{afterContent}</div> : null}
           {showNavigation ? (
             <StepNavigation
               first={first}
@@ -58,6 +61,7 @@ export function CheckoutLayout({
         </div>
         {aside ? <div className="checkout-layout__sidebar">{aside}</div> : null}
       </div>
+      <Footer />
       {mobileBar}
     </div>
   )
