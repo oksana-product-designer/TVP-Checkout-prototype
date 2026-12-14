@@ -6,6 +6,13 @@ import App from './App.jsx'
 import { createTraveler, initialOrder } from './state/initialOrder.js'
 import { OrderContext } from './state/orderContext.js'
 import { OrderProvider } from './state/OrderContext.jsx'
+import { formatDisplayDate } from './state/validation.js'
+
+function tomorrow() {
+  const date = new Date()
+  date.setDate(date.getDate() + 1)
+  return formatDisplayDate(date)
+}
 
 function validDetailsOrder() {
   return {
@@ -20,11 +27,13 @@ function validDetailsOrder() {
         company: 'Analytical Engines',
       },
     ],
-    paymentDetails: {
-      serviceId: 'administration-cancellation-fee',
-      description: 'Cancelled order',
-      orderId: 'TVP-1',
-      amount: '99.50',
+    appointmentDetails: {
+      officeId: 'vip-atlanta-ga-3133-maple-dr-ste-240',
+      date: tomorrow(),
+      hour: '1130',
+      description: 'Document drop-off',
+      orderId: '',
+      feeAccepted: true,
     },
     consents: { terms: true, sms: false },
   }
@@ -39,7 +48,7 @@ function OrderHarness({ order, children }) {
   )
 }
 
-describe('payment flow', () => {
+describe('appointment flow', () => {
   afterEach(cleanup)
 
   it('shows three steps and blocks Next until the details are valid', async () => {
@@ -55,14 +64,15 @@ describe('payment flow', () => {
     const next = screen.getByRole('button', { name: 'Next step' })
     expect(next).toHaveAttribute('aria-disabled', 'true')
     await user.click(next)
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Make a payment')
-    expect(screen.getByText('Enter your first name')).toBeInTheDocument()
-    expect(screen.getByText('Select the service you are paying for')).toBeInTheDocument()
-    expect(screen.getByText('Enter the amount to pay, for example 49.99')).toBeInTheDocument()
-    expect(screen.getByText('Accept the Terms & Conditions to continue')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Schedule an appointment')
+    expect(screen.getByText('Select the office you want to visit')).toBeInTheDocument()
+    expect(screen.getByText('Select an appointment date')).toBeInTheDocument()
+    expect(screen.getByText('Select an appointment time')).toBeInTheDocument()
+    expect(screen.getByText('Tell us the reason for your visit')).toBeInTheDocument()
+    expect(screen.getByText('Accept the reservation fee to continue')).toBeInTheDocument()
   })
 
-  it('goes from details to review to payment, with the amount as the total', async () => {
+  it('goes from details to review to payment, with the $79 fee as the total', async () => {
     const user = userEvent.setup()
     render(
       <OrderHarness order={validDetailsOrder()}>
@@ -70,11 +80,11 @@ describe('payment flow', () => {
       </OrderHarness>,
     )
 
-    expect(screen.getAllByText('$99.50').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('$79.00').length).toBeGreaterThan(0)
     await user.click(screen.getByRole('button', { name: 'Next step' }))
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Review your payment')
-    expect(screen.getByText('Administration/Cancellation Fee', { selector: 'dd' })).toBeInTheDocument()
-    expect(screen.getByText('Analytical Engines')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Review your appointment')
+    expect(screen.getByText('Atlanta, GA (3133 Maple Dr., Ste. 240)')).toBeInTheDocument()
+    expect(screen.getByText('11:30 AM')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Continue to payment' }))
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Payment')
     expect(screen.queryByText('Promo code')).not.toBeInTheDocument()

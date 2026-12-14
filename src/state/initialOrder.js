@@ -95,6 +95,15 @@ export const initialOrder = {
     orderId: '',
     amount: '',
   },
+  // Appointment branch, step 1.
+  appointmentDetails: {
+    officeId: '',
+    date: '',
+    hour: '',
+    description: '',
+    orderId: '',
+    feeAccepted: false,
+  },
   delivery: {
     inboundShippingId: '',
     returnShippingId: '',

@@ -1,0 +1,143 @@
+{
+  "title": "Schedule an appointment",
+  "subtitle": "Schedule a visit to your local Travel Visa Pro office. If you have any questions, please call us 24/7 at 833-TVP-VISA or email info@travelvisapro.com.",
+  "sectionTitle": "Appointment details",
+  "fee": 79,
+  "labels": {
+    "office": "Office",
+    "officePlaceholder": "Search offices",
+    "officeHelper": "Most of our locations are open Monday to Friday, 9:00 AM to 4:00 PM.",
+    "date": "Appointment date",
+    "hour": "Appointment time",
+    "description": "Reason for your visit",
+    "descriptionHelper": "Please be specific, for example document drop-off, document pick-up, passport photos or notary.",
+    "orderId": "Order ID (if known)",
+    "company": "Company",
+    "feeTitle": "Reservation fee",
+    "feeLabel": "The Appointment Reservation fee is $79 and will be credited to your order.",
+    "summaryRow": "Appointment reservation fee"
+  },
+  "hours": [
+    {
+      "id": "0900",
+      "label": "09:00 AM"
+    },
+    {
+      "id": "0915",
+      "label": "09:15 AM"
+    },
+    {
+      "id": "0930",
+      "label": "09:30 AM"
+    },
+    {
+      "id": "0945",
+      "label": "09:45 AM"
+    },
+    {
+      "id": "1000",
+      "label": "10:00 AM"
+    },
+    {
+      "id": "1015",
+      "label": "10:15 AM"
+    },
+    {
+      "id": "1030",
+      "label": "10:30 AM"
+    },
+    {
+      "id": "1045",
+      "label": "10:45 AM"
+    },
+    {
+      "id": "1100",
+      "label": "11:00 AM"
+    },
+    {
+      "id": "1115",
+      "label": "11:15 AM"
+    },
+    {
+      "id": "1130",
+      "label": "11:30 AM"
+    },
+    {
+      "id": "1145",
+      "label": "11:45 AM"
+    },
+    {
+      "id": "1200",
+      "label": "12:00 PM"
+    },
+    {
+      "id": "1215",
+      "label": "12:15 PM"
+    },
+    {
+      "id": "1230",
+      "label": "12:30 PM"
+    },
+    {
+      "id": "1245",
+      "label": "12:45 PM"
+    },
+    {
+      "id": "1300",
+      "label": "01:00 PM"
+    },
+    {
+      "id": "1315",
+      "label": "01:15 PM"
+    },
+    {
+      "id": "1330",
+      "label": "01:30 PM"
+    },
+    {
+      "id": "1345",
+      "label": "01:45 PM"
+    },
+    {
+      "id": "1400",
+      "label": "02:00 PM"
+    },
+    {
+      "id": "1415",
+      "label": "02:15 PM"
+    },
+    {
+      "id": "1430",
+      "label": "02:30 PM"
+    },
+    {
+      "id": "1445",
+      "label": "02:45 PM"
+    },
+    {
+      "id": "1500",
+      "label": "03:00 PM"
+    },
+    {
+      "id": "1515",
+      "label": "03:15 PM"
+    },
+    {
+      "id": "1530",
+      "label": "03:30 PM"
+    },
+    {
+      "id": "1545",
+      "label": "03:45 PM"
+    },
+    {
+      "id": "1600",
+      "label": "04:00 PM"
+    }
+  ],
+  "confirmation": {
+    "line": "We sent your appointment details to your email.",
+    "followUp": "",
+    "action": "Schedule another appointment"
+  }
+}

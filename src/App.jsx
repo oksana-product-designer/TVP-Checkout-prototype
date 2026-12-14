@@ -4,27 +4,27 @@ import { MobileTotalBar } from './components/organisms/MobileTotalBar.jsx'
 import { TrustpilotMini } from './components/molecules/TrustpilotMini.jsx'
 import { SummaryContents } from './components/organisms/SummaryContents.jsx'
 import { SummarySidebar } from './components/organisms/SummarySidebar.jsx'
-import paymentForm from './mocks/payment-form.json'
+import appointmentForm from './mocks/appointment-form.json'
 import {
-  PAYMENT_FLOW_STEPS,
-  PAYMENT_STEP_TITLES,
-  getPaymentSummaryTree,
-  getPaymentTotal,
-  isPaymentStepValid,
-} from './state/paymentFlow.js'
+  APPOINTMENT_FLOW_STEPS,
+  APPOINTMENT_STEP_TITLES,
+  getAppointmentSummaryTree,
+  getAppointmentTotal,
+  isAppointmentStepValid,
+} from './state/appointmentFlow.js'
 import { formatMoney } from './state/totals.js'
 import { initialOrder } from './state/initialOrder.js'
 import { useMatchMedia } from './state/useMatchMedia.js'
 import { useOrder } from './state/useOrder.js'
-import { PaymentDetailsStep } from './steps/payment-details/PaymentDetailsStep.jsx'
-import { PaymentReviewStep } from './steps/payment-details/PaymentReviewStep.jsx'
+import { AppointmentDetailsStep } from './steps/appointment-details/AppointmentDetailsStep.jsx'
+import { AppointmentReviewStep } from './steps/appointment-details/AppointmentReviewStep.jsx'
 import { PaymentStep } from './steps/payment/PaymentStep.jsx'
 import { OrderPlaced } from './steps/placed/OrderPlaced.jsx'
 import { paymentActionLabel } from './steps/payment/paymentMethods.js'
 
-// Payment branch: an alternative checkout for paying an amount to TVP.
-// Steps: 1 Your details (applicant, contact, payment details, consents), 2 Review, 3 Payment.
-const LAST_STEP = PAYMENT_FLOW_STEPS.length
+// Appointment branch: book a visit to a TVP office and pay the reservation fee.
+// Steps: 1 Your details (applicant, contact, appointment details, consents), 2 Review, 3 Payment.
+const LAST_STEP = APPOINTMENT_FLOW_STEPS.length
 
 // Card (and no method yet) pays the amount; wallets keep their own label, such as "Pay with PayPal".
 function payLabel(action, total) {
@@ -39,8 +39,8 @@ function App() {
   const [attempted, setAttempted] = useState(false)
   const [revealToken, setRevealToken] = useState(0)
   const [openGroups, setOpenGroups] = useState({})
-  const summary = getPaymentSummaryTree(order)
-  const total = formatMoney(getPaymentTotal(order))
+  const summary = getAppointmentSummaryTree(order)
+  const total = formatMoney(getAppointmentTotal(order))
   const checkingOut = step !== 'placed'
   const showDesktopSummary = checkingOut && !mobile
 
@@ -67,7 +67,7 @@ function App() {
   }
 
   function handleNext() {
-    if (!isPaymentStepValid(order, step)) {
+    if (!isAppointmentStepValid(order, step)) {
       setAttempted(true)
       setRevealToken((current) => current + 1)
       return
@@ -97,7 +97,7 @@ function App() {
       : 'Next step'
 
   const subtitle = step === 1
-    ? paymentForm.subtitle
+    ? appointmentForm.subtitle
     : step === 2
       ? 'Check your details before you pay.'
       : ''
@@ -108,15 +108,15 @@ function App() {
         step === 'placed' ? 'checkout-layout--placed' : '',
         checkingOut && mobile ? 'checkout-layout--with-mobile-bar' : '',
       ].filter(Boolean).join(' ')}
-      title={PAYMENT_STEP_TITLES[step]}
+      title={APPOINTMENT_STEP_TITLES[step]}
       subtitle={subtitle}
-      steps={PAYMENT_FLOW_STEPS}
+      steps={APPOINTMENT_FLOW_STEPS}
       currentStep={step}
       reachedStep={reachedStep}
       onStepSelect={step === 'placed' ? undefined : handleStep}
       showBackLink={checkingOut || mobile}
       showNavigation={showDesktopSummary}
-      nextEnabled={isPaymentStepValid(order, step)}
+      nextEnabled={isAppointmentStepValid(order, step)}
       nextLabel={nextLabel}
       onBack={step === 'placed' || step > 1 ? handleBack : undefined}
       onPrevious={handleBack}
@@ -131,16 +131,16 @@ function App() {
         <MobileTotalBar
           total={total}
           summary={summary}
-          nextEnabled={isPaymentStepValid(order, step)}
+          nextEnabled={isAppointmentStepValid(order, step)}
           nextLabel={nextLabel}
           onNext={handleNext}
         />
       ) : null}
     >
-      {step === 1 ? <PaymentDetailsStep attempted={attempted} /> : null}
-      {step === 2 ? <PaymentReviewStep onEdit={leaveStep} /> : null}
+      {step === 1 ? <AppointmentDetailsStep attempted={attempted} /> : null}
+      {step === 2 ? <AppointmentReviewStep onEdit={leaveStep} /> : null}
       {step === 3 ? <PaymentStep attempted={attempted} revealToken={revealToken} showPromo={false} /> : null}
-      {step === 'placed' ? <OrderPlaced onHome={handleHome} copy={paymentForm.confirmation} /> : null}
+      {step === 'placed' ? <OrderPlaced onHome={handleHome} copy={appointmentForm.confirmation} /> : null}
     </CheckoutLayout>
   )
 }

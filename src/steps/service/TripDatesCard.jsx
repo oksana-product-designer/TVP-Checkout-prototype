@@ -10,8 +10,9 @@ import {
 } from '../../state/validation.js'
 import './TripDatesCard.css'
 
-function DateField({
+export function DateField({
   id,
+  className = 'trip-dates__field',
   label,
   required = false,
   value,
@@ -33,7 +34,7 @@ function DateField({
 
   return (
     <div
-      className={['date-field', 'trip-dates__field', open ? 'date-field--open' : ''].filter(Boolean).join(' ')}
+      className={['date-field', className, open ? 'date-field--open' : ''].filter(Boolean).join(' ')}
       ref={rootRef}
       onClick={(event) => {
         if (event.target.closest('.date-field__popover')) return

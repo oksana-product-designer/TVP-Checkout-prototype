@@ -137,3 +137,25 @@ An alternative checkout for paying an amount to TVP, such as a fee on an existin
 - **Confirmation:** "Your payment has been received", receipt line, "Make another payment".
 - Copy and the service list live in `src/mocks/payment-form.json` **[placeholder]**.
 - Open: the live page also asks for a billing address (country, street, city, state, ZIP); not included here. Figma has no screens for this flow yet.
+
+## 10. Appointment flow (branch `appointment`)
+Book a visit to a TVP office and pay the reservation fee. Based on travelvisapro.com/appointment. Built from the payment flow (section 9); Services, VIP Services and Delivery are not part of it.
+
+- **Steps:** 1 Your details, 2 Review, 3 Payment, then the confirmation.
+- **Step 1 "Schedule an appointment":**
+  - Applicant's details: First name, Last name (required).
+  - Contact info: Phone, Email (required), Company (optional).
+  - Appointment details (separate card):
+    - Office: required select with search, 9 VIP offices first, then 182 authorized locations (same list as Delivery). Helper "Most of our locations are open Monday to Friday, 9:00 AM to 4:00 PM."
+    - Appointment date (required, date picker, today or later) and Appointment time (required, 09:00 AM to 04:00 PM every 15 minutes) side by side.
+    - Reason for your visit: required, multi-line, helper with examples.
+    - Order ID (if known): optional.
+    - Reservation fee: required checkbox "The Appointment Reservation fee is $79 and will be credited to your order."
+  - Terms and consent: same card as the main flow.
+- **Errors:** "Select the office you want to visit", "Select an appointment date", "Select today or a later date", "Enter a date as DD/MM/YYYY", "Select an appointment time", "Tell us the reason for your visit", "Accept the reservation fee to continue".
+- **Order summary:** one row "Appointment reservation fee" $79; the total is $79. No promo code on Payment.
+- **Review "Review your appointment":** "Your details" and "Appointment details" (office, date, time, reason, order ID, fee). Both Edit links go back to step 1.
+- **Confirmation:** "Your appointment has been scheduled", "Schedule another appointment".
+- Copy, the fee and the time slots live in `src/mocks/appointment-form.json` **[placeholder]**.
+- Open: the live page also asks for a billing address; not included. Weekends are not blocked in the date picker, only described in the helper. Figma has no screens for this flow yet.
+

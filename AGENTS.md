@@ -9,6 +9,8 @@ Steps: 1 Trip and applicants, 2 Services, 3 VIP Services, 4 Delivery, 5 Review, 
 
 **Branch `payment`:** an alternative flow for paying an amount to TVP (based on travelvisapro.com/payment). Three steps: 1 Your details, 2 Review, 3 Payment. No Services, VIP Services or Delivery. See PRD section 9.
 
+**Branch `appointment`:** an alternative flow for booking a visit to a TVP office and paying the $79 reservation fee (based on travelvisapro.com/appointment). Three steps: 1 Your details, 2 Review, 3 Payment. See PRD section 10.
+
 ## Read these first
 - `docs/prd.md`: what to build, the flow, requirements per step, validation and behavior rules, open questions.
 - `docs/design.md`: tokens, layouts, components and their variants, states, and the Figma screen index.
