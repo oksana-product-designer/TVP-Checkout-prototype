@@ -41,6 +41,7 @@
   letter-spacing: var(--letter-spacing-body);
   color: var(--color-text-secondary);
   text-align: center;
+  max-width: 564px; /* half the 1128px content grid */
 }
 
 .checkout-layout__grid {
@@ -143,6 +144,10 @@
 }
 
 @media (max-width: 639px) {
+  .checkout-layout__subtitle {
+    max-width: none;
+  }
+
   .checkout-layout__hero {
     padding: var(--space-24) var(--space-16) calc(var(--space-40) + var(--space-16));
   }
