@@ -31,15 +31,12 @@ export function ContactInfoCard({ traveler, showErrors, onChange, showCompany = 
           />
         </FormRow>
         {showCompany ? (
-          <FormRow>
-            <InputField
-              label={companyLabel}
-              value={traveler.company || ''}
-              autoComplete="organization"
-              onChange={(event) => onChange('company', event.target.value)}
-            />
-            <div aria-hidden="true" />
-          </FormRow>
+          <InputField
+            label={companyLabel}
+            value={traveler.company || ''}
+            autoComplete="organization"
+            onChange={(event) => onChange('company', event.target.value)}
+          />
         ) : null}
       </FormSection>
     </Card>
