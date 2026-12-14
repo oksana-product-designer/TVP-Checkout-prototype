@@ -17,6 +17,7 @@ import {
   dropOffLocations,
   locationLabel,
   pickupLocations,
+  returnShippingOptions,
   serviceRows,
 } from './validation.js'
 
@@ -167,18 +168,20 @@ export function getReviewDetails(order) {
     ? {
         skipped: false,
         message: '',
+        // Same questions and location titles as the Delivery step, each answer under its title.
+        // A TVP office or authorized location adds its location row; FedEx and own shipping do not.
         rows: [
           {
-            label: 'Sending to us',
+            label: shippingMethods.questions.inbound,
             value: methodLabel(shippingMethods.inbound, order.delivery?.inboundShippingId),
-          },
-          {
-            label: 'Return to you',
-            value: methodLabel(shippingMethods.return, order.delivery?.returnShippingId),
           },
           ...(dropOffLocations(order.delivery)
             ? [{ label: 'Drop-off location', value: locationLabel(order.delivery?.dropOffLocationId) || NOT_PROVIDED }]
             : []),
+          {
+            label: shippingMethods.questions.return,
+            value: methodLabel(returnShippingOptions(), order.delivery?.returnShippingId),
+          },
           ...(pickupLocations(order.delivery)
             ? [{ label: 'Pickup location', value: locationLabel(order.delivery?.pickupLocationId) || NOT_PROVIDED }]
             : []),

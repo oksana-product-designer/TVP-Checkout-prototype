@@ -64,5 +64,5 @@ src/
 - Use the **6-step** stepper (Trip and applicants, Services, VIP Services, Delivery, Review, Payment). Some early Step 1 and Step 2 screens still show an older 6-step version with a separate Speed step and no Review.
 - The Payment screens still show "Delivery details" as the page title and "Delivery address" as the first section title. Use proper payment wording.
 - Copy typos in the design ("State of residense", "No I'don't") should be corrected in code.
-- Executive Club ($499) is cheaper than VIP Concierge ($770) in the current data. This is an open question; keep the values in the mock file.
+- Package prices are placeholders: VIP Lite $0 and VIP Concierge $299, both per Applicant; Executive Club $499 once per order. Keep the values in the mock file.
 - White text on the orange accent fails contrast. Keep the brand color, and flag it if a control needs a darker orange.

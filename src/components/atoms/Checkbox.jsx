@@ -4,6 +4,7 @@ import { Popover } from './Popover.jsx'
 import './Checkbox.css'
 
 export function Checkbox({
+  variant = 'Default',
   checked = false,
   label,
   showLabel = true,
@@ -37,6 +38,7 @@ export function Checkbox({
 
   const classes = [
     'checkbox',
+    variant === 'Consent' ? 'checkbox--consent' : '',
     hasError ? 'checkbox--error' : '',
     disabled ? 'checkbox--disabled' : '',
     showDescription ? 'checkbox--with-description' : '',

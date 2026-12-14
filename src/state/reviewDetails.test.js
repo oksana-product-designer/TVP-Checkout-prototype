@@ -66,8 +66,8 @@ describe('review details', () => {
     expect(details.vip).toHaveLength(1)
     expect(details.delivery.skipped).toBe(false)
     expect(details.delivery.rows).toEqual([
-      { label: 'Sending to us', value: 'Fedex 2nd Day Shipping ($24)' },
-      { label: 'Return to you', value: 'FedEx 2nd Day Shipping ($24)' },
+      { label: 'How will you deliver your documents?', value: 'Fedex 2nd Day Shipping ($24)' },
+      { label: 'How should we return them?', value: 'FedEx 2nd Day Shipping ($24)' },
       ...(SHOW_DELIVERY_ADDRESS ? [{
         label: 'Address',
         value: 'Cornelia Kovalenko, 350 Mission Street, San Francisco, CA 94105, United States',
@@ -84,12 +84,16 @@ describe('review details', () => {
     order.delivery.inboundShippingId = 'vip-office'
     order.delivery.returnShippingId = 'return-vip-office'
 
-    const details = getReviewDetails(order)
-    const labels = details.delivery.rows.map((row) => row.label)
+    order.delivery.dropOffLocationId = 'vip-atlanta-ga-3133-maple-dr-ste-240'
 
-    expect(labels).toContain('Drop-off location')
-    expect(labels).toContain('Pickup location')
-    expect(details.delivery.rows.find((row) => row.label === 'Drop-off location').value).toBe('Not provided')
+    const details = getReviewDetails(order)
+
+    expect(details.delivery.rows).toEqual([
+      { label: 'How will you deliver your documents?', value: 'Personal Delivery To TVP VIP Office' },
+      { label: 'Drop-off location', value: 'Atlanta, GA (3133 Maple Dr., Ste. 240)' },
+      { label: 'How should we return them?', value: 'Personal Pickup From TVP VIP Office' },
+      { label: 'Pickup location', value: 'Not provided' },
+    ])
   })
 
   it('uses the skip message when delivery is not required', () => {

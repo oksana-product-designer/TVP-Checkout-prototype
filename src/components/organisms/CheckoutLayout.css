@@ -66,6 +66,16 @@
   width: 100%;
 }
 
+.checkout-layout__after-content {
+  display: flex;
+  justify-content: center;
+}
+
+/* Centered under the cards, so the widget's rows center too. */
+.checkout-layout__after-content .trustpilot-mini {
+  align-items: center;
+}
+
 .checkout-layout__sidebar {
   width: 408px;
   flex-shrink: 0;
@@ -148,7 +158,8 @@
     margin-left: var(--space-16);
   }
 
-  .checkout-layout--with-mobile-bar .checkout-layout__grid {
+  /* The footer is last on the page, so it clears the sticky total bar. */
+  .checkout-layout--with-mobile-bar .footer {
     padding-bottom: calc(
       var(--space-40) + var(
         --mobile-total-bar-height,

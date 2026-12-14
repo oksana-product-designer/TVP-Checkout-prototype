@@ -169,3 +169,31 @@
   letter-spacing: var(--letter-spacing-caption);
   color: var(--color-text-danger);
 }
+
+/* Consent: a long body-text label with inline links, the box aligned to the first line.
+   The title keeps the standard Checkbox title (label/caps), like the field labels. */
+.checkbox--consent .checkbox__row {
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.checkbox--consent .checkbox__label {
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-text-secondary);
+}
+
+.checkbox--consent .checkbox__label strong {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* body/link, shown inline so it wraps with the sentence. */
+.checkbox--consent .checkbox__label .text-link {
+  display: inline;
+}
+
+.checkbox--consent .checkbox__error {
+  padding-left: 36px;
+}

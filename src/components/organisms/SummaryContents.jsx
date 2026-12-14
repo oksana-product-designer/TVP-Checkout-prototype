@@ -27,6 +27,11 @@ export function SummaryContents({ summary, openGroups, onToggle }) {
   const singleApplicant = summary.filter((group) => group.kind === 'applicant').length === 1
 
   return summary.map((group, index) => {
+    // Each Applicant after the first starts below a divider, so their blocks don't run together.
+    const separated = group.kind === 'applicant' && summary[index - 1]?.kind === 'applicant'
+      ? 'summary-applicant--separated'
+      : ''
+
     if (group.children.length > 0) {
       const open = openGroups[group.id] ?? (group.kind === 'applicant' && singleApplicant)
       return (
@@ -35,6 +40,7 @@ export function SummaryContents({ summary, openGroups, onToggle }) {
           label={group.label}
           price={group.price}
           open={open}
+          className={separated}
           onToggle={() => onToggle(group.id, !open)}
         >
           {renderServiceLines(group.children, openGroups, onToggle)}
@@ -53,6 +59,7 @@ export function SummaryContents({ summary, openGroups, onToggle }) {
         label={group.label}
         price={group.price}
         className={[
+          separated,
           afterApplicants ? 'summary-row--after-applicants' : '',
           startsSection && !afterApplicants ? 'summary-row--section-start' : '',
           group.kind === 'discount' ? 'summary-row--discount' : '',

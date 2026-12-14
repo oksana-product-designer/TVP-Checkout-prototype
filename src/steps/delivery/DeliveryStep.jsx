@@ -113,7 +113,7 @@ export function DeliveryStep({ attempted = false }) {
             <InputField
               className="delivery-step__method"
               type="Select"
-              label="How will you send your documents?"
+              label={shippingMethods.questions.inbound}
               required
               value={delivery.inboundShippingId}
               options={shippingMethods.inbound}
@@ -124,7 +124,7 @@ export function DeliveryStep({ attempted = false }) {
             <InputField
               className="delivery-step__method"
               type="Select"
-              label="How should we return them?"
+              label={shippingMethods.questions.return}
               required
               value={delivery.returnShippingId}
               options={returnShippingOptions()}

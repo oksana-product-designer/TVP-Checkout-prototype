@@ -1,0 +1,22 @@
+{
+  "sectionTitle": "Terms and consent",
+  "terms": {
+    "title": "Terms & Conditions",
+    "before": "I have read and agree to the",
+    "between": "and",
+    "after": ".",
+    "error": "Accept the Terms & Conditions to continue",
+    "placeholder": true
+  },
+  "sms": {
+    "title": "SMS Consent",
+    "text": "By checking this box, you agree to receive text messages from Travel Visa Pro, LLC (“TVP”) related to your order. One message per request. Message and data rates may apply. Reply STOP to opt out. Reply HELP for help. You are not required to provide consent as a condition of purchase. Please see our",
+    "between": "and",
+    "after": ".",
+    "emphasis": "Please CHECK the box if you consent."
+  },
+  "links": {
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions"
+  }
+}

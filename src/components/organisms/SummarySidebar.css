@@ -10,3 +10,8 @@
   gap: var(--space-8);
   padding: var(--space-card-padding);
 }
+
+/* Sits under the assurances, aligned with them; assurances already add the space above. */
+.summary-sidebar__trustpilot {
+  padding: 0 var(--space-card-padding) var(--space-card-padding);
+}

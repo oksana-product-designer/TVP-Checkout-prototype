@@ -1,0 +1,160 @@
+/* Figma Footer / Desktop: 64 top, 48 bottom, content 1128 wide. Off-token values from Figma
+   are built from tokens: 64 = 40 + 24, 48 = 24 + 24. */
+.footer {
+  padding: calc(var(--space-40) + var(--space-24)) 156px calc(var(--space-24) * 2);
+  background-color: var(--color-surface-page);
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-40);
+  max-width: 1128px;
+  margin: 0 auto;
+}
+
+.footer__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  text-align: center;
+}
+
+/* Figma uses an unstyled 32/40 Regular title; `amount` is the matching 32px Regular style. */
+.footer__title {
+  margin: 0;
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-amount);
+  line-height: var(--line-height-heading-large);
+  letter-spacing: var(--letter-spacing-amount);
+  color: var(--color-text-primary);
+}
+
+.footer__subtitle {
+  margin: 0;
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-text-secondary);
+}
+
+.footer__badges {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-24);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-24) var(--space-16);
+  border-radius: var(--radius-4);
+  background-color: var(--color-surface-card);
+  text-align: center;
+}
+
+.footer__badge-image {
+  display: block;
+  width: 64px;
+  height: 64px;
+}
+
+.footer__badge-name {
+  margin: 0;
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-text-primary);
+}
+
+.footer__badge-description,
+.footer__bbb-label {
+  margin: 0;
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  letter-spacing: var(--letter-spacing-caption);
+  color: var(--color-text-secondary);
+}
+
+.footer__badge-description {
+  max-width: 188px;
+}
+
+.footer__bbb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.footer__bbb img {
+  display: block;
+  width: 191px;
+  height: 40px;
+}
+
+@media (max-width: 1439px) {
+  .footer {
+    padding-right: var(--space-40);
+    padding-left: var(--space-40);
+  }
+}
+
+@media (max-width: 1023px) {
+  .footer {
+    padding-right: var(--space-24);
+    padding-left: var(--space-24);
+  }
+}
+
+/* Figma Footer / Mobile: padding 40/24, gap 28 (24 + 4), two badge columns. */
+@media (max-width: 639px) {
+  .footer {
+    padding: var(--space-40) var(--space-24);
+  }
+
+  .footer__inner {
+    gap: calc(var(--space-24) + var(--space-4));
+  }
+
+  .footer__title {
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-heading);
+    line-height: var(--line-height-heading);
+    letter-spacing: var(--letter-spacing-heading);
+  }
+
+  .footer__badges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-12);
+  }
+
+  .footer__badge {
+    gap: var(--space-8);
+    padding: var(--space-16) var(--space-12);
+  }
+
+  .footer__badge-image {
+    width: 48px;
+    height: 48px;
+  }
+
+  .footer__bbb {
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+}

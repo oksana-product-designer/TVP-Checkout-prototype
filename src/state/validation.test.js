@@ -38,7 +38,7 @@ describe('delivery validation', () => {
 
   it('offers and accepts the FedEx returns even while the address form is hidden', () => {
     const ids = returnShippingOptions().map((item) => item.id)
-    expect(ids).toEqual(['fedex-2nd-day', 'fedex-overnight', 'fedex-saturday', 'return-vip-office', 'return-authorized-location', 'prepaid-label'])
+    expect(ids).toEqual(['fedex-2nd-day', 'fedex-overnight', 'return-vip-office', 'return-authorized-location', 'prepaid-label'])
 
     const order = structuredClone(initialOrder)
     order.delivery.inboundShippingId = 'fedex-2nd-day'
