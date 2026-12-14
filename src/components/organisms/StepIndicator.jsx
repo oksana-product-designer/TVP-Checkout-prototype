@@ -14,6 +14,7 @@ export function StepIndicator({
   currentStep = 1,
   reachedStep = 1,
   onStepSelect,
+  steps = CHECKOUT_STEPS,
   className = '',
 }) {
   const placed = currentStep === 'placed'
@@ -22,7 +23,7 @@ export function StepIndicator({
     <div className={['step-indicator', className].filter(Boolean).join(' ')} aria-label="Checkout progress">
       <span className="step-indicator__line" aria-hidden="true" />
       <ol className="step-indicator__steps">
-        {CHECKOUT_STEPS.map((label, index) => {
+        {steps.map((label, index) => {
           const number = index + 1
           let state = 'Upcoming'
           if (placed || (number !== currentStep && number <= reachedStep)) state = 'Completed'

@@ -121,3 +121,19 @@ Design inconsistencies: the current screens are on the Figma page `Checkout flow
 ## 8. References
 - Figma file "TVP": https://www.figma.com/design/4cN2sjeRxYOB0Tfjh6gRKr/TVP (current screens on `Checkout flow – v3`, components on `Components`).
 - `design.md`: tokens, components, layouts, states, Figma screen index. `AGENTS.md`: rules for the coding agent.
+
+## 9. Payment flow (branch `payment`)
+An alternative checkout for paying an amount to TVP, such as a fee on an existing order. Based on travelvisapro.com/payment. Services, VIP Services and Delivery are not part of it.
+
+- **Steps:** 1 Your details, 2 Review, 3 Payment, then the confirmation. The stepper shows three steps.
+- **Step 1 "Make a payment":**
+  - Applicant's details: First name, Last name (required).
+  - Contact info: Phone, Email (required), Company (optional).
+  - Payment details (separate card): Service (required, list from the live page), Description of payment (optional, multi-line, helper "Please be specific…"), Order ID (optional), Amount to be paid (required, more than 0, up to two decimals, shown with `$`).
+  - Terms and consent: Terms & Conditions required, SMS optional (same card as the main flow).
+- **Order summary:** one row, the chosen service (or "Payment") with the amount. The total is the amount. No promo code on Payment.
+- **Review "Review your payment":** "Your details" (name, phone, email, company) and "Payment details" (service, description, order ID, amount). Both Edit links go back to step 1.
+- **Payment:** same methods as the main flow. The card button reads "Pay $amount".
+- **Confirmation:** "Your payment has been received", receipt line, "Make another payment".
+- Copy and the service list live in `src/mocks/payment-form.json` **[placeholder]**.
+- Open: the live page also asks for a billing address (country, street, city, state, ZIP); not included here. Figma has no screens for this flow yet.

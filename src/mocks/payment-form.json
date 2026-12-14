@@ -1,0 +1,204 @@
+{
+  "title": "Make a payment",
+  "subtitle": "Use this form to make an additional payment to Travel Visa Pro.",
+  "sectionTitle": "Payment details",
+  "labels": {
+    "service": "Service",
+    "description": "Description of payment",
+    "descriptionHelper": "Please be specific, for example what the payment is for and who it covers.",
+    "orderId": "Order ID (if known)",
+    "amount": "Amount to be paid",
+    "company": "Company"
+  },
+  "services": [
+    {
+      "id": "administration-cancellation-fee",
+      "label": "Administration/Cancellation Fee"
+    },
+    {
+      "id": "appointment-fee",
+      "label": "Appointment Fee"
+    },
+    {
+      "id": "background-check-fee",
+      "label": "Background Check Fee"
+    },
+    {
+      "id": "credit-card-processing-fee",
+      "label": "Credit Card Processing Fee"
+    },
+    {
+      "id": "educational-degree-verification-fee",
+      "label": "Educational Degree Verification Fee"
+    },
+    {
+      "id": "document-pre-check",
+      "label": "Document Pre-Check"
+    },
+    {
+      "id": "form-fill",
+      "label": "Form-Fill"
+    },
+    {
+      "id": "government-fee",
+      "label": "Government Fee"
+    },
+    {
+      "id": "legalization-service-fee",
+      "label": "Legalization Service Fee"
+    },
+    {
+      "id": "medical-exam-fee",
+      "label": "Medical Exam Fee"
+    },
+    {
+      "id": "cashier-check-writing-fee",
+      "label": "Cashier Check Writing Fee"
+    },
+    {
+      "id": "notary-service-fee",
+      "label": "Notary Service Fee"
+    },
+    {
+      "id": "offline-order-fee",
+      "label": "Offline Order Fee"
+    },
+    {
+      "id": "passport-book-52-pages",
+      "label": "Passport Book (52 pages)"
+    },
+    {
+      "id": "passport-card-service-fee",
+      "label": "Passport Card Service Fee"
+    },
+    {
+      "id": "passport-photo-service",
+      "label": "Passport Photo Service"
+    },
+    {
+      "id": "passport-replacement-coverage-fee",
+      "label": "Passport Replacement Coverage Fee"
+    },
+    {
+      "id": "passport-service-fee",
+      "label": "Passport Service Fee"
+    },
+    {
+      "id": "registered-agent-service-fee",
+      "label": "Registered Agent Service Fee"
+    },
+    {
+      "id": "russian-invitation-fee",
+      "label": "Russian Invitation Fee"
+    },
+    {
+      "id": "same-day-submission-fee",
+      "label": "Same Day Submission Fee"
+    },
+    {
+      "id": "saudi-arabia-invitation-fee",
+      "label": "Saudi Arabia Invitation Fee"
+    },
+    {
+      "id": "us-passport-kit",
+      "label": "US Passport Kit"
+    },
+    {
+      "id": "translation-service-fee",
+      "label": "Translation Service Fee"
+    },
+    {
+      "id": "travel-insurance",
+      "label": "Travel Insurance"
+    },
+    {
+      "id": "travel-itinerary-service-fee",
+      "label": "Travel itinerary Service Fee"
+    },
+    {
+      "id": "trip-registration-service",
+      "label": "Trip Registration Service"
+    },
+    {
+      "id": "vip-concierge",
+      "label": "VIP Concierge"
+    },
+    {
+      "id": "virtual-mail-handling-fee",
+      "label": "Virtual Mail Handling Fee"
+    },
+    {
+      "id": "visa-service-fee",
+      "label": "Visa Service Fee"
+    },
+    {
+      "id": "visa-verification-copying-fee",
+      "label": "Visa Verification/Copying Fee"
+    },
+    {
+      "id": "3rd-party-discount",
+      "label": "3rd Party Discount"
+    },
+    {
+      "id": "3rd-party-surcharge",
+      "label": "3rd Party Surcharge"
+    },
+    {
+      "id": "executive-club",
+      "label": "Executive Club"
+    },
+    {
+      "id": "pick-up-service",
+      "label": "Pick up Service"
+    },
+    {
+      "id": "gift-card",
+      "label": "Gift Card"
+    },
+    {
+      "id": "vip-lite",
+      "label": "VIP Lite"
+    },
+    {
+      "id": "resubmission-fee",
+      "label": "Resubmission Fee"
+    },
+    {
+      "id": "diy-do-it-yourself-rush",
+      "label": "DIY \"Do-It-Yourself\" Rush"
+    },
+    {
+      "id": "concierge-visa-consultation",
+      "label": "Concierge Visa Consultation"
+    },
+    {
+      "id": "concierge-legalization-consultation",
+      "label": "Concierge Legalization Consultation"
+    },
+    {
+      "id": "shipping-and-handling",
+      "label": "Shipping and Handling"
+    },
+    {
+      "id": "fedex-signature-required",
+      "label": "FedEx Signature Required"
+    },
+    {
+      "id": "shipping-protection-inbound",
+      "label": "Shipping Protection Inbound"
+    },
+    {
+      "id": "shipping-protection-return",
+      "label": "Shipping Protection Return"
+    },
+    {
+      "id": "ak-hi-pr-shipping-fee",
+      "label": "AK/HI/PR Shipping Fee"
+    }
+  ],
+  "confirmation": {
+    "line": "We sent your payment receipt to your email.",
+    "followUp": "",
+    "action": "Make another payment"
+  }
+}

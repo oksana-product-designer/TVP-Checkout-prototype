@@ -13,6 +13,7 @@ export function CheckoutLayout({
   showBackLink = true,
   onBack,
   onStepSelect,
+  steps,
   first = currentStep === 1,
   nextEnabled = false,
   nextLabel = 'Next step',
@@ -35,6 +36,7 @@ export function CheckoutLayout({
         showBackLink={showBackLink}
         onBack={onBack}
         onStepSelect={onStepSelect}
+        steps={steps}
       />
       <div className="checkout-layout__hero">
         <TrustBadge />

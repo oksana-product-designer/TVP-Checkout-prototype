@@ -7,6 +7,8 @@ A desktop checkout wizard for Travel Visa Pro (TVP): customers order passport an
 
 Steps: 1 Trip and applicants, 2 Services, 3 VIP Services, 4 Delivery, 5 Review, 6 Payment. A persistent order summary sits next to the form on desktop. At 639px and below, `MobileTotalBar` replaces that sidebar and the step buttons.
 
+**Branch `payment`:** an alternative flow for paying an amount to TVP (based on travelvisapro.com/payment). Three steps: 1 Your details, 2 Review, 3 Payment. No Services, VIP Services or Delivery. See PRD section 9.
+
 ## Read these first
 - `docs/prd.md`: what to build, the flow, requirements per step, validation and behavior rules, open questions.
 - `docs/design.md`: tokens, layouts, components and their variants, states, and the Figma screen index.

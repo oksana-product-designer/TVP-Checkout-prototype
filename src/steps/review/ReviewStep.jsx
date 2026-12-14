@@ -7,7 +7,7 @@ import { useOrder } from '../../state/useOrder.js'
 import { getReviewDetails } from '../../state/reviewDetails.js'
 import './ReviewStep.css'
 
-function EditLink({ name, onClick }) {
+export function EditLink({ name, onClick }) {
   return (
     <Button
       type="Link"
@@ -19,7 +19,7 @@ function EditLink({ name, onClick }) {
 }
 
 // Stacked rows put the label above the value, for labels that are full questions.
-function ReviewRows({ rows, stacked = false }) {
+export function ReviewRows({ rows, stacked = false }) {
   return (
     <dl className={['review-step__rows', stacked ? 'review-step__rows--stacked' : ''].filter(Boolean).join(' ')}>
       {rows.map((row) => (

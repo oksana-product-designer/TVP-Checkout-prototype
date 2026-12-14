@@ -115,6 +115,27 @@ function FieldControl({
     )
   }
 
+  // Multi-line text, such as a payment description. Same box, states and wiring as Text.
+  if (type === 'Textarea') {
+    return (
+      <textarea
+        id={inputId}
+        className="input-field__control input-field__control--textarea"
+        name={name}
+        value={value}
+        placeholder={placeholder}
+        disabled={disabled}
+        required={required}
+        rows={3}
+        aria-invalid={invalid || undefined}
+        aria-describedby={describedBy}
+        onChange={onChange}
+        onBlur={onBlur}
+        onFocus={onFocus}
+      />
+    )
+  }
+
   return (
     <input
       id={inputId}

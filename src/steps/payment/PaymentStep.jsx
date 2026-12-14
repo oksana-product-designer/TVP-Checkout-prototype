@@ -11,7 +11,7 @@ function fieldError(attempted, value, message) {
   return attempted || String(value || '') ? message : ''
 }
 
-export function PaymentStep({ attempted = false, revealToken = 0 }) {
+export function PaymentStep({ attempted = false, revealToken = 0, showPromo = true }) {
   const { order, setOrder } = useOrder()
   const payment = order.payment
   const found = paymentErrors(order)
@@ -31,7 +31,7 @@ export function PaymentStep({ attempted = false, revealToken = 0 }) {
 
   return (
     <>
-      <PromoSection />
+      {showPromo ? <PromoSection /> : null}
       <Card>
         <FormSection className="payment-step__details" showHeader={false}>
           <BraintreeDropIn

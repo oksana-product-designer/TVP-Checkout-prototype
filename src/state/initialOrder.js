@@ -9,6 +9,7 @@ export function createTraveler(id) {
     stateOfResidence: '',
     email: '',
     phone: '',
+    company: '',
     serviceKind: 'passport',
     serviceSelections: [],
     passportServiceIds: [],
@@ -87,6 +88,13 @@ export const initialOrder = {
   vipPackageId: '',
   additionalServices: Object.fromEntries(additionalServiceList.map((service) => [service.id, true])),
   note: '',
+  // Payment flow: what the customer is paying for and how much.
+  paymentDetails: {
+    serviceId: '',
+    description: '',
+    orderId: '',
+    amount: '',
+  },
   delivery: {
     inboundShippingId: '',
     returnShippingId: '',

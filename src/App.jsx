@@ -4,29 +4,31 @@ import { MobileTotalBar } from './components/organisms/MobileTotalBar.jsx'
 import { TrustpilotMini } from './components/molecules/TrustpilotMini.jsx'
 import { SummaryContents } from './components/organisms/SummaryContents.jsx'
 import { SummarySidebar } from './components/organisms/SummarySidebar.jsx'
-import { getSummaryTree } from './state/summary.js'
-import { formatMoney, getOrderTotal } from './state/totals.js'
+import paymentForm from './mocks/payment-form.json'
+import {
+  PAYMENT_FLOW_STEPS,
+  PAYMENT_STEP_TITLES,
+  getPaymentSummaryTree,
+  getPaymentTotal,
+  isPaymentStepValid,
+} from './state/paymentFlow.js'
+import { formatMoney } from './state/totals.js'
 import { initialOrder } from './state/initialOrder.js'
 import { useMatchMedia } from './state/useMatchMedia.js'
 import { useOrder } from './state/useOrder.js'
-import { deliveryRequired, isStepValid } from './state/validation.js'
-import { DeliveryStep } from './steps/delivery/DeliveryStep.jsx'
+import { PaymentDetailsStep } from './steps/payment-details/PaymentDetailsStep.jsx'
+import { PaymentReviewStep } from './steps/payment-details/PaymentReviewStep.jsx'
 import { PaymentStep } from './steps/payment/PaymentStep.jsx'
 import { OrderPlaced } from './steps/placed/OrderPlaced.jsx'
 import { paymentActionLabel } from './steps/payment/paymentMethods.js'
-import { ReviewStep } from './steps/review/ReviewStep.jsx'
-import { ServiceStep } from './steps/service/ServiceStep.jsx'
-import { TravelersStep } from './steps/travelers/TravelersStep.jsx'
-import { VipStep } from './steps/vip/VipStep.jsx'
 
-const STEP_TITLES = {
-  1: 'Trip and applicants',
-  2: 'Services',
-  3: 'Service package',
-  4: 'Delivery',
-  5: 'Review your order',
-  6: 'Payment',
-  placed: 'Your order has been placed',
+// Payment branch: an alternative checkout for paying an amount to TVP.
+// Steps: 1 Your details (applicant, contact, payment details, consents), 2 Review, 3 Payment.
+const LAST_STEP = PAYMENT_FLOW_STEPS.length
+
+// Card (and no method yet) pays the amount; wallets keep their own label, such as "Pay with PayPal".
+function payLabel(action, total) {
+  return action === 'Place order' ? `Pay ${total}` : action
 }
 
 function App() {
@@ -37,8 +39,8 @@ function App() {
   const [attempted, setAttempted] = useState(false)
   const [revealToken, setRevealToken] = useState(0)
   const [openGroups, setOpenGroups] = useState({})
-  const summary = getSummaryTree(order)
-  const total = formatMoney(getOrderTotal(order))
+  const summary = getPaymentSummaryTree(order)
+  const total = formatMoney(getPaymentTotal(order))
   const checkingOut = step !== 'placed'
   const showDesktopSummary = checkingOut && !mobile
 
@@ -61,22 +63,17 @@ function App() {
 
   function handleStep(number) {
     if (number === step || number > reachedStep) return
-    if (number > 4 && deliveryRequired(order) && !isStepValid(order, 4)) {
-      leaveStep(4)
-      return
-    }
     leaveStep(number)
   }
 
   function handleNext() {
-    if (!isStepValid(order, step)) {
+    if (!isPaymentStepValid(order, step)) {
       setAttempted(true)
       setRevealToken((current) => current + 1)
       return
     }
-    if (step === 3 && !deliveryRequired(order)) leaveStep(5)
-    else if (step < 6) leaveStep(step + 1)
-    else if (step === 6) leaveStep('placed')
+    if (step < LAST_STEP) leaveStep(step + 1)
+    else if (step === LAST_STEP) leaveStep('placed')
   }
 
   function handleHome() {
@@ -89,15 +86,21 @@ function App() {
   }
 
   function handleBack() {
-    if (step === 'placed') leaveStep(6)
+    if (step === 'placed') leaveStep(LAST_STEP)
     else if (step > 1) leaveStep(step - 1)
   }
 
-  const nextLabel = step === 5
+  const nextLabel = step === 2
     ? 'Continue to payment'
-    : step === 6
-      ? paymentActionLabel(order.payment.method)
+    : step === LAST_STEP
+      ? payLabel(paymentActionLabel(order.payment.method), total)
       : 'Next step'
+
+  const subtitle = step === 1
+    ? paymentForm.subtitle
+    : step === 2
+      ? 'Check your details before you pay.'
+      : ''
 
   return (
     <CheckoutLayout
@@ -105,14 +108,15 @@ function App() {
         step === 'placed' ? 'checkout-layout--placed' : '',
         checkingOut && mobile ? 'checkout-layout--with-mobile-bar' : '',
       ].filter(Boolean).join(' ')}
-      title={STEP_TITLES[step] || STEP_TITLES[2]}
-      subtitle={step === 5 ? 'Check your details before you pay.' : ''}
+      title={PAYMENT_STEP_TITLES[step]}
+      subtitle={subtitle}
+      steps={PAYMENT_FLOW_STEPS}
       currentStep={step}
       reachedStep={reachedStep}
       onStepSelect={step === 'placed' ? undefined : handleStep}
       showBackLink={checkingOut || mobile}
       showNavigation={showDesktopSummary}
-      nextEnabled={isStepValid(order, step)}
+      nextEnabled={isPaymentStepValid(order, step)}
       nextLabel={nextLabel}
       onBack={step === 'placed' || step > 1 ? handleBack : undefined}
       onPrevious={handleBack}
@@ -127,19 +131,16 @@ function App() {
         <MobileTotalBar
           total={total}
           summary={summary}
-          nextEnabled={isStepValid(order, step)}
+          nextEnabled={isPaymentStepValid(order, step)}
           nextLabel={nextLabel}
           onNext={handleNext}
         />
       ) : null}
     >
-      {step === 1 ? <TravelersStep attempted={attempted} /> : null}
-      {step === 2 ? <ServiceStep attempted={attempted} revealToken={revealToken} /> : null}
-      {step === 3 ? <VipStep /> : null}
-      {step === 4 ? <DeliveryStep attempted={attempted} /> : null}
-      {step === 5 ? <ReviewStep onEdit={leaveStep} /> : null}
-      {step === 6 ? <PaymentStep attempted={attempted} revealToken={revealToken} /> : null}
-      {step === 'placed' ? <OrderPlaced onHome={handleHome} /> : null}
+      {step === 1 ? <PaymentDetailsStep attempted={attempted} /> : null}
+      {step === 2 ? <PaymentReviewStep onEdit={leaveStep} /> : null}
+      {step === 3 ? <PaymentStep attempted={attempted} revealToken={revealToken} showPromo={false} /> : null}
+      {step === 'placed' ? <OrderPlaced onHome={handleHome} copy={paymentForm.confirmation} /> : null}
     </CheckoutLayout>
   )
 }

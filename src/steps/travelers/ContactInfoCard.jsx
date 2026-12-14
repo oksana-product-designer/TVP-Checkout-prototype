@@ -6,7 +6,7 @@ import { formatPhone, validateField } from '../../state/validation.js'
 
 // Contact info for the order. Phone and email live on Applicant 1, so Review and the Delivery
 // prefill keep reading them from there.
-export function ContactInfoCard({ traveler, showErrors, onChange }) {
+export function ContactInfoCard({ traveler, showErrors, onChange, showCompany = false, companyLabel = 'Company' }) {
   const error = (field) => (showErrors ? validateField(field, traveler[field]) || '' : '')
 
   return (
@@ -30,6 +30,17 @@ export function ContactInfoCard({ traveler, showErrors, onChange }) {
             onChange={(event) => onChange('email', event.target.value)}
           />
         </FormRow>
+        {showCompany ? (
+          <FormRow>
+            <InputField
+              label={companyLabel}
+              value={traveler.company || ''}
+              autoComplete="organization"
+              onChange={(event) => onChange('company', event.target.value)}
+            />
+            <div aria-hidden="true" />
+          </FormRow>
+        ) : null}
       </FormSection>
     </Card>
   )

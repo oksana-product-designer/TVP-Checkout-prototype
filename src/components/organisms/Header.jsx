@@ -10,6 +10,7 @@ export function Header({
   reachedStep = 1,
   onBack,
   onStepSelect,
+  steps,
   className = '',
 }) {
   return (
@@ -30,6 +31,7 @@ export function Header({
           currentStep={currentStep}
           reachedStep={reachedStep}
           onStepSelect={onStepSelect}
+          steps={steps}
         />
       </div>
     </div>

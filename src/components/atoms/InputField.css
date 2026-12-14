@@ -105,6 +105,16 @@
   appearance: none;
 }
 
+/* Textarea: 3 lines tall by default, the user can make it taller. */
+.input-field__box:has(.input-field__control--textarea) {
+  align-items: stretch;
+}
+
+.input-field__control--textarea {
+  min-height: calc(var(--line-height-body) * 3);
+  resize: vertical;
+}
+
 .input-field__control:focus {
   outline: none;
 }
