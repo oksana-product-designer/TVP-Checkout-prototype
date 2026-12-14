@@ -118,14 +118,11 @@ export function AppointmentDetailsStep({ attempted = false }) {
             errorMessage={errors.description || ''}
             onChange={(event) => patchDetails('description', event.target.value)}
           />
-          <FormRow>
-            <InputField
-              label={labels.orderId}
-              value={details.orderId}
-              onChange={(event) => patchDetails('orderId', event.target.value)}
-            />
-            <div aria-hidden="true" />
-          </FormRow>
+          <InputField
+            label={labels.orderId}
+            value={details.orderId}
+            onChange={(event) => patchDetails('orderId', event.target.value)}
+          />
           <Checkbox
             variant="Consent"
             showTitle
