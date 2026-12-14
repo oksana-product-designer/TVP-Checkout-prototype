@@ -150,9 +150,8 @@ Book a visit to a TVP office and pay the reservation fee. Based on travelvisapro
     - Appointment date (required, date picker, today or later) and Appointment time (required, 09:00 AM to 04:00 PM every 15 minutes) side by side.
     - Reason for your visit: required, multi-line, helper with examples.
     - Order ID (if known): optional.
-    - Reservation fee: required checkbox "The Appointment Reservation fee is $79 and will be credited to your order."
   - Terms and consent: same card as the main flow.
-- **Errors:** "Select the office you want to visit", "Select an appointment date", "Select today or a later date", "Enter a date as DD/MM/YYYY", "Select an appointment time", "Tell us the reason for your visit", "Accept the reservation fee to continue".
+- **Errors:** "Select the office you want to visit", "Select an appointment date", "Select today or a later date", "Enter a date as DD/MM/YYYY", "Select an appointment time", "Tell us the reason for your visit".
 - **Order summary:** one row "Appointment reservation fee" $79; the total is $79. No promo code on Payment.
 - **Review "Review your appointment":** "Your details" and "Appointment details" (office, date, time, reason, order ID, fee). Both Edit links go back to step 1.
 - **Confirmation:** "Your appointment has been scheduled", "Schedule another appointment".

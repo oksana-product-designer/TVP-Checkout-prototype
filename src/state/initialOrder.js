@@ -102,7 +102,6 @@ export const initialOrder = {
     hour: '',
     description: '',
     orderId: '',
-    feeAccepted: false,
   },
   delivery: {
     inboundShippingId: '',

@@ -14,7 +14,6 @@
     "orderId": "Order ID (if known)",
     "company": "Company",
     "feeTitle": "Reservation fee",
-    "feeLabel": "The Appointment Reservation fee is $79 and will be credited to your order.",
     "summaryRow": "Appointment reservation fee"
   },
   "hours": [

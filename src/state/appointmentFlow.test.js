@@ -18,7 +18,6 @@ const complete = {
   date: daysFromToday(2),
   hour: '0900',
   description: 'Passport photos',
-  feeAccepted: true,
 }
 
 describe('appointment flow state', () => {
@@ -30,7 +29,7 @@ describe('appointment flow state', () => {
   it('accepts complete details and flags each missing one', () => {
     expect(appointmentDetailsErrors(withDetails(complete))).toEqual({})
     expect(Object.keys(appointmentDetailsErrors(withDetails({})))).toEqual(
-      ['officeId', 'date', 'hour', 'description', 'feeAccepted'],
+      ['officeId', 'date', 'hour', 'description'],
     )
   })
 

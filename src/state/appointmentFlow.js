@@ -46,7 +46,6 @@ export function appointmentDetailsErrors(order) {
   else if (date < startOfToday()) errors.date = 'Select today or a later date'
   if (!appointmentHourLabel(details.hour)) errors.hour = 'Select an appointment time'
   if (!text(details.description)) errors.description = 'Tell us the reason for your visit'
-  if (!details.feeAccepted) errors.feeAccepted = 'Accept the reservation fee to continue'
   return errors
 }
 

@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Checkbox } from '../../components/atoms/Checkbox.jsx'
 import { InputField } from '../../components/atoms/InputField.jsx'
 import { FormRow } from '../../components/molecules/FormRow.jsx'
 import { Card } from '../../components/organisms/Card.jsx'
@@ -122,17 +121,6 @@ export function AppointmentDetailsStep({ attempted = false }) {
             label={labels.orderId}
             value={details.orderId}
             onChange={(event) => patchDetails('orderId', event.target.value)}
-          />
-          <Checkbox
-            variant="Consent"
-            showTitle
-            title={labels.feeTitle}
-            titleRequired
-            aria-required="true"
-            checked={details.feeAccepted}
-            label={labels.feeLabel}
-            errorMessage={errors.feeAccepted || ''}
-            onChange={(event) => patchDetails('feeAccepted', event.target.checked)}
           />
         </FormSection>
       </Card>

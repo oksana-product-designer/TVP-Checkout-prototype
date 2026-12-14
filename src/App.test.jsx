@@ -33,7 +33,6 @@ function validDetailsOrder() {
       hour: '1130',
       description: 'Document drop-off',
       orderId: '',
-      feeAccepted: true,
     },
     consents: { terms: true, sms: false },
   }
@@ -69,7 +68,6 @@ describe('appointment flow', () => {
     expect(screen.getByText('Select an appointment date')).toBeInTheDocument()
     expect(screen.getByText('Select an appointment time')).toBeInTheDocument()
     expect(screen.getByText('Tell us the reason for your visit')).toBeInTheDocument()
-    expect(screen.getByText('Accept the reservation fee to continue')).toBeInTheDocument()
   })
 
   it('goes from details to review to payment, with the $79 fee as the total', async () => {
