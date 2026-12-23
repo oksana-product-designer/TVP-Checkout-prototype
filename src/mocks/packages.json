@@ -59,6 +59,8 @@
     "name": "Executive Club",
     "tagline": "White-glove service",
     "price": 499,
+    "priceNote": "Covers up to 2 applicants",
+    "maxApplicants": 2,
     "priceTooltip": "Available during 1 year after ordering",
     "perApplicant": false,
     "orientation": "vertical",

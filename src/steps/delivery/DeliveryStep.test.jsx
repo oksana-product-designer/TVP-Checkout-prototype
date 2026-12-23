@@ -1,9 +1,32 @@
+import { useState } from 'react'
 import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it } from 'vitest'
+import { initialOrder } from '../../state/initialOrder.js'
+import { OrderContext } from '../../state/orderContext.js'
 import { OrderProvider } from '../../state/OrderContext.jsx'
-import { SHOW_DELIVERY_ADDRESS } from '../../state/validation.js'
+import { getSummaryTree } from '../../state/summary.js'
+import { isStepValid, SHOW_DELIVERY_ADDRESS } from '../../state/validation.js'
 import { DeliveryStep } from './DeliveryStep.jsx'
+
+function orderWith(...kinds) {
+  const order = structuredClone(initialOrder)
+  order.travelers[0].serviceSelections = kinds.map((kind, index) => ({ id: `s${index + 1}`, kind, serviceId: '' }))
+  return order
+}
+
+// Renders the step with its order-level summary rows and whether Next is enabled.
+function Harness({ initial }) {
+  const [order, setOrder] = useState(initial)
+  const rows = getSummaryTree(order).filter((row) => row.kind === 'order')
+  return (
+    <OrderContext.Provider value={{ order, setOrder }}>
+      <DeliveryStep />
+      <p data-testid="summary">{rows.map((row) => `${row.label} ${row.price}`).join(' | ')}</p>
+      <p data-testid="valid">{String(isStepValid(order, 4))}</p>
+    </OrderContext.Provider>
+  )
+}
 
 describe('DeliveryStep', () => {
   afterEach(cleanup)
@@ -135,5 +158,47 @@ describe('DeliveryStep', () => {
     const options = screen.getAllByRole('option').map((option) => option.textContent)
     expect(options).toHaveLength(182)
     expect(options).not.toContain('Chicago, IL (211 W Wacker Dr STE 120)')
+  })
+
+  it('emails a digital-only order for free and ships printed documents only when asked', async () => {
+    const user = userEvent.setup()
+    const order = orderWith('visa')
+    order.travelers[0].email = 'ada@example.com'
+    // Left over from an earlier physical order: must not count for a digital-only one.
+    order.delivery.inboundShippingId = 'fedex-overnight'
+    render(<Harness initial={order} />)
+    const summary = screen.getByTestId('summary')
+
+    expect(screen.getByText(/we'll email your documents to ada@example.com as a PDF. No shipping needed./)).toBeInTheDocument()
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
+    expect(summary).toHaveTextContent(/^Digital delivery \$0.00$/)
+    expect(screen.getByTestId('valid')).toHaveTextContent('true')
+
+    const printed = screen.getByRole('checkbox', { name: "I'd like printed documents shipped to me" })
+    await user.click(printed)
+    expect(screen.queryByRole('combobox', { name: 'How will you deliver your documents?' })).not.toBeInTheDocument()
+    expect(screen.getByTestId('valid')).toHaveTextContent('false')
+    await user.click(screen.getByRole('combobox', { name: 'How should we return them?' }))
+    await user.click(screen.getByRole('option', { name: 'FedEx 2nd Day Shipping ($24)' }))
+    expect(summary).toHaveTextContent('Digital delivery $0.00 | Ship back to you (FedEx 2nd Day Shipping ($24)) $24.00')
+    expect(screen.getByTestId('valid')).toHaveTextContent('true')
+
+    await user.click(printed)
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
+    expect(summary).toHaveTextContent(/^Digital delivery \$0.00$/)
+  })
+
+  it('treats FBI background check plus Medical exam as digital-only', () => {
+    render(<Harness initial={orderWith('medical-exam', 'fbi-check')} />)
+    expect(screen.getByText(/we'll email your documents to you as a PDF/)).toBeInTheDocument()
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
+  })
+
+  it.each(['passport', 'legalization', 'translation'])('keeps the questions for a visa plus %s order and adds the email line', (kind) => {
+    render(<Harness initial={orderWith('visa', kind)} />)
+    expect(screen.getAllByRole('combobox')).toHaveLength(2)
+    expect(screen.getByText('Your digital services (Visa) will also be emailed to you as a PDF.')).toBeInTheDocument()
+    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument()
+    expect(screen.getByTestId('summary')).toBeEmptyDOMElement()
   })
 })

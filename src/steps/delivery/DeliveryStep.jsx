@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { Checkbox } from '../../components/atoms/Checkbox.jsx'
 import { InputField } from '../../components/atoms/InputField.jsx'
 import { FormRow } from '../../components/molecules/FormRow.jsx'
 import { Card } from '../../components/organisms/Card.jsx'
@@ -10,13 +11,15 @@ import tvpLocations from '../../mocks/tvp-locations.json'
 import { prefillDelivery } from '../../state/deliveryPrefill.js'
 import { useOrder } from '../../state/useOrder.js'
 import {
+  activeDelivery,
   addressRequired,
   deliveryErrors,
-  deliveryRequired,
-  deliverySkippedMessage,
+  digitalDeliveryText,
   dropOffLocations,
   formatPhone,
   formatZip,
+  isDigitalOnly,
+  mixedDeliveryText,
   pickupLocations,
   returnShippingOptions,
   validateField,
@@ -31,7 +34,10 @@ function locationPlaceholder(list) {
 
 export function DeliveryStep({ attempted = false }) {
   const { order, setOrder } = useOrder()
-  const delivery = order.delivery
+  // Only the choices that count for this order: see activeDelivery.
+  const delivery = activeDelivery(order)
+  const digitalOnly = isDigitalOnly(order)
+  const mixedText = mixedDeliveryText(order)
   const address = delivery.address
   const addressActive = addressRequired(delivery)
   const errors = attempted ? deliveryErrors(order) : {}
@@ -39,7 +45,7 @@ export function DeliveryStep({ attempted = false }) {
   const phoneError = addressActive && phoneMessage && (attempted || address.phone) ? phoneMessage : ''
   const nameMessage = validateFullName(address.fullName)
   const nameError = addressActive && nameMessage && (attempted || address.fullName) ? nameMessage : ''
-  const required = deliveryRequired(order)
+  const shipping = !digitalOnly || delivery.printedCopies
   const dropOffList = dropOffLocations(delivery)
   const pickupList = pickupLocations(delivery)
   const locationsTitle = dropOffList && pickupList
@@ -47,9 +53,9 @@ export function DeliveryStep({ attempted = false }) {
     : dropOffList ? 'Drop-off location' : 'Pickup location'
 
   useEffect(() => {
-    if (!required) return
+    if (!shipping) return
     setOrder(prefillDelivery)
-  }, [required, order.corporate.status, order.corporate.accountNumber, order.corporate.hasAccount, setOrder])
+  }, [shipping, order.corporate.status, order.corporate.accountNumber, order.corporate.hasAccount, setOrder])
 
   function patchDelivery(patch) {
     setOrder((current) => ({
@@ -97,42 +103,58 @@ export function DeliveryStep({ attempted = false }) {
     }))
   }
 
-  if (!required) {
-    return (
-      <Card>
-        <p className="delivery-step__empty">{deliverySkippedMessage(order)}</p>
-      </Card>
-    )
-  }
+  const returnField = (
+    <InputField
+      className="delivery-step__method"
+      type="Select"
+      label={shippingMethods.questions.return}
+      required
+      value={delivery.returnShippingId}
+      options={returnShippingOptions()}
+      placeholder="Select"
+      errorMessage={errors.returnShippingId || ''}
+      onChange={(event) => patchMethods({ returnShippingId: event.target.value })}
+    />
+  )
 
   return (
     <>
       <Card>
         <FormSection title="Documents delivery">
-          <FormRow>
-            <InputField
-              className="delivery-step__method"
-              type="Select"
-              label={shippingMethods.questions.inbound}
-              required
-              value={delivery.inboundShippingId}
-              options={shippingMethods.inbound}
-              placeholder="Select"
-              errorMessage={errors.inboundShippingId || ''}
-              onChange={(event) => patchMethods({ inboundShippingId: event.target.value })}
-            />
-            <InputField
-              className="delivery-step__method"
-              type="Select"
-              label={shippingMethods.questions.return}
-              required
-              value={delivery.returnShippingId}
-              options={returnShippingOptions()}
-              placeholder="Select"
-              errorMessage={errors.returnShippingId || ''}
-              onChange={(event) => patchMethods({ returnShippingId: event.target.value })}
-            />
-          </FormRow>
+          {digitalOnly ? (
+            <>
+              <p className="delivery-step__text">
+                <strong>Delivered digitally:</strong> {digitalDeliveryText(order)} <strong>Free</strong>
+              </p>
+              <Checkbox
+                label="I'd like printed documents shipped to me"
+                checked={Boolean(delivery.printedCopies)}
+                onChange={(event) => patchDelivery({ printedCopies: event.target.checked })}
+              />
+              {delivery.printedCopies ? (
+                <FormRow>
+                  {returnField}
+                  <div className="delivery-step__slot" aria-hidden="true" />
+                </FormRow>
+              ) : null}
+            </>
+          ) : (
+            <FormRow>
+              <InputField
+                className="delivery-step__method"
+                type="Select"
+                label={shippingMethods.questions.inbound}
+                required
+                value={delivery.inboundShippingId}
+                options={shippingMethods.inbound}
+                placeholder="Select"
+                errorMessage={errors.inboundShippingId || ''}
+                onChange={(event) => patchMethods({ inboundShippingId: event.target.value })}
+              />
+              {returnField}
+            </FormRow>
+          )}
+          {mixedText ? <p className="delivery-step__text">{mixedText}</p> : null}
         </FormSection>
       </Card>
       {dropOffList || pickupList ? (

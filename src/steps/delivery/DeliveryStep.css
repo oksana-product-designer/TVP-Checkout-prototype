@@ -2,9 +2,19 @@
   text-transform: none;
 }
 
-.delivery-step__empty {
+.delivery-step__text {
   margin: 0;
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
   color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.delivery-step__text strong {
+  font-weight: var(--font-weight-semibold);
 }
 
 @media (max-width: 639px) {

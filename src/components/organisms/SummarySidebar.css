@@ -11,7 +11,8 @@
   padding: var(--space-card-padding);
 }
 
-/* Sits under the assurances, aligned with them; assurances already add the space above. */
+/* Sits under the assurances, aligned with them; assurances already add the space above.
+   No right inset, so Trustpilot and the BBB seal fit side by side. */
 .summary-sidebar__trustpilot {
-  padding: 0 var(--space-card-padding) var(--space-card-padding);
+  padding: 0 0 var(--space-card-padding) var(--space-card-padding);
 }

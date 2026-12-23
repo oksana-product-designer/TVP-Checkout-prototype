@@ -1,0 +1,23 @@
+.trust-widgets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+/* Slightly under its 191px size, so it fits beside Trustpilot in the 408px sidebar. */
+.trust-widgets__bbb {
+  display: block;
+  width: 184px;
+  height: auto;
+}
+
+@media (max-width: 639px) {
+  .trust-widgets {
+    flex-direction: column;
+  }
+
+  .trust-widgets__bbb {
+    width: 191px;
+  }
+}

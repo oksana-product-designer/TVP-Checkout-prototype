@@ -1,0 +1,10 @@
+{
+  "source": "https://www.travelvisapro.com/medical-exam (prices are sample data)",
+  "label": "Medical exam",
+  "description": "We help you arrange the medical exam your visa application asks for.",
+  "servicesByCountry": {
+    "saudi-arabia": { "id": "standard", "label": "Standard", "time": "1 week", "price": 1100 },
+    "spain": { "id": "standard", "label": "Standard", "time": "1 week", "price": 1100 }
+  },
+  "unavailableNote": "Please call Travel Visa Pro to ask about this country: 1-833-TVP-VISA (887-8472), or email info@travelvisapro.com."
+}

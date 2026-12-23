@@ -1,4 +1,4 @@
-import { formatDiscount, formatMoney, getCorporateDiscount, getCorporateDiscountPercent, getPackageLine, getPromoDiscount, findPromo, getShippingLines, getTravelerLines } from './totals.js'
+import { formatDiscount, formatMoney, getCorporateDiscount, getCorporateDiscountPercent, getPackageLines, getPromoDiscount, findPromo, getShippingLines, getTravelerLines } from './totals.js'
 
 export function getSummaryTree(order) {
   const rows = order.travelers.map((traveler, index) => {
@@ -27,16 +27,15 @@ export function getSummaryTree(order) {
     }
   })
 
-  const vip = getPackageLine(order)
-  if (vip) {
+  getPackageLines(order).forEach((line) => {
     rows.push({
-      id: vip.id,
+      id: line.id,
       kind: 'order',
-      label: vip.label,
-      price: formatMoney(vip.amount),
+      label: line.label,
+      price: formatMoney(line.amount),
       children: [],
     })
-  }
+  })
 
   getShippingLines(order).forEach((line) => {
     rows.push({

@@ -57,6 +57,26 @@ describe('PaymentStep', () => {
   })
 })
 
+describe('PaymentStep terms', () => {
+  afterEach(cleanup)
+
+  it('requires Terms & Conditions and clears the error when checked', async () => {
+    const user = userEvent.setup()
+    render(
+      <OrderProvider>
+        <PaymentWithNext />
+      </OrderProvider>,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'PayPal' }))
+    await user.click(screen.getByRole('button', { name: 'Next step' }))
+    expect(screen.getByRole('alert')).toHaveTextContent('Accept the Terms & Conditions to continue')
+
+    await user.click(screen.getByRole('checkbox', { name: /I have read and agree/ }))
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+})
+
 describe('PaymentStep Braintree widget', () => {
   afterEach(cleanup)
 
@@ -78,7 +98,10 @@ describe('PaymentStep Braintree widget', () => {
     expect(screen.queryByRole('textbox', { name: 'Card number' })).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Next step' }))
-    expect(screen.getByRole('alert')).toHaveTextContent('Choose a way to pay')
+    expect(screen.getAllByRole('alert').map((item) => item.textContent)).toEqual([
+      'Choose a way to pay',
+      'Accept the Terms & Conditions to continue',
+    ])
 
     await user.click(screen.getByRole('button', { name: 'Card' }))
     expect(screen.getByRole('region', { name: 'Pay with card' })).toBeInTheDocument()

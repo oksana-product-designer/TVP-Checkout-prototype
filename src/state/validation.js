@@ -1,11 +1,10 @@
+import medicalExam from '../mocks/medical-exam.json'
 import packages from '../mocks/packages.json'
 import shippingMethods from '../mocks/shipping-methods.json'
 import states from '../mocks/states.json'
 import tvpLocations from '../mocks/tvp-locations.json'
-import visaServices from '../mocks/visa-services.json'
+import { SERVICE_CHOICES } from '../steps/service/serviceChoices.js'
 import { blankLegalization, blankTranslation, selectionsOf, visaIdsOf } from './initialOrder.js'
-
-const visaById = Object.fromEntries(visaServices.map((service) => [service.id, service]))
 
 const EMAIL = /^[^\s@]+@[^\s@]+$/
 const PHONE = /^\(\d{3}\) \d{3} \d{2} \d{2}$/
@@ -141,6 +140,34 @@ export function translationFieldError(selection, row, field) {
   return null
 }
 
+export function medicalExamCountryError(selection) {
+  if (!selection?.serviceId) return 'Select a country'
+  return medicalExam.servicesByCountry[selection.serviceId] ? null : medicalExam.unavailableNote
+}
+
+// Not used now: only ApplicantAddressFields.jsx, which no service shows, needs these two.
+// The state starts as the state of residence from Step 1, until another one is picked.
+export function applicantAddressOf(traveler) {
+  const address = traveler.address || {}
+  return {
+    street: address.street || '',
+    street2: address.street2 || '',
+    city: address.city || '',
+    state: address.state || traveler.stateOfResidence || '',
+    zip: address.zip || '',
+  }
+}
+
+export function applicantAddressErrors(traveler) {
+  const address = applicantAddressOf(traveler)
+  const errors = {}
+  if (!address.street.trim()) errors.street = 'Enter your street address'
+  if (!address.city.trim()) errors.city = 'Enter your city'
+  if (!states.some((item) => item.id === address.state)) errors.state = 'Select a state'
+  if (!ZIP.test(address.zip)) errors.zip = 'Enter a valid ZIP code'
+  return errors
+}
+
 export function legalizationFieldError(selection, row, field) {
   if (field === 'country') return selection?.serviceId ? null : 'Select a country'
   if (field === 'documents') return row?.documents ? null : 'Select the number of documents'
@@ -180,6 +207,10 @@ export function travelerServiceErrorCount(order, traveler) {
       ;['language', 'pages'].forEach((field) => {
         if (translationFieldError(selection, row, field)) count += 1
       })
+      return
+    }
+    if (selection.kind === 'medical-exam') {
+      if (medicalExamCountryError(selection)) count += 1
       return
     }
     if (selection.kind !== 'passport' && selection.kind !== 'visa') return
@@ -277,11 +308,13 @@ export function addressRequired(delivery = {}, showAddress = SHOW_DELIVERY_ADDRE
 }
 
 export function deliveryErrors(order) {
-  const delivery = order.delivery || {}
+  const digitalOnly = isDigitalOnly(order)
+  if (digitalOnly && !order.delivery?.printedCopies) return {}
+  const delivery = activeDelivery(order)
   const address = delivery.address || {}
   const errors = {}
 
-  if (!shippingMethods.inbound.some((item) => item.id === delivery.inboundShippingId)) {
+  if (!digitalOnly && !shippingMethods.inbound.some((item) => item.id === delivery.inboundShippingId)) {
     errors.inboundShippingId = 'Select how to ship this to us'
   }
   if (!returnShippingOptions().some((item) => item.id === delivery.returnShippingId)) {
@@ -315,71 +348,56 @@ export function isTravelerValid(traveler, { contact = true } = {}) {
   })
 }
 
-function isOnlineVisaType(type) {
-  if (!type) return false
-  return /online/i.test(String(type.id || '')) || /online/i.test(String(type.label || ''))
+// The digital services in the order, named once each: ["Visa", "FBI background check"].
+export function digitalServiceLabels(order) {
+  const kinds = chosenKinds(order)
+  return SERVICE_CHOICES.filter((choice) => choice.digital && kinds.has(choice.kind)).map((choice) => choice.label)
 }
 
-export function deliveryRequired(order) {
-  const chosen = []
-  ;(order.travelers || []).forEach((traveler) => {
-    selectionsOf(traveler).forEach((selection) => {
-      if (selection.serviceId) chosen.push({ traveler, selection })
-    })
-  })
-  if (!chosen.length) return true
-
-  return chosen.some(({ traveler, selection }) => {
-    if (selection.kind !== 'visa') return true
-    return !isOnlineVisaType(visaTypeOf(order, traveler, selection))
-  })
+function chosenKinds(order) {
+  return new Set((order.travelers || []).flatMap((traveler) => selectionsOf(traveler).map((item) => item.kind)))
 }
 
-function visaTypeOf(order, traveler, selection) {
-  const visa = visaById[selection.serviceId]
-  const rows = order.servicesByTraveler?.[traveler.id]?.visa || []
-  const row = rows.find((item) => item.serviceId === selection.serviceId)
-  return visa?.visaTypes?.find((item) => item.id === row?.visaType) || null
+// Every chosen service is digital, so nothing has to be shipped. False while no service is chosen.
+export function isDigitalOnly(order) {
+  const kinds = chosenKinds(order)
+  return kinds.size > 0 && SERVICE_CHOICES.every((choice) => choice.digital || !kinds.has(choice.kind))
 }
 
-function joinServiceLabels(labels) {
-  if (labels.length <= 1) return labels[0] || ''
-  if (labels.length === 2) return `${labels[0]} and ${labels[1]}`
-  return `${labels.slice(0, -1).join(', ')}, and ${labels[labels.length - 1]}`
+// The shipping choices that count for this order. A digital-only order never sends documents to TVP,
+// and only has a return when the customer asked for printed documents. Choices that do not count
+// stay stored on the order, so they come back when the services or the checkbox change.
+export function activeDelivery(order) {
+  const delivery = order.delivery || {}
+  if (!isDigitalOnly(order)) return delivery
+  const none = { inboundShippingId: '', dropOffLocationId: '' }
+  if (delivery.printedCopies) return { ...delivery, ...none }
+  return { ...delivery, ...none, returnShippingId: '', pickupLocationId: '' }
 }
 
-export function deliverySkippedMessage(order) {
-  const phrases = []
-  ;(order.travelers || []).forEach((traveler) => {
-    selectionsOf(traveler).forEach((selection) => {
-      if (selection.kind !== 'visa' || !selection.serviceId) return
-      const type = visaTypeOf(order, traveler, selection)
-      if (!isOnlineVisaType(type)) return
-      const country = visaById[selection.serviceId]?.label
-      const phrase = onlineVisaPhrase(type?.label, country)
-      if (!phrases.includes(phrase)) phrases.push(phrase)
-    })
-  })
-  if (!phrases.length) return 'No shipping is needed for the visa you chose.'
-  return `No shipping is needed for ${joinServiceLabels(phrases)}.`
+// The email from Step 1, or '' while it is missing or not valid.
+export function digitalDeliveryEmail(order) {
+  const email = String(order.travelers?.[0]?.email || '').trim()
+  return validateField('email', email) ? '' : email
 }
 
-function onlineVisaPhrase(typeLabel, country) {
-  const kind = String(typeLabel || '')
-    .replace(/\bonline\b/gi, '')
-    .replace(/\bvisa\b/gi, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .toLowerCase()
-  const visa = kind ? `${kind} visa` : 'visa'
-  return country ? `the ${country} ${visa} (online)` : `the ${visa} (online)`
+export function digitalDeliveryText(order) {
+  const email = digitalDeliveryEmail(order)
+  return `we'll email your documents to ${email || 'you'} as a PDF. No shipping needed.`
+}
+
+// Orders with both kinds: "Your digital services (Visa) will also be emailed to you as a PDF."
+export function mixedDeliveryText(order) {
+  const labels = digitalServiceLabels(order)
+  if (!labels.length || isDigitalOnly(order)) return ''
+  const names = labels.length > 1 ? `${labels.slice(0, -1).join(', ')} and ${labels.at(-1)}` : labels[0]
+  return `Your digital services (${names}) will also be emailed to ${digitalDeliveryEmail(order) || 'you'} as a PDF.`
 }
 
 export function isStepValid(order, step = 1) {
   if (step === 1) {
     if (order.corporate.hasAccount && order.corporate.status !== 'valid') return false
     if (validatePassportBackDate(order.trip?.passportBackDate)) return false
-    if (!order.consents?.terms) return false
     return order.travelers.every((traveler, index) => isTravelerValid(traveler, { contact: SHOW_APPLICANT_CONTACT && index === 0 }))
   }
 
@@ -389,14 +407,11 @@ export function isStepValid(order, step = 1) {
 
   if (step === 3) return !order.vipPackageId || packages.some((item) => item.id === order.vipPackageId)
 
-  if (step === 4) {
-    if (!deliveryRequired(order)) return true
-    return Object.keys(deliveryErrors(order)).length === 0
-  }
+  if (step === 4) return Object.keys(deliveryErrors(order)).length === 0
 
   if (step === 5) return true
 
-  if (step === 6) return Object.keys(paymentErrors(order)).length === 0
+  if (step === 6) return Boolean(order.consents?.terms) && Object.keys(paymentErrors(order)).length === 0
 
   return false
 }

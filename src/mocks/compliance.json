@@ -29,7 +29,6 @@
   ],
   "bbb": {
     "image": "/compliance/bbb-seal.png",
-    "alt": "BBB Accredited Business seal",
-    "label": "Accredited by the Better Business Bureau"
+    "alt": "BBB Accredited Business seal"
   }
 }

@@ -3,7 +3,7 @@ import visaServices from '../../mocks/visa-services.json'
 import { blankLegalization, blankTranslation, emptyServices, nextSelectionId, selectionsOf } from '../../state/initialOrder.js'
 import { useOrder } from '../../state/useOrder.js'
 import { DEFAULT_PASSPORT_PAGES, travelerServiceErrorCount } from '../../state/validation.js'
-import { chosenKindCount, MAX_SERVICES } from './serviceChoices.js'
+import { chosenKindCount, MAX_SERVICES, moreServicesShown } from './serviceChoices.js'
 import { TravelerServiceCard } from './TravelerServiceCard.jsx'
 
 function blankPassport(serviceId) {
@@ -57,6 +57,8 @@ function applySelections(current, travelerId, selections, serviceKind) {
         ? {
             ...item,
             serviceSelections: selections,
+            // Removing the last extra service does not hide the others.
+            showMoreServices: moreServicesShown(item, selectionsOf(item)) || item.showMoreServices,
             serviceKind,
             passportServiceIds,
             visaServiceIds,
@@ -154,6 +156,15 @@ export function ServiceStep({ attempted = false, revealToken = 0 }) {
     })
   }
 
+  function setMoreServices(travelerId, shown) {
+    setOrder((current) => ({
+      ...current,
+      travelers: current.travelers.map((item) => (
+        item.id === travelerId ? { ...item, showMoreServices: shown } : item
+      )),
+    }))
+  }
+
   function addSelection(travelerId, kind) {
     setOrder((current) => {
       const traveler = current.travelers.find((item) => item.id === travelerId)
@@ -210,6 +221,24 @@ export function ServiceStep({ attempted = false, revealToken = 0 }) {
       }
       return applySelections(next, travelerId, selections, traveler.serviceKind || 'passport')
     })
+  }
+
+  // Medical exam keeps its comments on the selection.
+  function patchSelection(travelerId, selectionId, patch) {
+    patchTraveler(travelerId, (traveler) => ({
+      serviceSelections: selectionsOf(traveler).map((item) => (
+        item.id === selectionId ? { ...item, ...patch } : item
+      )),
+    }))
+  }
+
+  function patchTraveler(travelerId, getPatch) {
+    setOrder((current) => ({
+      ...current,
+      travelers: current.travelers.map((item) => (
+        item.id === travelerId ? { ...item, ...getPatch(item) } : item
+      )),
+    }))
   }
 
   function patchService(travelerId, kind, serviceId, patch) {
@@ -269,6 +298,7 @@ export function ServiceStep({ attempted = false, revealToken = 0 }) {
             setOpenId((current) => (current === traveler.id ? null : traveler.id))
           }}
           onToggleService={toggleService}
+          onShowMoreServices={setMoreServices}
           onAddSelection={addSelection}
           onRemoveSelection={removeSelection}
           onChoose={chooseService}
@@ -284,6 +314,7 @@ export function ServiceStep({ attempted = false, revealToken = 0 }) {
           onTranslationChange={(travelerId, selectionId, patch) => {
             patchSelectionRow('translation', blankTranslation, travelerId, selectionId, patch)
           }}
+          onSelectionChange={patchSelection}
         />
       ))}
     </>

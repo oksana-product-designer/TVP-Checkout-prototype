@@ -55,6 +55,13 @@
   color: var(--color-text-secondary);
 }
 
+/* The note ("per applicant") sits on its own row under the price */
+.pricing-card__price-block {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
 .pricing-card__price {
   display: flex;
   align-items: flex-end;
@@ -84,8 +91,8 @@
 }
 
 .pricing-card__note {
-  min-width: 0;
-  text-align: left;
+  margin: 0;
+  text-align: center;
   font-family: var(--font-family);
   font-size: var(--font-size-caption);
   line-height: var(--line-height-caption);
@@ -178,6 +185,10 @@
 
 .pricing-card--horizontal .pricing-card__price {
   justify-content: flex-start;
+}
+
+.pricing-card--horizontal .pricing-card__note {
+  text-align: left;
 }
 
 .pricing-card--horizontal .pricing-card__select {

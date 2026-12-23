@@ -11,6 +11,8 @@ export function createTraveler(id) {
     phone: '',
     serviceKind: 'passport',
     serviceSelections: [],
+    // null until the user opens or closes the list with the More/Less services chip.
+    showMoreServices: null,
     passportServiceIds: [],
     visaServiceIds: [],
   }
@@ -73,7 +75,7 @@ export const initialOrder = {
     learnMore: false,
   },
   travelers: [createTraveler('t1')],
-  // Step 1 consents. Terms & Conditions is required; SMS is optional.
+  // SMS (optional) is in Contact info on Step 1; Terms & Conditions (required) is on Payment.
   consents: {
     terms: false,
     sms: false,
@@ -85,9 +87,13 @@ export const initialOrder = {
     t1: emptyServices(),
   },
   vipPackageId: '',
+  // Package for the applicants Executive Club does not cover; only counts while there are any.
+  vipRemainingPackageId: 'lite',
   additionalServices: Object.fromEntries(additionalServiceList.map((service) => [service.id, true])),
   note: '',
   delivery: {
+    // Digital-only orders: the customer also wants printed documents shipped.
+    printedCopies: false,
     inboundShippingId: '',
     returnShippingId: '',
     dropOffLocationId: '',

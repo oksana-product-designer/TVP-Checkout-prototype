@@ -1,8 +1,10 @@
 import { selectionsOf, visaIdsOf } from './initialOrder.js'
-import { deliveryRequired, returnShippingOptions, serviceRows } from './validation.js'
+import { activeDelivery, isDigitalOnly, returnShippingOptions, serviceRows } from './validation.js'
 import addons from '../mocks/addons.json'
 import corporateAccounts from '../mocks/corporate-accounts.json'
+import fbiCheck from '../mocks/fbi-check.json'
 import legalization from '../mocks/legalization.json'
+import medicalExam from '../mocks/medical-exam.json'
 import passportServices from '../mocks/passport-services.json'
 import processingSpeeds from '../mocks/processing-speeds.json'
 import promoCodes from '../mocks/promo-codes.json'
@@ -147,6 +149,30 @@ export function getTravelerLines(traveler, order) {
       lines.push(line)
     })
 
+  selectionsOf(traveler).forEach((selection) => {
+    const service = selection.kind === 'medical-exam' ? medicalExam.servicesByCountry[selection.serviceId] : null
+    if (!service) return
+    lines.push({
+      id: `medical-exam-${selection.id}`,
+      label: detailLabel([
+        `${medicalExam.label} ${visaById[selection.serviceId]?.label || ''}`.trim(),
+        service.label,
+        service.time,
+      ]),
+      amount: service.price,
+    })
+  })
+
+  selectionsOf(traveler)
+    .filter((selection) => selection.kind === 'fbi-check')
+    .forEach((selection) => {
+      lines.push({
+        id: `fbi-check-${selection.id}`,
+        label: detailLabel([fbiCheck.label, fbiCheck.service.label]),
+        amount: fbiCheck.service.price,
+      })
+    })
+
   return lines
 }
 
@@ -157,21 +183,38 @@ export function getServiceSubtotal(order) {
   }, 0)
 }
 
-export function getPackageLine(order) {
+// Applicants left over when the chosen package covers a limited number (Executive Club: 2).
+export function remainingApplicants(order) {
   const pkg = packages.find((item) => item.id === order.vipPackageId)
-  if (!pkg) return null
-  // The label always names how many Applicants the package covers, even at $0.
-  // Per-applicant packages (VIP Lite, VIP Concierge) are charged once for every Applicant;
-  // the others (Executive Club) cover everyone for one price.
+  return pkg?.maxApplicants ? Math.max(0, order.travelers.length - pkg.maxApplicants) : 0
+}
+
+export function applicantsLabel(count) {
+  return `${count} ${count === 1 ? 'applicant' : 'applicants'}`
+}
+
+function perApplicantLine(pkg, count, id) {
+  return { id, label: `${pkg.name} × ${applicantsLabel(count)}`, amount: pkg.price * count }
+}
+
+// The label always names how many Applicants a package covers, even at $0.
+// Per-applicant packages (VIP Lite, VIP Concierge) are charged once for every Applicant. Executive Club
+// is one price for up to 2; the other Applicants get a second line with their own package.
+export function getPackageLines(order) {
+  const pkg = packages.find((item) => item.id === order.vipPackageId)
+  if (!pkg) return []
   const applicants = Math.max(1, order.travelers.length)
-  const noun = applicants === 1 ? 'applicant' : 'applicants'
-  return {
+  if (pkg.perApplicant) return [perApplicantLine(pkg, applicants, `vip-${pkg.id}`)]
+
+  const remaining = remainingApplicants(order)
+  const lines = [{
     id: `vip-${pkg.id}`,
-    label: pkg.perApplicant
-      ? `${pkg.name} × ${applicants} ${noun}`
-      : `${pkg.name} · covers ${applicants} ${noun}`,
-    amount: pkg.perApplicant ? pkg.price * applicants : pkg.price,
-  }
+    label: `${pkg.name} · ${applicantsLabel(applicants - remaining)}`,
+    amount: pkg.price,
+  }]
+  const extra = remaining ? packages.find((item) => item.id === order.vipRemainingPackageId) : null
+  if (extra) lines.push(perApplicantLine(extra, remaining, 'vip-remaining'))
+  return lines
 }
 
 export function getPromoDiscount(order) {
@@ -188,14 +231,16 @@ function shippingAmount(method, vipPackageId) {
 }
 
 export function getShippingLines(order) {
-  if (!deliveryRequired(order)) return []
-  const delivery = order.delivery || {}
+  const delivery = activeDelivery(order)
+  const digital = isDigitalOnly(order)
+    ? [{ id: 'digital-delivery', label: 'Digital delivery', amount: 0 }]
+    : []
   const choices = [
     ['inboundShippingId', 'Ship to us'],
     ['returnShippingId', 'Ship back to you'],
   ]
 
-  return choices.flatMap(([field, title]) => {
+  const shipping = choices.flatMap(([field, title]) => {
     const methods = field === 'inboundShippingId' ? shippingMethods.inbound : returnShippingOptions()
     const method = methods.find((item) => item.id === delivery[field])
     if (!method) return []
@@ -205,11 +250,13 @@ export function getShippingLines(order) {
       amount: shippingAmount(method, order.vipPackageId),
     }]
   })
+  return [...digital, ...shipping]
 }
 
 function getOrderSubtotal(order) {
   const shipping = getShippingLines(order).reduce((sum, line) => sum + line.amount, 0)
-  return getServiceSubtotal(order) + (getPackageLine(order)?.amount || 0) + shipping
+  const vip = getPackageLines(order).reduce((sum, line) => sum + line.amount, 0)
+  return getServiceSubtotal(order) + vip + shipping
 }
 
 export function getValidCorporateAccount(order) {

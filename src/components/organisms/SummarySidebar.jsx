@@ -1,5 +1,5 @@
 import { AssuranceItem } from '../molecules/AssuranceItem.jsx'
-import { TrustpilotMini } from '../molecules/TrustpilotMini.jsx'
+import { TrustWidgets } from '../molecules/TrustWidgets.jsx'
 import { OrderSummary } from './OrderSummary.jsx'
 import './SummarySidebar.css'
 
@@ -12,7 +12,7 @@ export function SummarySidebar({ className = '', ...summaryProps }) {
         <AssuranceItem icon="money-back" label="14-day money-back guarantee" />
       </div>
       <div className="summary-sidebar__trustpilot">
-        <TrustpilotMini />
+        <TrustWidgets />
       </div>
     </aside>
   )

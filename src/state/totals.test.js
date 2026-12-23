@@ -62,10 +62,20 @@ describe('VIP package pricing', () => {
     expect(withPackage('lite', 3)).toMatchObject({ label: 'VIP Lite × 3 applicants', price: '$0.00' })
   })
 
-  it('charges Executive Club once per order', () => {
-    expect(withPackage('executive', 1)).toMatchObject({ label: 'Executive Club · covers 1 applicant', price: '$499.00' })
-    expect(withPackage('executive', 2)).toMatchObject({ label: 'Executive Club · covers 2 applicants', price: '$499.00' })
-    expect(withPackage('executive', 3)).toMatchObject({ label: 'Executive Club · covers 3 applicants', price: '$499.00' })
+  it('charges Executive Club once and gives the applicants after the second their own package', () => {
+    function vipRows(applicants, remainingId) {
+      const order = structuredClone(initialOrder)
+      order.travelers = Array.from({ length: applicants }, (_, i) => ({ ...order.travelers[0], id: `t${i + 1}` }))
+      order.vipPackageId = 'executive'
+      if (remainingId) order.vipRemainingPackageId = remainingId
+      const rows = getSummaryTree(order).filter((item) => item.kind === 'order')
+      return [...rows.map((row) => `${row.label} ${row.price}`), getOrderTotal(order)]
+    }
+
+    expect(vipRows(1)).toEqual(['Executive Club · 1 applicant $499.00', 499])
+    expect(vipRows(2, 'concierge')).toEqual(['Executive Club · 2 applicants $499.00', 499])
+    expect(vipRows(3)).toEqual(['Executive Club · 2 applicants $499.00', 'VIP Lite × 1 applicant $0.00', 499])
+    expect(vipRows(4, 'concierge')).toEqual(['Executive Club · 2 applicants $499.00', 'VIP Concierge × 2 applicants $598.00', 1097])
   })
 })
 
@@ -119,6 +129,24 @@ describe('service summary lines', () => {
       'Legalization China - 3 documents - 2 weeks',
       'Translation French - 2-3 pages - Expedited',
     ])
+  })
+})
+
+describe('Medical exam and FBI background check', () => {
+  it('adds a line for each, and none for a country without an online price', () => {
+    const order = structuredClone(initialOrder)
+    const traveler = order.travelers[0]
+    traveler.serviceSelections = [
+      { id: 's1', kind: 'medical-exam', serviceId: 'spain' },
+      { id: 's2', kind: 'fbi-check', serviceId: '' },
+    ]
+    expect(getTravelerLines(traveler, order).map((line) => [line.label, line.amount])).toEqual([
+      ['Medical exam Spain - Standard - 1 week', 1100],
+      ['FBI background check - Expedited', 99],
+    ])
+
+    traveler.serviceSelections = [{ id: 's1', kind: 'medical-exam', serviceId: 'china' }]
+    expect(getTravelerLines(traveler, order)).toEqual([])
   })
 })
 

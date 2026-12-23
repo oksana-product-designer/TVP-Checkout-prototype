@@ -1,0 +1,42 @@
+.remaining-applicants {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: 100%;
+  padding: var(--space-16);
+  border-radius: var(--radius-4);
+  background-color: var(--color-surface-brand-subtle);
+}
+
+.remaining-applicants__message {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+/* 4 on top lines the 16px icon up with the first 24px line of text. */
+.remaining-applicants__icon {
+  flex-shrink: 0;
+  margin-top: var(--space-4);
+  color: var(--color-brand-primary);
+}
+
+.remaining-applicants__text {
+  margin: 0;
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-text-primary);
+}
+
+.remaining-applicants__choices .button-group-item__label {
+  white-space: normal;
+}
+
+@media (max-width: 639px) {
+  .remaining-applicants__choices {
+    flex-direction: column;
+  }
+}
