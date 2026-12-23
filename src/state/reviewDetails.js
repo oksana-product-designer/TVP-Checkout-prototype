@@ -1,3 +1,5 @@
+import fbiCheck from '../mocks/fbi-check.json'
+import medicalExam from '../mocks/medical-exam.json'
 import nationalities from '../mocks/nationalities.json'
 import packages from '../mocks/packages.json'
 import passportServices from '../mocks/passport-services.json'
@@ -8,14 +10,16 @@ import translation from '../mocks/translation.json'
 import visaServices from '../mocks/visa-services.json'
 import { SERVICE_CHOICES, selectionsInChoiceOrder } from '../steps/service/serviceChoices.js'
 import { selectionsOf } from './initialOrder.js'
-import { pagesLabel } from './totals.js'
+import { getPackageLines, pagesLabel } from './totals.js'
 import {
   SHOW_APPLICANT_CONTACT,
   SHOW_DELIVERY_ADDRESS,
-  deliveryRequired,
-  deliverySkippedMessage,
+  activeDelivery,
+  digitalDeliveryText,
   dropOffLocations,
+  isDigitalOnly,
   locationLabel,
+  mixedDeliveryText,
   pickupLocations,
   returnShippingOptions,
   serviceRows,
@@ -118,9 +122,27 @@ function translationLine(order, traveler, selection) {
   }
 }
 
+function medicalExamLine(selection) {
+  const country = visaServices.find((item) => item.id === selection.serviceId)
+  const service = medicalExam.servicesByCountry[selection.serviceId]
+  return {
+    label: country ? `${medicalExam.label} ${country.label}` : medicalExam.label,
+    value: joinParts([service?.label, service?.time, selection.comments]),
+  }
+}
+
+function fbiCheckLine() {
+  return {
+    label: fbiCheck.label,
+    value: fbiCheck.service.label,
+  }
+}
+
 function serviceLine(order, traveler, selection) {
   if (selection.kind === 'legalization') return legalizationLine(order, traveler, selection)
   if (selection.kind === 'translation') return translationLine(order, traveler, selection)
+  if (selection.kind === 'medical-exam') return medicalExamLine(selection)
+  if (selection.kind === 'fbi-check') return fbiCheckLine()
   if (selection.kind === 'passport') return passportLine(order, traveler, selection)
   if (selection.kind === 'visa') return visaLine(order, traveler, selection)
   const choice = SERVICE_CHOICES.find((item) => item.kind === selection.kind)
@@ -163,37 +185,46 @@ export function getReviewDetails(order) {
       rows: lines.length ? lines : [{ label: 'Services', value: NOT_PROVIDED }],
     }
   })
+  // Present only when Executive Club leaves some applicants uncovered.
+  const remainingPackage = getPackageLines(order).find((line) => line.id === 'vip-remaining')
   const packageName = packages.find((item) => item.id === order.vipPackageId)?.name || 'No package'
-  const delivery = deliveryRequired(order)
+  const digitalOnly = isDigitalOnly(order)
+  const active = activeDelivery(order)
+  const digitalMessage = `Delivered digitally: ${digitalDeliveryText(order)} Free`
+  const mixedMessage = mixedDeliveryText(order)
+  const delivery = digitalOnly && !active.printedCopies
     ? {
+        skipped: true,
+        message: digitalMessage,
+        rows: [],
+      }
+    : {
         skipped: false,
         message: '',
         // Same questions and location titles as the Delivery step, each answer under its title.
         // A TVP office or authorized location adds its location row; FedEx and own shipping do not.
         rows: [
-          {
-            label: shippingMethods.questions.inbound,
-            value: methodLabel(shippingMethods.inbound, order.delivery?.inboundShippingId),
-          },
-          ...(dropOffLocations(order.delivery)
-            ? [{ label: 'Drop-off location', value: locationLabel(order.delivery?.dropOffLocationId) || NOT_PROVIDED }]
+          ...(digitalOnly
+            ? [{ label: 'Digital delivery', value: digitalMessage }]
+            : [{
+                label: shippingMethods.questions.inbound,
+                value: methodLabel(shippingMethods.inbound, active.inboundShippingId),
+              }]),
+          ...(dropOffLocations(active)
+            ? [{ label: 'Drop-off location', value: locationLabel(active.dropOffLocationId) || NOT_PROVIDED }]
             : []),
           {
             label: shippingMethods.questions.return,
-            value: methodLabel(returnShippingOptions(), order.delivery?.returnShippingId),
+            value: methodLabel(returnShippingOptions(), active.returnShippingId),
           },
-          ...(pickupLocations(order.delivery)
-            ? [{ label: 'Pickup location', value: locationLabel(order.delivery?.pickupLocationId) || NOT_PROVIDED }]
+          ...(pickupLocations(active)
+            ? [{ label: 'Pickup location', value: locationLabel(active.pickupLocationId) || NOT_PROVIDED }]
             : []),
           ...(SHOW_DELIVERY_ADDRESS
-            ? [{ label: 'Address', value: addressLine(order.delivery?.address) }]
+            ? [{ label: 'Address', value: addressLine(active.address) }]
             : []),
+          ...(mixedMessage ? [{ label: 'Digital delivery', value: mixedMessage }] : []),
         ],
-      }
-    : {
-        skipped: true,
-        message: deliverySkippedMessage(order),
-        rows: [],
       }
 
   return {
@@ -205,6 +236,7 @@ export function getReviewDetails(order) {
     services,
     vip: [
       { label: 'Package', value: packageName },
+      ...(remainingPackage ? [{ label: 'Other applicants', value: remainingPackage.label }] : []),
     ],
     delivery,
   }

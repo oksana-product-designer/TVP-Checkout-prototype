@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { CheckoutLayout } from './components/organisms/CheckoutLayout.jsx'
 import { MobileTotalBar } from './components/organisms/MobileTotalBar.jsx'
-import { TrustpilotMini } from './components/molecules/TrustpilotMini.jsx'
+import { TrustWidgets } from './components/molecules/TrustWidgets.jsx'
 import { SummaryContents } from './components/organisms/SummaryContents.jsx'
 import { SummarySidebar } from './components/organisms/SummarySidebar.jsx'
 import { getSummaryTree } from './state/summary.js'
@@ -9,7 +9,7 @@ import { formatMoney, getOrderTotal } from './state/totals.js'
 import { initialOrder } from './state/initialOrder.js'
 import { useMatchMedia } from './state/useMatchMedia.js'
 import { useOrder } from './state/useOrder.js'
-import { deliveryRequired, isStepValid } from './state/validation.js'
+import { isStepValid } from './state/validation.js'
 import { DeliveryStep } from './steps/delivery/DeliveryStep.jsx'
 import { PaymentStep } from './steps/payment/PaymentStep.jsx'
 import { OrderPlaced } from './steps/placed/OrderPlaced.jsx'
@@ -61,7 +61,7 @@ function App() {
 
   function handleStep(number) {
     if (number === step || number > reachedStep) return
-    if (number > 4 && deliveryRequired(order) && !isStepValid(order, 4)) {
+    if (number > 4 && !isStepValid(order, 4)) {
       leaveStep(4)
       return
     }
@@ -74,8 +74,7 @@ function App() {
       setRevealToken((current) => current + 1)
       return
     }
-    if (step === 3 && !deliveryRequired(order)) leaveStep(5)
-    else if (step < 6) leaveStep(step + 1)
+    if (step < 6) leaveStep(step + 1)
     else if (step === 6) leaveStep('placed')
   }
 
@@ -122,7 +121,7 @@ function App() {
           <SummaryContents summary={summary} openGroups={openGroups} onToggle={toggleGroup} />
         </SummarySidebar>
       ) : null}
-      afterContent={checkingOut && mobile ? <TrustpilotMini /> : null}
+      afterContent={checkingOut && mobile ? <TrustWidgets /> : null}
       mobileBar={checkingOut && mobile ? (
         <MobileTotalBar
           total={total}

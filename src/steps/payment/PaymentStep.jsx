@@ -3,6 +3,7 @@ import { FormSection } from '../../components/organisms/FormSection.jsx'
 import { useOrder } from '../../state/useOrder.js'
 import { paymentErrors } from '../../state/validation.js'
 import { BraintreeDropIn } from './BraintreeDropIn.jsx'
+import { ConsentsCard } from './ConsentsCard.jsx'
 import { PromoSection } from './PromoSection.jsx'
 import './PaymentStep.css'
 
@@ -45,6 +46,14 @@ export function PaymentStep({ attempted = false, revealToken = 0 }) {
           />
         </FormSection>
       </Card>
+      <ConsentsCard
+        checked={order.consents.terms}
+        showErrors={attempted}
+        onChange={(terms) => setOrder((current) => ({
+          ...current,
+          consents: { ...current.consents, terms },
+        }))}
+      />
     </>
   )
 }

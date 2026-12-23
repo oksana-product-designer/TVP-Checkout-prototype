@@ -1,9 +1,13 @@
 import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { useState } from 'react'
 import { afterEach, describe, expect, it } from 'vitest'
+import { createTraveler, initialOrder } from '../../state/initialOrder.js'
+import { OrderContext } from '../../state/orderContext.js'
 import { OrderProvider } from '../../state/OrderContext.jsx'
 import { getServiceSubtotal } from '../../state/totals.js'
 import { useOrder } from '../../state/useOrder.js'
+import { isStepValid } from '../../state/validation.js'
 import { ServiceStep } from './ServiceStep.jsx'
 
 function SubtotalProbe() {
@@ -18,6 +22,11 @@ function renderStep() {
       <SubtotalProbe />
     </OrderProvider>,
   )
+}
+
+function offeredServices() {
+  return within(screen.getByRole('group', { name: 'Select services to get started' }))
+    .getAllByRole('button').map((button) => button.textContent)
 }
 
 function block(title) {
@@ -135,6 +144,7 @@ describe('ServiceStep: more than one passport or visa', () => {
     const user = userEvent.setup()
     renderStep()
 
+    await user.click(screen.getByRole('button', { name: 'More services' }))
     await user.click(screen.getByRole('button', { name: 'Translation' }))
     const box = block('Translation')
     expect(within(box).getByRole('radio', { name: 'Standard' })).toHaveAttribute('aria-checked', 'true')
@@ -153,5 +163,86 @@ describe('ServiceStep: more than one passport or visa', () => {
     await user.click(within(box).getByRole('radio', { name: 'Expedited' }))
     expect(time).toHaveValue('3-5 days')
     expect(screen.getByRole('status', { name: 'Subtotal' })).toHaveTextContent(String(234 + 30))
+  })
+})
+
+describe('ServiceStep: More services', () => {
+  afterEach(cleanup)
+
+  const DEFAULT = ['Passport', 'Visa', 'Legalization']
+  const ALL = [...DEFAULT, 'Translation', 'Medical exam', 'FBI background check']
+
+  function OrderHarness({ order }) {
+    const [value, setOrder] = useState(order)
+    return (
+      <OrderContext.Provider value={{ order: value, setOrder }}>
+        <ServiceStep />
+        <output aria-label="Valid">{String(isStepValid(value, 2))}</output>
+      </OrderContext.Provider>
+    )
+  }
+
+  function orderWith(selections) {
+    return { ...initialOrder, travelers: [{ ...createTraveler('t1'), serviceSelections: selections }] }
+  }
+
+  it('shows three services, opens to all six and closes again', async () => {
+    const user = userEvent.setup()
+    renderStep()
+    expect(offeredServices()).toEqual([...DEFAULT, 'More services'])
+
+    await user.click(screen.getByRole('button', { name: 'More services' }))
+    expect(offeredServices()).toEqual([...ALL, 'Less services'])
+    expect(screen.getByRole('button', { name: 'Less services' })).toHaveFocus()
+    expect(screen.getByRole('button', { name: 'Less services' })).toHaveAttribute('aria-expanded', 'true')
+
+    await user.click(screen.getByRole('button', { name: 'Less services' }))
+    expect(offeredServices()).toEqual([...DEFAULT, 'More services'])
+  })
+
+  it('keeps a chosen extra service visible when the list is closed', async () => {
+    const user = userEvent.setup()
+    renderStep()
+    await user.click(screen.getByRole('button', { name: 'More services' }))
+    await user.click(screen.getByRole('button', { name: 'FBI background check' }))
+    await user.click(screen.getByRole('button', { name: 'Less services' }))
+
+    expect(offeredServices()).toEqual([...DEFAULT, 'FBI background check', 'More services'])
+    expect(block('FBI background check')).toBeInTheDocument()
+  })
+
+  it('needs an exam country with an online price, and nothing for FBI background check', async () => {
+    const user = userEvent.setup()
+    render(<OrderHarness order={orderWith([
+      { id: 's1', kind: 'medical-exam', serviceId: '' },
+      { id: 's2', kind: 'fbi-check', serviceId: '' },
+    ])} />)
+    const medical = within(block('Medical exam'))
+    const valid = screen.getByRole('status', { name: 'Valid' })
+    const fbi = within(block('FBI background check'))
+    expect(fbi.getByLabelText('Service')).toHaveValue('Expedited ($99)')
+    expect(fbi.queryByLabelText(/^Street address/)).not.toBeInTheDocument()
+    expect(valid).toHaveTextContent('false')
+
+    await user.click(medical.getByRole('combobox', { name: /^Medical exam for country/ }))
+    await user.click(screen.getByRole('option', { name: 'China' }))
+    expect(medical.getByText(/Please call Travel Visa Pro/)).toBeInTheDocument()
+    expect(valid).toHaveTextContent('false')
+
+    await user.tab()
+    await user.click(medical.getByRole('combobox', { name: /^Medical exam for country/ }))
+    await user.click(screen.getByRole('option', { name: 'Spain' }))
+    expect(medical.queryByText(/Please call Travel Visa Pro/)).not.toBeInTheDocument()
+    expect(valid).toHaveTextContent('true')
+  })
+
+  it('starts expanded when an extra service is in the order and stays so after removing it', async () => {
+    const user = userEvent.setup()
+    render(<OrderHarness order={orderWith([{ id: 's1', kind: 'medical-exam', serviceId: '' }])} />)
+    expect(offeredServices()).toEqual([...ALL, 'Less services'])
+
+    await user.click(screen.getByRole('button', { name: 'Remove Medical exam' }))
+    expect(screen.queryByRole('heading', { name: 'Medical exam' })).not.toBeInTheDocument()
+    expect(offeredServices()).toEqual([...ALL, 'Less services'])
   })
 })

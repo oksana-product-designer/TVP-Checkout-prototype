@@ -10,6 +10,8 @@
   justify-content: center;
   width: var(--size-icon);
   height: var(--size-icon);
+  box-sizing: border-box;
+  padding-top: var(--space-4);
   flex-shrink: 0;
   border-radius: var(--radius-4);
   color: var(--color-icon-primary);

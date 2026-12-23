@@ -50,6 +50,17 @@ export function PricingCard({
     />
   )
 
+  const priceBlock = showPrice ? (
+    <div className="pricing-card__price-block">
+      <p className="pricing-card__price">
+        {comparePrice ? <span className="pricing-card__compare">{comparePrice}</span> : null}
+        <span className="pricing-card__amount">{price}</span>
+        {priceTooltip ? <Popover label={`${name} availability`} text={priceTooltip} id={tooltipId} /> : null}
+      </p>
+      {priceNote ? <p className="pricing-card__note">{priceNote}</p> : null}
+    </div>
+  ) : null
+
   const featureList = (
     <div className="pricing-card__features">
       {features.map((feature) => (
@@ -72,14 +83,7 @@ export function PricingCard({
         <div className="pricing-card__intro">
           <h3 className="pricing-card__name pricing-card__name--large">{name}</h3>
           {tagline ? <p className="pricing-card__tagline pricing-card__tagline--body">{tagline}</p> : null}
-          {showPrice ? (
-            <p className="pricing-card__price">
-              {comparePrice ? <span className="pricing-card__compare">{comparePrice}</span> : null}
-              <span className="pricing-card__amount">{price}</span>
-              {priceNote ? <span className="pricing-card__note">{priceNote}</span> : null}
-              {priceTooltip ? <Popover label={`${name} availability`} text={priceTooltip} id={tooltipId} /> : null}
-            </p>
-          ) : null}
+          {priceBlock}
           {selectButton}
         </div>
         <div className="pricing-card__column">
@@ -99,14 +103,7 @@ export function PricingCard({
       </div>
       <div className="pricing-card__body">
         <h3 className="pricing-card__name">{name}</h3>
-        {showPrice ? (
-          <p className="pricing-card__price">
-            {comparePrice ? <span className="pricing-card__compare">{comparePrice}</span> : null}
-            <span className="pricing-card__amount">{price}</span>
-            {priceNote ? <span className="pricing-card__note">{priceNote}</span> : null}
-              {priceTooltip ? <Popover label={`${name} availability`} text={priceTooltip} id={tooltipId} /> : null}
-          </p>
-        ) : null}
+        {priceBlock}
         {selectButton}
         {tagline ? <p className="pricing-card__tagline">{tagline}</p> : null}
         {showLead && lead ? <p className="pricing-card__lead">{lead}</p> : null}

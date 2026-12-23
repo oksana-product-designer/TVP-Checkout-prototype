@@ -24,7 +24,6 @@ function validTravelerOrder() {
       ...initialOrder.trip,
       passportBackDate: '01/01/2099',
     },
-    consents: { terms: true, sms: false },
   }
 }
 
@@ -51,7 +50,7 @@ describe('step gating', () => {
     await user.click(next)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Trip and applicants')
     expect(screen.getByText('Enter your first name')).toBeInTheDocument()
-    expect(screen.getByText('Accept the Terms & Conditions to continue')).toBeInTheDocument()
+    expect(screen.queryByText('Accept the Terms & Conditions to continue')).not.toBeInTheDocument()
 
     view.unmount()
     render(

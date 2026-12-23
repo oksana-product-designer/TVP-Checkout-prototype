@@ -47,6 +47,20 @@
   box-shadow: none;
 }
 
+/* Toggle: same text style as Text link, so it does not read as another service */
+.choice-chip--toggle {
+  background-color: transparent;
+  color: var(--color-text-link);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+}
+
+.choice-chip--toggle:hover:not(:disabled):not(.choice-chip--filled),
+.choice-chip--toggle:active:not(:disabled):not(.choice-chip--filled) {
+  background-color: transparent;
+  color: var(--color-brand-pressed);
+}
+
 .choice-chip--filled {
   background-color: var(--color-accent-primary);
   box-shadow: none;

@@ -8,7 +8,6 @@ import { isSpeedAvailable } from '../../state/processingSpeeds.js'
 import { useOrder } from '../../state/useOrder.js'
 import { TripDatesCard } from '../service/TripDatesCard.jsx'
 import { AffiliateBanner } from './AffiliateBanner.jsx'
-import { ConsentsCard } from './ConsentsCard.jsx'
 import { ContactInfoCard } from './ContactInfoCard.jsx'
 import { TravelerDetailsSection } from './TravelerDetailsSection.jsx'
 import './TravelersStep.css'
@@ -114,6 +113,11 @@ export function TravelersStep({ attempted = false }) {
         traveler={order.travelers[0]}
         showErrors={attempted}
         onChange={(field, value) => patchTraveler(order.travelers[0].id, { [field]: value })}
+        smsConsent={order.consents.sms}
+        onSmsConsentChange={(sms) => setOrder((current) => ({
+          ...current,
+          consents: { ...current.consents, sms },
+        }))}
       />
       <Card>
         <CorporateAccount
@@ -152,14 +156,6 @@ export function TravelersStep({ attempted = false }) {
           }}
         />
       </Card>
-      <ConsentsCard
-        consentValues={order.consents}
-        showErrors={attempted}
-        onConsentChange={(field, value) => setOrder((current) => ({
-          ...current,
-          consents: { ...current.consents, [field]: value },
-        }))}
-      />
       <ConfirmationDialog
         open={pendingRemoveId !== null}
         title={`Remove Applicant ${pendingIndex + 1}?`}

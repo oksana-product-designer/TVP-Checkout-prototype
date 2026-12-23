@@ -1,9 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Card } from '../../components/organisms/Card.jsx'
 import { FormSection } from '../../components/organisms/FormSection.jsx'
 import { PricingCard } from '../../components/organisms/PricingCard.jsx'
 import packages from '../../mocks/packages.json'
+import { remainingApplicants } from '../../state/totals.js'
 import { useOrder } from '../../state/useOrder.js'
+import { RemainingApplicantsMessage } from './RemainingApplicantsMessage.jsx'
 import './VipStep.css'
 
 const packageOrder = packages.filter((item) => item.orientation === 'vertical')
@@ -14,6 +16,16 @@ export function VipStep() {
   const selectedId = packageOrder.some((item) => item.id === order.vipPackageId)
     ? order.vipPackageId
     : ''
+  const remaining = remainingApplicants(order)
+  const showMessage = remaining > 0
+  const messageRef = useRef(null)
+  const messageWasShown = useRef(showMessage)
+
+  // The message opens above the cards, which can be off screen on mobile, so bring it into view.
+  useEffect(() => {
+    if (showMessage && !messageWasShown.current) messageRef.current?.scrollIntoView?.({ block: 'nearest' })
+    messageWasShown.current = showMessage
+  }, [showMessage])
 
   function selectPackage(id) {
     setOrder((current) => ({
@@ -44,6 +56,14 @@ export function VipStep() {
   return (
     <Card>
       <FormSection title="Select a package">
+        {showMessage ? (
+          <RemainingApplicantsMessage
+            ref={messageRef}
+            count={remaining}
+            value={order.vipRemainingPackageId}
+            onChange={(id) => setOrder((current) => ({ ...current, vipRemainingPackageId: id }))}
+          />
+        ) : null}
         <div
           className="vip-step__choices"
           role="radiogroup"

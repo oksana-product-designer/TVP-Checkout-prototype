@@ -13,11 +13,13 @@ import translation from '../../mocks/translation.json'
 import visaServices from '../../mocks/visa-services.json'
 import { blankLegalization, blankTranslation, selectionsOf } from '../../state/initialOrder.js'
 import { serviceRows, travelerServiceErrorCount } from '../../state/validation.js'
+import { FbiCheckServiceSection } from './FbiCheckServiceSection.jsx'
 import { LegalizationServiceSection } from './LegalizationServiceSection.jsx'
+import { MedicalExamServiceSection } from './MedicalExamServiceSection.jsx'
 import { TranslationServiceSection } from './TranslationServiceSection.jsx'
 import { PassportServiceSection } from './PassportServiceSection.jsx'
 import { VisaServiceSection } from './VisaServiceSection.jsx'
-import { chosenKindCount, MAX_SERVICES, selectionsInChoiceOrder, SERVICE_CHOICES } from './serviceChoices.js'
+import { chosenKindCount, isChoiceSelected, MAX_SERVICES, moreServicesShown, selectionsInChoiceOrder, SERVICE_CHOICES } from './serviceChoices.js'
 import './TravelerServiceCard.css'
 
 const passportById = Object.fromEntries(passportServices.map((service) => [service.id, service]))
@@ -28,8 +30,6 @@ const REPEATABLE = {
   passport: { options: passportServices, addLabel: 'Add another passport service' },
   visa: { options: visaServices, addLabel: 'Add another visa' },
 }
-
-const BOXED_KINDS = ['passport', 'visa', 'legalization', 'translation']
 
 function errorBadgeLabel(count) {
   return count === 1 ? '1 error' : `${count} errors`
@@ -53,6 +53,7 @@ function ServiceDetails({
   onVisaChange,
   onLegalizationChange,
   onTranslationChange,
+  onSelectionChange,
 }) {
   const countryError = showErrors && (selection.kind === 'visa' || selection.kind === 'legalization') && !selection.serviceId
     ? 'Select a country'
@@ -65,7 +66,8 @@ function ServiceDetails({
     : null
   const passport = selection.kind === 'passport' ? passportById[selection.serviceId] : null
   const visa = selection.kind === 'visa' ? visaById[selection.serviceId] : null
-  const serviceTitle = title || SERVICE_CHOICES.find((choice) => choice.kind === selection.kind)?.label
+  const choice = SERVICE_CHOICES.find((item) => item.kind === selection.kind)
+  const serviceTitle = title || choice?.label
 
   return (
     <div className="service-block">
@@ -82,6 +84,7 @@ function ServiceDetails({
           />
         )}
       >
+        {choice?.description ? <p className="service-block__description">{choice.description}</p> : null}
         {selection.kind === 'passport' ? (
           <InputField
             type="Select"
@@ -169,6 +172,18 @@ function ServiceDetails({
             onChange={(patch) => onTranslationChange(selection.id, patch)}
           />
         ) : null}
+        {selection.kind === 'medical-exam' ? (
+          <MedicalExamServiceSection
+            selection={selection}
+            countries={visaServices}
+            showErrors={showErrors}
+            onChooseCountry={(serviceId) => onChoose(selection.id, serviceId)}
+            onChange={(patch) => onSelectionChange(selection.id, patch)}
+          />
+        ) : null}
+        {selection.kind === 'fbi-check' ? (
+          <FbiCheckServiceSection />
+        ) : null}
         {onAdd ? (
           <Button
             className="service-block__add"
@@ -188,6 +203,7 @@ function ServiceEditor({
   traveler,
   showErrors,
   onToggleService,
+  onShowMoreServices,
   onAddSelection,
   onRemoveSelection,
   onChoose,
@@ -195,6 +211,7 @@ function ServiceEditor({
   onVisaChange,
   onLegalizationChange,
   onTranslationChange,
+  onSelectionChange,
   rows,
 }) {
   const errorId = useId()
@@ -202,10 +219,15 @@ function ServiceEditor({
   const [pendingRemove, setPendingRemove] = useState(null)
   const selections = selectionsOf(traveler)
   const chosen = selectionsInChoiceOrder(selections)
-  const visible = chosen.filter((selection) => BOXED_KINDS.includes(selection.kind))
-  const ofKind = (kind) => visible.filter((selection) => selection.kind === kind)
+  const ofKind = (kind) => chosen.filter((selection) => selection.kind === kind)
   const atLimit = chosenKindCount(selections) >= MAX_SERVICES
   const choiceError = showErrors && selections.length === 0 ? 'Select services to get started' : ''
+
+  const showMore = moreServicesShown(traveler, selections)
+  // Closing the list keeps the extra services that are already chosen.
+  const alwaysShown = (choice) => !choice.extra || isChoiceSelected(selections, choice)
+  const choices = SERVICE_CHOICES.filter((choice) => showMore || alwaysShown(choice))
+  const canToggle = !SERVICE_CHOICES.every(alwaysShown)
 
   function blockTitle(selection) {
     const label = SERVICE_CHOICES.find((choice) => choice.kind === selection.kind)?.label || 'Service'
@@ -215,7 +237,7 @@ function ServiceEditor({
   }
 
   const pendingSelection = pendingRemove?.id
-    ? visible.find((selection) => selection.id === pendingRemove.id) || null
+    ? chosen.find((selection) => selection.id === pendingRemove.id) || null
     : null
   const pendingTitle = pendingSelection
     ? blockTitle(pendingSelection)
@@ -278,7 +300,7 @@ function ServiceEditor({
           aria-label="Select services to get started"
           aria-describedby={choiceError ? errorId : undefined}
         >
-          {SERVICE_CHOICES.map((choice) => {
+          {choices.map((choice) => {
             const selected = selections.find((item) => item.kind === choice.kind)
             return (
               <ChoiceChip
@@ -293,12 +315,20 @@ function ServiceEditor({
               />
             )
           })}
+          {canToggle ? (
+            <ChoiceChip
+              variant="Toggle"
+              label={showMore ? 'Less services' : 'More services'}
+              expanded={showMore}
+              onClick={() => onShowMoreServices(traveler.id, !showMore)}
+            />
+          ) : null}
         </div>
         {choiceError ? (
           <p id={errorId} className="service-choices__error" role="alert">{choiceError}</p>
         ) : null}
       </FormSection>
-      {visible.map((selection) => (
+      {chosen.map((selection) => (
         <ServiceDetails
           key={selection.id}
           selection={selection}
@@ -314,6 +344,7 @@ function ServiceEditor({
           onVisaChange={(serviceId, patch) => onVisaChange(traveler.id, serviceId, patch)}
           onLegalizationChange={(selectionId, patch) => onLegalizationChange(traveler.id, selectionId, patch)}
           onTranslationChange={(selectionId, patch) => onTranslationChange(traveler.id, selectionId, patch)}
+          onSelectionChange={(selectionId, patch) => onSelectionChange(traveler.id, selectionId, patch)}
         />
       ))}
       <ConfirmationDialog
@@ -340,6 +371,7 @@ export function TravelerServiceCard({
   showErrors = false,
   onToggle,
   onToggleService,
+  onShowMoreServices,
   onAddSelection,
   onRemoveSelection,
   onChoose,
@@ -347,6 +379,7 @@ export function TravelerServiceCard({
   onVisaChange,
   onLegalizationChange,
   onTranslationChange,
+  onSelectionChange,
 }) {
   const panelId = useId()
   const rows = serviceRows(order, traveler)
@@ -369,6 +402,7 @@ export function TravelerServiceCard({
       rows={rows}
       showErrors={showErrors}
       onToggleService={onToggleService}
+      onShowMoreServices={onShowMoreServices}
       onAddSelection={onAddSelection}
       onRemoveSelection={onRemoveSelection}
       onChoose={onChoose}
@@ -376,6 +410,7 @@ export function TravelerServiceCard({
       onVisaChange={onVisaChange}
       onLegalizationChange={onLegalizationChange}
       onTranslationChange={onTranslationChange}
+      onSelectionChange={onSelectionChange}
     />
   )
 

@@ -72,6 +72,10 @@ describe('review details', () => {
         label: 'Address',
         value: 'Cornelia Kovalenko, 350 Mission Street, San Francisco, CA 94105, United States',
       }] : []),
+      {
+        label: 'Digital delivery',
+        value: 'Your digital services (Visa) will also be emailed to cornelia.kovalenko@example.com as a PDF.',
+      },
     ])
   })
 
@@ -96,14 +100,14 @@ describe('review details', () => {
     ])
   })
 
-  it('uses the skip message when delivery is not required', () => {
+  it('shows the digital message for a digital-only order, plus the return when printed documents are shipped', () => {
     const order = structuredClone(initialOrder)
     const traveler = order.travelers[0]
     traveler.serviceSelections = [{ id: 's1', kind: 'visa', serviceId: 'uganda' }]
     traveler.visaServiceIds = ['uganda']
     order.servicesByTraveler.t1.visa = [{
       serviceId: 'uganda',
-      visaType: 'tourist-online',
+      visaType: 'tourist',
       processingSpeed: '2-weeks',
       entries: 'single',
       validityPeriod: '3-months',
@@ -112,7 +116,15 @@ describe('review details', () => {
     const details = getReviewDetails(order)
 
     expect(details.delivery.skipped).toBe(true)
-    expect(details.delivery.message).toMatch(/No shipping is needed/)
+    const message = "Delivered digitally: we'll email your documents to you as a PDF. No shipping needed. Free"
+    expect(details.delivery.message).toBe(message)
     expect(details.delivery.rows).toEqual([])
+
+    order.delivery.printedCopies = true
+    order.delivery.returnShippingId = 'fedex-2nd-day'
+    expect(getReviewDetails(order).delivery.rows).toEqual([
+      { label: 'Digital delivery', value: message },
+      { label: 'How should we return them?', value: 'FedEx 2nd Day Shipping ($24)' },
+    ])
   })
 })
